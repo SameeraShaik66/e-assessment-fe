@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 1000;
+}
+
+.card {
+  position: relative;
+  z-index: 1000;
+}
+
+::ng-deep .p-menubar {
+  position: relative;
+  z-index: 1000;
+}
+
+::ng-deep .p-menubar-submenu {
+  z-index: 1001 !important;
+}
+
+::ng-deep .p-menu-overlay {
+  z-index: 1001 !important;
+}
