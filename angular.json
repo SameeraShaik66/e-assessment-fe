@@ -31,6 +31,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets/"
               }
             ],
             "styles": [
@@ -90,6 +95,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets/"
               }
             ],
             "styles": [
@@ -127,5 +137,8 @@
     "@schematics/angular:resolver": {
       "skipTests": true
     }
+  },
+  "cli": {
+    "analytics": "9567be6f-860c-4511-9b83-b9e1899a5435"
   }
 }

@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
+
 import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
 
 export const routes: Routes = [
-  // Public Routes
+
   {
     path: '',
     component: Home
   },
-  
-  // Private Routes (Protected/Authenticated)
+
   {
     path: 'private',
     children: [
@@ -29,10 +29,10 @@ export const routes: Routes = [
       }
     ]
   },
-  
-  // Fallback
+
   {
     path: '**',
-    redirectTo: ''
+    redirectTo: '',
+    pathMatch: 'full'
   }
 ];
