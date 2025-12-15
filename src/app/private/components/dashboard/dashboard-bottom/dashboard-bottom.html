@@ -1,0 +1,29 @@
+<div class="dashboard-container">
+
+    <!-- LEFT PANEL: Upcoming & Recent Exams -->
+    <div class="left-panel">
+
+      <!-- Upcoming Exams -->
+      <h3 class="section-title">Upcoming Exams</h3>
+      <div class="exam-card" *ngFor="let exam of upcomingExams">
+        <div class="exam-info">
+          <h4>{{ exam.title }}</h4>
+          <p>{{ exam.date }}, {{ exam.time }}</p>
+        </div>
+        <!-- Show Start Exam only if today -->
+        <button class="primary-btn" *ngIf="exam.date === 'Today'" (click)="startExam(exam)">Start Exam</button>
+        <!-- Show View Details for remaining exams -->
+        <button class="view-details-btn" *ngIf="exam.date !== 'Today'" (click)="viewDetails(exam)">View Details</button>
+      </div>
+      <!-- Recently Attempted Exams -->
+      <h3 class="section-title">Recently Attempted Exams</h3>
+      <div class="exam-card" *ngFor="let exam of recentExams">
+        <div class="exam-info">
+          <h4>{{ exam.title }}</h4>
+          <p>Completed: {{ exam.completedDate }}</p>
+        </div>
+        <button class="view-results-btn" (click)="viewResults(exam)">View Results</button>
+      </div>
+    </div>
+</div>
+ 
