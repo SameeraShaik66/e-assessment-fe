@@ -1,0 +1,54 @@
+/* src/app/private/components/my-results/my-results.component.scss */
+
+/* Basic surface / card look (adjust to your theme variables) */
+.surface-card {
+  background: var(--surface-0);
+  border: 1px solid var(--surface-border);
+}
+/* Attempt History title */
+.attempt-title {
+  color: #000000;   /* black */
+}
+/* status badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  &::after { content: ''; display: none; }
+
+  &[data-status='Passed'] {
+    background: rgba(34,197,94,0.12); /* light green */
+    color: #10b981;
+  }
+  &[data-status='Failed'] {
+    background: rgba(239,68,68,0.12); /* light red */
+    color: #ef4444;
+  }
+  &[data-status='In Review'] {
+    background: rgba(250,204,21,0.12); /* light yellow */
+    color: #f59e0b;
+  }
+}
+
+/* table */
+table {
+  border-collapse: collapse;
+  th, td {
+    padding: 0.75rem 0.5rem;
+    vertical-align: middle;
+  }
+}
+
+/* small responsive helper */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* pagination button active styles - using Prime classes fallback */
+.p-button-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
