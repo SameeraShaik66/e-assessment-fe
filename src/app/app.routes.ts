@@ -1,20 +1,26 @@
 import { Routes } from '@angular/router';
-
+import { MyResultsComponent } from './private/components/my-results/my-results.component';
 import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
+
 
 export const routes: Routes = [
 
   {
     path: '',
     component: Home
-  },
+     },
 
+  // Private Routes
   {
     path: 'private',
     children: [
+      { 
+         path: 'my-results',
+         component: MyResultsComponent 
+      },
       {
         path: 'start-assessment',
         component: StartAssessment
@@ -27,9 +33,11 @@ export const routes: Routes = [
         path: 'end-assessment',
         component: EndAssessment
       }
+     
     ]
   },
 
+  // Fallback
   {
     path: '**',
     redirectTo: '',
