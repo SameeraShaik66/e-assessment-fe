@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
+import { MyResultsComponent } from './private/components/my-results/my-results.component';
 import { Home } from './private/components/home/home';
 //import { StartAssessment } from './private/components/start-assessment/start-assessment';
 //import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment';
+
 
 export const routes: Routes = [
   // Public Routes
@@ -15,18 +17,23 @@ export const routes: Routes = [
   {
     path: 'private',
     children: [
-     // {
-       // path: 'start-assessment',
-        //component: StartAssessment
-      //},
-      //{
-        //path: 'attempt-assessment',
-        //component: AttemptAssessment
-      //},
+      { 
+         path: 'my-results',
+         component: MyResultsComponent 
+      },
+      {
+        path: 'start-assessment',
+        component: StartAssessment
+      },
+      {
+        path: 'attempt-assessment',
+        component: AttemptAssessment
+      },
       {
         path: 'end-assessment',
         component: EndAssessment
       }
+     
     ]
   },
 
