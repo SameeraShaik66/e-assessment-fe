@@ -1,11 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-end-assessment',
-  imports: [],
+  standalone: true,
   templateUrl: './end-assessment.html',
-  styleUrl: './end-assessment.scss',
+  styleUrls: ['./end-assessment.scss'],
 })
 export class EndAssessment {
+  @Input() totalQuestions = 50;
+  @Input() answered = 48;
+  @Input() timeTaken = "1h 15m";
 
+  constructor(private router: Router) {}
+
+  goHome() {
+    this.router.navigate(['/']);
+  }
 }

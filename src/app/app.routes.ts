@@ -1,21 +1,34 @@
 import { Routes } from '@angular/router';
+import { MyResultsComponent } from './private/components/my-results/my-results.component';
 import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
 import { Dashboard } from './private/components/dashboard/dashboard'; 
+import { AllExams } from './private/components/all-exams/all-exams';
+
 
 export const routes: Routes = [
-  // Public Routes
   {
     path: '',
+    pathMatch: 'full',
+    redirectTo: 'home'
+  },
+  {
+    path: 'home',
     component: Home
   },
-  
-  // Private Routes (Protected/Authenticated)
   {
     path: 'private',
     children: [
+      { 
+         path: 'my-results',
+         component: MyResultsComponent 
+      },
+      {
+        path: 'exams',
+        component: AllExams
+      },
       {
         path: 'start-assessment',
         component: StartAssessment
@@ -34,10 +47,11 @@ export const routes: Routes = [
       }
     ]
   },
-  
+
   // Fallback
   {
     path: '**',
-    redirectTo: ''
+    redirectTo: '',
+    pathMatch: 'full'
   }
 ];
