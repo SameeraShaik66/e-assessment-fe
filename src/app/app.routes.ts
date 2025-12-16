@@ -4,6 +4,7 @@ import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
+import { Dashboard } from './private/components/dashboard/dashboard'; 
 import { AllExams } from './private/components/all-exams/all-exams';
 
 
@@ -39,6 +40,10 @@ export const routes: Routes = [
       {
         path: 'end-assessment',
         component: EndAssessment
+      },
+      {
+        path: "dashboard",
+        component: Dashboard
       }
     ]
   },
