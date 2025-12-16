@@ -4,22 +4,29 @@ import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
+import { AllExams } from './private/components/all-exams/all-exams';
 
 
 export const routes: Routes = [
-
   {
     path: '',
+    pathMatch: 'full',
+    redirectTo: 'home'
+  },
+  {
+    path: 'home',
     component: Home
-     },
-
-  // Private Routes
+  },
   {
     path: 'private',
     children: [
       { 
          path: 'my-results',
          component: MyResultsComponent 
+      },
+      {
+        path: 'exams',
+        component: AllExams
       },
       {
         path: 'start-assessment',
@@ -33,7 +40,6 @@ export const routes: Routes = [
         path: 'end-assessment',
         component: EndAssessment
       }
-     
     ]
   },
 
