@@ -21,3 +21,36 @@
 ::ng-deep .p-menu-overlay {
   z-index: 1001 !important;
 }
+:host {
+  display: block;
+  position: fixed;   /* <-- Make header fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.card {
+  position: fixed;   /* <-- Keep card fixed as well */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.card {
+  width: 100%;
+}
+
+::ng-deep .p-menubar {
+  width: 100%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
