@@ -3,11 +3,17 @@ import { Home } from './private/components/home/home';
 import { StartAssessment } from './private/components/start-assessment/start-assessment';
 import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
+import { AllExams } from './private/components/all-exams/all-exams';
 
 export const routes: Routes = [
   // Public Routes
   {
     path: '',
+    pathMatch: 'full',
+    redirectTo: 'home'
+  },
+  {
+    path: 'home',
     component: Home
   },
   
@@ -15,6 +21,10 @@ export const routes: Routes = [
   {
     path: 'private',
     children: [
+      {
+        path: 'exams',
+        component: AllExams
+      },
       {
         path: 'start-assessment',
         component: StartAssessment
@@ -33,6 +43,6 @@ export const routes: Routes = [
   // Fallback
   {
     path: '**',
-    redirectTo: ''
+    redirectTo: 'home'
   }
 ];
