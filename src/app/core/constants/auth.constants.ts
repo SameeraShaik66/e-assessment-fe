@@ -1,0 +1,2 @@
+export const STATIC_ACCESS_TOKEN =
+  'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImVtYWlsIjoiam9obkBleGFtcGxlLmNvbSIsImlhdCI6MTc2NjAyNDI1NiwiZXhwIjoxNzY2MDI3ODU2fQ.XZHwdfaMpFX4Qg_V0wP5q9yjTnSlXqhNUxKterGuv78';

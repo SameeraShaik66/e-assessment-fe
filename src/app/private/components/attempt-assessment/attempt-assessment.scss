@@ -1,0 +1,582 @@
+// Design Tokens
+$primary-color: #0b72e3;
+$primary-600: #0a62c8;
+$muted-bg: #f6f8fb;
+$warning-color: #f59e0b;
+$success-color: #16a34a;
+$surface-color: #ffffff;
+$surface-ground: #f3f7fb;
+$text-primary: #0f172a;
+$text-secondary: #64748b;
+$border-color: #e6eefb;
+$shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+$shadow-md: 0 6px 18px rgba(11,114,227,0.06);
+
+$topbar-height: 64px;
+
+.assessment-wrapper {
+  min-height: 100vh;
+  background-color: $surface-ground;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: $text-primary;
+}
+
+/* Topbar */
+.assessment-top-bar {
+  height: $topbar-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background-color: $surface-color;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  box-shadow: $shadow-sm;
+}
+
+.top-bar-left { display:flex; gap:12px; align-items:center; }
+.assessment-title { margin:0; font-size: 15px; font-weight: 700; color: $text-primary; }
+.top-bar-right { display:flex; gap:12px; align-items:center; }
+
+.status-badge { background:#e6f4ea; color: $success-color; padding:6px 10px; border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.timer-display { background:#fff7e6; color: $warning-color; padding:6px 10px; border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.maximise-btn { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:transparent; border:1px solid transparent; padding:4px; }
+.maximise-btn:hover { background: rgba(11,114,227,0.04); border-color: rgba(11,114,227,0.06); }
+
+/* Container & layout */
+.assessment-container {
+  display:flex;
+  gap: 18px;
+  padding: 12px 18px;
+  align-items: stretch; /* make both columns match height */
+  min-height: calc(100vh - #{$topbar-height});
+  overflow: visible;
+}
+
+/* SIDE PANEL */
+.side-panel { flex: 0 0 300px; max-width: 300px; align-self: stretch; }
+
+/* OUTER container: position: relative so absolute .palette-actions get positioned relative to this */
+.sections-sidebar {
+  width: 100%;
+  background: $surface-color;
+  border-radius: 10px;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-md;
+
+  /* make this the positioned ancestor */
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+  height: 100%;
+  overflow: visible;
+}
+
+/* INNER sticky wrapper so the visible sticky behavior remains */
+.sections-sidebar-inner {
+  position: sticky;
+  top: $topbar-height;
+  display:flex;
+  flex-direction:column;
+  padding: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Ensure sidebar-content is column and palette/actions stick to bottom via footer outside scroll area */
+.sidebar-content {
+  display:flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Scrollable area containing sections + palette */
+.sections-palette-scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.sidebar-header { padding: 8px 10px; background: $muted-bg; border-radius: 8px; border:1px solid $border-color; margin-bottom: 10px; }
+.sidebar-header h4 { margin:0; font-size: 12px; color: $text-secondary; font-weight:700; text-transform:uppercase; }
+
+.active-section-card {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(11,114,227,0.08), rgba(11,114,227,0.02));
+  border: 1px solid rgba(11,114,227,0.10);
+  margin-bottom: 6px;
+}
+.asc-icon { width:40px; height:40px; border-radius:50%; background: #f3f9ff; color: $primary-600; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.asc-title { font-weight:700; color: $primary-600; }
+.asc-sub { font-size: 12px; color: $text-secondary; margin-top:4px; }
+
+.sections-list { display:flex; flex-direction:column; gap:8px; padding-right:4px; }
+.section-item { display:flex; align-items:center; gap:12px; padding:8px; border-radius:8px; cursor:pointer; border: 1px solid transparent; background: transparent; }
+.section-item:hover { background: rgba($primary-color, 0.03); border-color: rgba($primary-color,0.04); }
+.section-icon { width:36px; height:36px; border-radius:50%; background:#f6f8fa; display:flex; align-items:center; justify-content:center; color:$text-secondary; }
+.section-item.current-hidden { display: none; }
+
+/* Palette header & grid inside scroll area */
+.sidebar-palette {
+  padding-top: 12px;
+  border-top: 1px solid $border-color;
+  display:flex;
+  flex-direction:column;
+  padding-bottom: 12px;
+}
+
+.palette-header h4 { margin:0; font-weight:700; font-size: 14px; color:$text-primary; }
+.palette-meta { margin:4px 0 0 0; font-size:12px; color:$text-secondary; }
+
+.palette-grid {
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:10px;
+  margin: 10px 0 18px 0;
+}
+
+/* Palette button colors */
+.palette-btn {
+  height:48px;
+  border-radius:10px;
+  border:1px solid $border-color;
+  background: $surface-color;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition: all 120ms ease;
+  font-size: 15px;
+}
+.palette-btn.green { background:#dff3e9; color: #155724; border-color:#cfeade; }
+.palette-btn.red { background:#fff0f6; color:#7a1733; border-color:#ffd6ea; }
+.palette-btn.yellow{ background:#fff8e6; color:#7a5b00; border-color:#ffefc2; }
+.palette-btn.orange{ background:#fff4ed; color:#7a3a00; border-color:#ffd9c7; }
+.palette-btn.white { background:#ffffff; color:$text-primary; border-color:$border-color; }
+.palette-btn.current { border:2px solid $primary-600; box-shadow: 0 6px 18px rgba(11,114,227,0.08); }
+
+/* Footer / submit buttons pinned to bottom of sidebar (in-flow) */
+.palette-actions.sidebar-footer {
+  flex: 0 0 auto;
+  display:flex;
+  gap:14px;
+  padding: 16px;
+  border-top: 1px solid $border-color;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.98));
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* pinned state: absolute positioning (will be relative to outer .sections-sidebar) */
+.palette-actions.pinned-to-question-actions {
+  position: absolute;
+  width: calc(100% - 24px);
+  box-sizing: border-box;
+  transition: top 160ms ease;
+}
+
+/* MAIN content area */
+.main-content { flex:1; min-width:0; display:flex; flex-direction:column; position:relative; }
+
+/* Make question area dynamic & remove internal scrollbar.
+ */
+.content-grid { display:flex; width:100%; gap:24px; }
+.question-section {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height: 0;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+/* p-card tweaks */
+::ng-deep .question-card { display:flex; flex-direction:column; border-radius:10px; overflow:visible; }
+::ng-deep .question-card .p-card-body { padding:20px; overflow:visible; }
+
+/* QUESTION-LEVEL ACTIONS: normal flow below the question card (not sticky/fixed) */
+.question-actions {
+  margin-top: 18px;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+  box-shadow: 0 6px 18px rgba(11,114,227,0.04);
+  position: static;
+}
+
+
+.question-actions .footer-left,
+.question-actions .footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px !important; 
+}
+.question-actions .footer-left.flex,
+.question-actions .footer-right.flex {
+  gap: 12px !important;
+}
+
+/* style the action buttons inside the question area - increased size & padding */
+.question-actions .p-button {
+  min-width: 140px;
+  height: 52px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mark for Review button */
+::ng-deep .p-button.p-button-warning.mark-review-btn {
+  background: #fff7e0 !important;
+  border-color: #ffebc2 !important;
+  color: #b45309 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  min-width: 150px;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* question content, options, code block */
+.question-text { margin:0 0 12px 0; font-size:16px; color:$text-primary; }
+.code-block.light { background:#eef7ff; padding:12px; border-radius:8px; border:1px solid rgba($primary-color,0.06); margin-bottom:12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; }
+.options-list { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+.option-item { display:flex; align-items:flex-start; gap:12px; padding:14px; border-radius:10px; background:#fff; border:1px solid $border-color; cursor:pointer; }
+.option-item:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(11,114,227,0.04); }
+.option-item.selected { border-color: $primary-600; box-shadow:0 0 0 6px rgba(11,114,227,0.04); }
+
+/* Essay area styling */
+.essay-area { margin-top: 8px; display:flex; flex-direction:column; gap:8px; }
+.essay-label { font-weight: 700; color: $text-primary; font-size: 14px; }
+.essay-textarea {
+  width: 100%;
+  min-height: 240px;
+  max-height: 60vh;
+  resize: vertical;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid $border-color;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 15px;
+  color: $text-primary;
+  background: #fff;
+  box-sizing: border-box;
+}
+.essay-textarea:focus { outline: none; box-shadow: 0 6px 18px rgba(11,114,227,0.06); border-color: $primary-600; }
+
+.essay-controls { display:flex; justify-content:flex-end; padding-top: 6px; }
+.char-count { font-size: 12px; color: $text-secondary; }
+
+
+.assessment-container.maximized {
+  gap: 24px;
+  padding: 18px;
+  background-color: $surface-color; 
+}
+
+
+.assessment-container.maximized .side-panel {
+  display: block;
+  flex: 0 0 340px;
+  max-width: 340px;
+}
+
+/* main content will flex to occupy remaining space */
+.assessment-container.maximized .main-content { flex: 1 1 auto; }
+
+
+.assessment-fullscreen-active {
+  height: 100vh !important;
+  overflow: hidden !important;
+  background-color: $surface-color !important; 
+}
+
+/* Confirmation modal styles */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  pointer-events: none;
+}
+.confirm-dialog {
+  width: 420px;
+  max-width: calc(100% - 32px);
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(5,15,40,0.3);
+  padding: 22px;
+  z-index: 1210;
+  pointer-events: auto;
+  text-align: center;
+}
+.confirm-icon {
+  width: 44px;
+  height: 44px;
+  margin: -42px auto 8px auto;
+  border-radius: 50%;
+  background: #e8f1ff;
+  color: #0b72e3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:20px;
+  box-shadow: 0 4px 12px rgba(11,114,227,0.08);
+}
+.confirm-title { margin: 6px 0 6px; font-size:18px; font-weight:700; color: #0f172a; }
+.confirm-sub { margin: 0 0 18px; color: #64748b; font-size:13px; }
+.confirm-summary {
+  display:flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.summary-card {
+  min-width: 104px;
+  background: #f7fbff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: none;
+  text-align:center;
+}
+.summary-number {
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.summary-number.attempted { color: #16a34a; }
+.summary-number.marked { color: #f59e0b; }
+.summary-number.not-attempted { color: #7a1733; }
+.confirm-actions {
+  display:flex;
+  gap: 12px;
+  justify-content: center;
+}
+.confirm-actions .p-button { min-width: 150px; }
+.confirm-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 20, 40, 0.45);
+  z-index: 1205;
+}
+
+
+
+/* Sidebar submit buttons */
+.palette-actions .submit-section.p-button,
+.palette-actions .submit-section.p-button.p-button-secondary,
+button.submit-section {
+  background: #ffffff !important;
+  color: $text-primary !important;
+  border: 1px solid $border-color !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  min-width: 160px;
+  height: 48px;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* Primary submit exam (blue filled) */
+.palette-actions .submit-exam.p-button,
+.palette-actions .submit-exam.p-button.p-button-primary,
+button.submit-exam {
+  background: $primary-color !important;
+  color: #ffffff !important;
+  border: 1px solid $primary-600 !important;
+  box-shadow: 0 8px 24px rgba(11,114,227,0.12) !important;
+  font-weight: 700;
+  min-width: 160px;
+  height: 48px;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+/* Question-level actions: previous / save & next / clear */
+.question-actions .p-button.p-button-secondary,
+.question-actions button[title="prev-btn"] {
+  background: #ffffff !important;
+  color: $text-primary !important;
+  border: 1px solid $border-color !important;
+  box-shadow: none !important;
+  min-width: 140px;
+  height: 52px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+.question-actions .p-button.p-button-primary,
+.question-actions button[title="save-btn"] {
+  background: $primary-color !important;
+  color: #ffffff !important;
+  border: 1px solid $primary-600 !important;
+  box-shadow: 0 8px 20px rgba(11,114,227,0.10) !important;
+  min-width: 140px;
+  height: 52px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 18px;
+}
+
+/* Clear selection: subtle outline */
+.question-actions button[title="clear-btn"] {
+  background: transparent !important;
+  color: $text-secondary !important;
+  border: 1px solid $border-color !important;
+  box-shadow: none !important;
+  min-width: 140px;
+  height: 52px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+
+.palette-actions .p-button {
+  min-width: 140px;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 0 14px;
+}
+
+/* Keep mark-for-review visual consistent */
+::ng-deep .p-button.p-button-warning.mark-review-btn {
+  background: #fff7e0 !important;
+  border-color: #ffebc2 !important;
+  color: #b45309 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  min-width: 150px;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 0 14px;
+}
+
+/* 
+   Fullscreen rules
+    */
+
+/* Fullscreen pseudo-class (standard + vendor fallbacks) - make assessment fill viewport and use white bg */
+:fullscreen .assessment-wrapper,
+:-webkit-full-screen .assessment-wrapper,
+:-moz-full-screen .assessment-wrapper,
+:-ms-fullscreen .assessment-wrapper {
+  min-height: 100vh !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  overflow: hidden !important;
+  background-color: $surface-color !important; 
+}
+
+/* Make topbar fixed inside fullscreen so sticky offsets are predictable */
+:fullscreen .assessment-top-bar,
+:-webkit-full-screen .assessment-top-bar,
+:-moz-full-screen .assessment-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+}
+
+/* Give the main container top padding equal to topbar height when in fullscreen */
+:fullscreen .assessment-container,
+:-webkit-full-screen .assessment-container,
+:-moz-full-screen .assessment-container {
+  padding-top: $topbar-height;
+  min-height: calc(100vh - #{$topbar-height});
+  background-color: $surface-color !important; 
+}
+
+/* Adjust sidebar sticky wrapper top offset inside fullscreen */
+:fullscreen .sections-sidebar-inner,
+:-webkit-full-screen .sections-sidebar-inner,
+:-moz-full-screen .sections-sidebar-inner {
+  top: 0 !important;
+}
+
+
+.assessment-fullscreen-active {
+  height: 100vh !important;
+  overflow: hidden !important;
+  background-color: $surface-color !important;
+}
+.assessment-wrapper:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: $surface-color;
+  overflow: hidden;
+}
+
+.assessment-body {
+  display: flex;
+  height: calc(100vh - var(--header-height));
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .assessment-container { flex-direction:column; }
+  .side-panel { width:100%; max-width:100%; }
+  .sections-sidebar { position:relative; top:auto; min-height:auto; }
+  .palette-grid { grid-template-columns: repeat(4, 1fr); gap:8px; }
+  .question-actions { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; }
+  .palette-actions.sidebar-submit { flex-direction: column; gap:8px; position: static !important; width: auto !important; padding: 12px; }
+  .confirm-dialog { width: 92%; }
+
+  /* reduce button gap on small screens slightly */
+  .question-actions .footer-left,
+  .question-actions .footer-right {
+    gap: 8px !important;
+  }
+
+  /* scale down button size a bit on small screens */
+  .question-actions .p-button { min-width: 120px; height: 48px; font-size: 14px; }
+  .palette-actions .p-button { min-width: 120px; height: 44px; font-size: 14px; }
+}
+
+/* Ensure root can grow to full height when the document enters fullscreen */
+html, body, app-root {
+  height: 100%;
+}
