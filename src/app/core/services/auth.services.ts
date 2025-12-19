@@ -1,7 +1,7 @@
 @Injectable({ providedIn: 'root' })
 export class QuestionApiService {
 
-  private baseUrl = 'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1/quizzes/1';
+  private baseUrl = 'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1/quizzes/2';
 
   constructor(private http: HttpClient) {}
 
