@@ -1,1 +1,105 @@
-<p>start-assessment works!</p>
+<div class="page-background">
+  <div class="assessment-card">
+
+    <header class="header">
+      <h1 class="title">Software Engineer Intern Assessment</h1>
+      <p class="subtitle">
+        Please read the following instructions carefully before you begin.
+      </p>
+    </header>
+
+    <section class="metrics-row">
+      <div class="metric-card">
+        <p class="metric-label">Total Duration</p>
+        <p class="metric-value">
+          {{ totalDurationMinutes }} Minutes
+        </p>
+      </div>
+
+      <div class="metric-card">
+        <p class="metric-label">Total Questions</p>
+        <p class="metric-value">
+          {{ totalQuestions }}
+        </p>
+      </div>
+    </section>
+
+    <section class="rules-section">
+      <h2 class="rules-heading">Rules &amp; Guidelines</h2>
+
+      <div class="rule-row">
+        <i class="pi pi-video rule-icon"></i>
+        <div class="rule-text">
+          <p class="rule-title">Proctoring</p>
+          <p class="rule-description">
+            This is a proctored exam. Your webcam and microphone must remain on throughout the duration.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule-row">
+        <i class="pi pi-angle-up rule-icon"></i>
+        <div class="rule-text">
+          <p class="rule-title">Navigation</p>
+          <p class="rule-description">
+            Do not refresh the page or use the browser’s back/forward buttons. Use the in-exam navigation only.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule-row">
+        <i class="pi pi-shield rule-icon"></i>
+        <div class="rule-text">
+          <p class="rule-title">Academic Integrity</p>
+          <p class="rule-description">
+            Any form of cheating or plagiarism will result in immediate disqualification.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule-row">
+        <i class="pi pi-list rule-icon"></i>
+        <div class="rule-text">
+          <p class="rule-title">Answering Questions</p>
+          <p class="rule-description">
+            Use the ‘Next’ and ‘Previous’ buttons to move between questions. You can ‘Mark for Review’ to return later.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule-row">
+        <i class="pi pi-check-circle rule-icon"></i>
+        <div class="rule-text">
+          <p class="rule-title">Submission</p>
+          <p class="rule-description">
+            The exam will be submitted automatically when the timer ends. You can also submit manually at any point.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-row">
+      <div class="agreement">
+        <input
+          id="agree"
+          type="checkbox"
+          [checked]="isAgreed"
+          (change)="onToggleAgreement()"
+        />
+        <label for="agree">
+          I have read and understood all the instructions.
+        </label>
+      </div>
+
+      <button
+        class="start-btn"
+        [class.enabled]="isAgreed"
+        [disabled]="!isAgreed"
+        (click)="onStartExam()"
+      >
+        Start Exam
+      </button>
+    </footer>
+
+  </div>
+</div>
