@@ -4,6 +4,7 @@
   max-width: 1250px;
   margin: 0 auto;
   align-items: flex-start;
+  padding-top: 70px;
 }
 
 .dashboard-left {
@@ -14,7 +15,7 @@
 }
 
 .welcome-section h2 {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   color: #1f2937;
   margin-bottom: 5px;
@@ -24,14 +25,12 @@
   font-size: 15px;
   color: #6b7280;
   line-height: 1.4;
-  margin-bottom: 16px;
+  margin-bottom: 5px;
 }
 
 .score-summary-heading {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  color: #111827;
-  margin-bottom: 8px;
 }
 
 .score-summary-cards {
