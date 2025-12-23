@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+.forgot-wrapper {
+  min-height: 100vh;
+  margin-top: 80px;
+  background: #f6f9fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont;
+  padding: 24px;
+}
+
+.forgot-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px 30px;
+  box-shadow: 0 16px 32px rgba(16, 24, 40, 0.12);
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.step span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.step.active {
+  color: #1677ff;
+}
+
+.step.active span {
+  background: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+}
+
+.line {
+  width: 34px;
+  height: 2px;
+  background: #e5e7eb;
+  margin: 0 8px;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-top: 18px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.15);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  background: #1677ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #1677ff;
+  text-decoration: none;
+}

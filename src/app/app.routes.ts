@@ -1,57 +1,42 @@
 import { Routes } from '@angular/router';
-import { MyResultsComponent } from './private/components/my-results/my-results.component';
 import { Home } from './private/components/home/home';
-import { StartAssessment } from './private/components/start-assessment/start-assessment';
-import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
-import { EndAssessment } from './private/components/end-assessment/end-assessment';
-import { Dashboard } from './private/components/dashboard/dashboard'; 
-import { AllExams } from './private/components/all-exams/all-exams';
-
+import { Login } from './core/components/auth/login/login';
+import { Signup } from './core/components/auth/signup/signup';
+import { ForgotPassword } from './core/components/auth/forgot-password/forgot-password';
+import { VerifyOtp } from './core/components/auth/verify-otp/verify-otp';
+import { ResetPassword } from './core/components/auth/reset-password/reset-password';
 
 export const routes: Routes = [
+  // Public Routes
   {
     path: '',
-    pathMatch: 'full',
-    redirectTo: 'home'
-  },
-  {
-    path: 'home',
     component: Home
   },
   {
+    path: 'login',
+    component: Login
+  },
+  {
+  path: 'forgot-password',
+  component: ForgotPassword
+},
+ { path: 'verify-otp', component: VerifyOtp },
+  { path: 'reset-password', component: ResetPassword },
+  {
+    path: 'signup',
+    component: Signup
+  },
+
+  // Private Routes
+  {
     path: 'private',
     children: [
-      { 
-         path: 'my-results',
-         component: MyResultsComponent 
-      },
-      {
-        path: 'exams',
-        component: AllExams
-      },
-      {
-        path: 'start-assessment',
-        component: StartAssessment
-      },
-      {
-        path: 'attempt-assessment',
-        component: AttemptAssessment
-      },
-      {
-        path: 'end-assessment',
-        component: EndAssessment
-      },
-      {
-        path: "dashboard",
-        component: Dashboard
-      }
     ]
   },
 
   // Fallback
   {
     path: '**',
-    redirectTo: '',
-    pathMatch: 'full'
+    redirectTo: ''
   }
 ];
