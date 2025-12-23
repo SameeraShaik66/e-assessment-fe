@@ -1,0 +1,388 @@
+{
+    "id": 101,
+    "title": "Aptitude + Technical + Essay Test",
+    "description": "Combined assessment",
+    "category": "Assessment",
+    "difficulty": "MEDIUM",
+    "isPublished": true,
+    "timeLimitSeconds": 3600,
+    "gradingMode": "AUTO",
+    "version": 1,
+    "attemptId": null,
+    "sections": [
+        {
+            "id": 1,
+            "title": "Aptitude Section",
+            "position": 1,
+            "shuffleQuestions": true,
+            "questions": [
+                {
+                    "id": 1001,
+                    "type": "MCQ",
+                    "text": "If a train travels 60 km in 1 hour 30 minutes, what is its speed?",
+                    "options": ["40 km/h", "45 km/h", "50 km/h", "60 km/h"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 1
+                },
+                {
+                    "id": 1002,
+                    "type": "MCQ",
+                    "text": "What is 15% of 240?",
+                    "options": ["32", "36", "30", "28"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 2
+                },
+                {
+                    "id": 1003,
+                    "type": "MCQ",
+                    "text": "A man buys a shirt for ₹800 and sells it for ₹920. What is his profit percentage?",
+                    "options": ["10%", "12%", "15%", "20%"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 3
+                },
+                {
+                    "id": 1004,
+                    "type": "MCQ",
+                    "text": "What is the next number in the series: 2, 6, 12, 20, 30, ?",
+                    "options": ["36", "38", "40", "42"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 4
+                },
+                {
+                    "id": 1005,
+                    "type": "MCQ",
+                    "text": "Solve: (144 ÷ 12) × 3",
+                    "options": ["30", "33", "36", "40"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 5
+                },
+                {
+                    "id": 1006,
+                    "type": "MCQ",
+                    "text": "A sum doubles itself in 8 years. What is the annual simple interest rate?",
+                    "options": ["10%", "12.5%", "15%", "20%"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 6
+                },
+                {
+                    "id": 1007,
+                    "type": "MCQ",
+                    "text": "Which number is the odd one out? 4, 9, 16, 21, 25",
+                    "options": ["4", "9", "16", "21"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 7
+                },
+                {
+                    "id": 1008,
+                    "type": "MCQ",
+                    "text": "A box contains 6 red, 4 blue, and 5 green balls. Probability of picking a blue ball?",
+                    "options": ["4/15", "4/14", "4/13", "4/5"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 8
+                },
+                {
+                    "id": 1009,
+                    "type": "MCQ",
+                    "text": "What is the average of 10, 20, 30, 40, 50?",
+                    "options": ["25", "30", "35", "40"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 9
+                },
+                {
+                    "id": 1010,
+                    "type": "MCQ",
+                    "text": "If 3 workers finish a job in 12 days, how many days will 6 workers take?",
+                    "options": ["3 days", "4 days", "6 days", "9 days"],
+                    "media": "{}",
+                    "points": 5,
+                    "required": true,
+                    "position": 10
+                },
+                {
+                    "id": 1011,
+                    "type": "MCQ",
+                    "text": "What is the square root of 1296?",
+                    "options": ["34", "35", "36", "37"],
+                    "points": 5, "required": true, "media": "{}", "position": 11
+                },
+                {
+                    "id": 1012,
+                    "type": "MCQ",
+                    "text": "Find the missing term: 5, 11, 23, 47, ?",
+                    "options": ["95", "96", "97", "98"],
+                    "points": 5, "required": true, "media": "{}", "position": 12
+                },
+                {
+                    "id": 1013,
+                    "type": "MCQ",
+                    "text": "Solve: 48% of 250",
+                    "options": ["100", "110", "120", "130"],
+                    "points": 5, "required": true, "media": "{}", "position": 13
+                },
+                {
+                    "id": 1014,
+                    "type": "MCQ",
+                    "text": "A clock gains 10 minutes in 24 hours. How many minutes will it gain in 6 days?",
+                    "options": ["30", "40", "50", "60"],
+                    "points": 5, "required": true, "media": "{}", "position": 14
+                },
+                {
+                    "id": 1015,
+                    "type": "MCQ",
+                    "text": "What is the ratio of 2 hours to 90 minutes?",
+                    "options": ["2:1", "4:3", "3:2", "5:4"],
+                    "points": 5, "required": true, "media": "{}", "position": 15
+                },
+                {
+                    "id": 1016,
+                    "type": "MCQ",
+                    "text": "What is the HCF of 24 and 36?",
+                    "options": ["6", "8", "12", "18"],
+                    "points": 5, "required": true, "media": "{}", "position": 16
+                },
+                {
+                    "id": 1017,
+                    "type": "MCQ",
+                    "text": "What is the value of (3/4) ÷ (6/8)?",
+                    "options": ["1", "1.2", "1.5", "2"],
+                    "points": 5, "required": true, "media": "{}", "position": 17
+                },
+                {
+                    "id": 1018,
+                    "type": "MCQ",
+                    "text": "If selling price is ₹500 and loss is 20%, what is cost price?",
+                    "options": ["₹600", "₹625", "₹650", "₹700"],
+                    "points": 5, "required": true, "media": "{}", "position": 18
+                },
+                {
+                    "id": 1019,
+                    "type": "MCQ",
+                    "text": "What is the cube of 9?",
+                    "options": ["729", "512", "343", "900"],
+                    "points": 5, "required": true, "media": "{}", "position": 19
+                },
+                {
+                    "id": 1020,
+                    "type": "MCQ",
+                    "text": "Simplify: 3(4 + 5) − 6",
+                    "options": ["21", "24", "27", "30"],
+                    "points": 5, "required": true, "media": "{}", "position": 20
+                }
+            ]
+        },
+
+        {
+            "id": 2,
+            "title": "Technical Section",
+            "position": 2,
+            "shuffleQuestions": true,
+            "questions": [
+                {
+                    "id": 2001,
+                    "type": "MCQ",
+                    "text": "What will be the output of the following pseudocode for p = 3 and q = 4?",
+            
+                    "options": ["None of the options", "7", "12", "8"],
+                    "points": 5, "required": true, "media": "{}", "position": 1
+                },
+                {
+                    "id": 2002,
+                    "type": "MCQ",
+                    "text": "Which language runs in a web browser?",
+                    "options": ["C", "Java", "JavaScript", "Python"],
+                    "points": 5, "required": true, "media": "{}", "position": 2
+                },
+                {
+                    "id": 2003,
+                    "type": "MCQ",
+                    "text": "Which SQL command is used to fetch data?",
+                    "options": ["GET", "READ", "SELECT", "EXTRACT"],
+                    "points": 5, "required": true, "media": "{}", "position": 3
+                },
+                {
+                    "id": 2004,
+                    "type": "MCQ",
+                    "text": "OOP stands for?",
+                    "options": ["Only Object Programs", "Object Oriented Programming", "Original Open Program", "None"],
+                    "points": 5, "required": true, "media": "{}", "position": 4
+                },
+                {
+                    "id": 2005,
+                    "type": "MCQ",
+                    "text": "What is the main function of the Control Unit in a computer?",
+                    "options": ["To execute instructions", "To transfer data between input and output devices", 
+"To perform arithmetic operations", "To store data"],
+                    "points": 5, "required": true, "media": "{}", "position": 5
+                },
+                {
+                    "id": 2006,
+                    "type": "MCQ",
+                    "text": "In the context of a Binary Search Tree (BST), which of the following statements is correct regarding its properties and operations? ",
+                    "options": ["The left subtree of a node contains only nodes with keys less than the node's key. The right subtree of a node contains only nodes with keys greater than the node's key.Both the left and right subtrees must also be binary search trees.", 
+                    "The left subtree can contain nodes with keys greater than the node's key.The right subtree can contain nodes with keys less than the node's key.The structure must maintain a balanced height at all times to guarantee \n(O(log n)) time complexity.", 
+                    "Duplicate keys are always allowed and stored in the left subtree.The inorder traversal of a BST results in a randomly ordered sequence of elements.The height of a BST is always guaranteed to be logarithmic, regardless of insertion order", 
+"Deletion operations in a BST do not require re-balancing the tree.The minimum element is found by traversing the rightmost nodes from the root.The maximum element is found by traversing the leftmost nodes from the root.",
+                    "Both the left and right subtrees must also be binary search trees.",
+                    "None of the options"
+],
+                    "points": 5, "required": true, "media": "{}", "position": 6
+                },
+                {
+                    "id": 2007,
+                    "type": "MCQ",
+                    "text": "Which is a NoSQL database?",
+                    "options": ["MySQL", "MongoDB", "Oracle", "PostgreSQL"],
+                    "points": 5, "required": true, "media": "{}", "position": 7
+                },
+                {
+                    "id": 2008,
+                    "type": "MCQ",
+                    "text": "Which sorting algorithm has O(n log n) complexity on average?",
+                    "options": ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"],
+                    "points": 5, "required": true, "media": "{}", "position": 8
+                },
+                {
+                    "id": 2009,
+                    "type": "MCQ",
+                    "text": "Which keyword is used to create a class in Python?",
+                    "options": ["class", "def", "struct", "object"],
+                    "points": 5, "required": true, "media": "{}", "position": 9
+                },
+                {
+                    "id": 2010,
+                    "type": "MCQ",
+                    "text": "Which data structure uses LIFO?",
+                    "options": ["Queue", "Stack", "Array", "Linked List"],
+                    "points": 5, "required": true, "media": "{}", "position": 10
+                },
+                {
+                    "id": 2011,
+                    "type": "MCQ",
+                    "text": "Which is a backend framework?",
+                    "options": ["React", "Angular", "Django", "Vue"],
+                    "points": 5, "required": true, "media": "{}", "position": 11
+                },
+                {
+                    "id": 2012,
+                    "type": "MCQ",
+                    "text": "Which keyword is used for inheritance in Java?",
+                    "options": ["inherits", "extends", "implements", "derive"],
+                    "points": 5, "required": true, "media": "{}", "position": 12
+                },
+                {
+                    "id": 2013,
+                    "type": "MCQ",
+                    "text": "Which of these is NOT an operating system?",
+                    "options": ["Windows", "Linux", "Oracle", "MacOS"],
+                    "points": 5, "required": true, "media": "{}", "position": 13
+                },
+                {
+                    "id": 2014,
+                    "type": "MCQ",
+                    "text": "Which database uses SQL?",
+                    "options": ["MongoDB", "Firebase", "MySQL", "Cassandra"],
+                    "points": 5, "required": true, "media": "{}", "position": 14
+                },
+                {
+                    "id": 2015,
+                    "type": "MCQ",
+                    "text": "Which language is used for Android development?",
+                    "options": ["Swift", "Kotlin", "PHP", "Ruby"],
+                    "points": 5, "required": true, "media": "{}", "position": 15
+                },
+                {
+                    "id": 2016,
+                    "type": "MCQ",
+                    "text": "Which is a cloud platform?",
+                    "options": ["AWS", "React", "Linux", "C++"],
+                    "points": 5, "required": true, "media": "{}", "position": 16
+                },
+                {
+                    "id": 2017,
+                    "type": "MCQ",
+                    "text": "Which symbol is used for comments in Java?",
+                    "options": ["#", "//", "?", "<!-- -->"],
+                    "points": 5, "required": true, "media": "{}", "position": 17
+                },
+                {
+                    "id": 2018,
+                    "type": "MCQ",
+                    "text": "Which of these is a scripting language?",
+                    "options": ["C", "C++", "Python", "Java"],
+                    "points": 5, "required": true, "media": "{}", "position": 18
+                },
+                {
+                    "id": 2019,
+                    "type": "MCQ",
+                    "text": "An IP address is of how many bits?",
+                    "options": ["16", "32", "48", "64"],
+                    "points": 5, "required": true, "media": "{}", "position": 19
+                },
+                {
+                    "id": 2020,
+                    "type": "MCQ",
+                    "text": "Which of these is used to handle exceptions?",
+                    "options": ["try-catch", "if-else", "for loop", "switch"],
+                    "points": 5, "required": true, "media": "{}", "position": 20
+                }
+            ]
+        },
+
+        {
+            "id": 3,
+            "title": "Essay Section",
+            "position": 3,
+            "shuffleQuestions": false,
+            "questions": [
+                {
+                    "id": 3001,
+                    "type": "ESSAY",
+                    "text": "Explain the importance of problem-solving skills in software development.",
+                    "options": [],
+                    "media": "{}",
+                    "points": 20,
+                    "required": true,
+                    "position": 1
+                },
+                {
+                    "id": 3002,
+                    "type": "ESSAY",
+                    "text": "Describe a real-life scenario where teamwork improved the success of a project.",
+                    "options": [],
+                    "media": "{}",
+                    "points": 20,
+                    "required": true,
+                    "position": 2
+                },
+                {
+                    "id": 3003,
+                    "type": "ESSAY",
+                    "text": "Discuss the impact of emerging technologies like AI and cloud computing on society.",
+                    "options": [],
+                    "media": "{}",
+                    "points": 20,
+                    "required": true,
+                    "position": 3
+                }
+            ]
+        }
+    ]
+}

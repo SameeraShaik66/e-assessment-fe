@@ -1,14 +1,6 @@
 :host {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-.card {
-  width: 100%;
-  position: fixed;
+  display: block;
+  position: relative;
   top: 0;
   left: 0;
   z-index: 1000;
@@ -34,6 +26,11 @@
   z-index: 1001 !important;
 }
 
+::ng-deep .p-menu-overlay {
+  z-index: 1001 !important;
+}
+
+::ng-deep .p-menubar-submenu,
 ::ng-deep .p-menu-overlay {
   z-index: 1001 !important;
 }
