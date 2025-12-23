@@ -1,0 +1,118 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <!-- LEFT SIDE -->
+    <div class="auth-left">
+      <img src="/images/signup.png" alt="Students" />
+
+      <h2>Your Future Starts Here.</h2>
+      <p>
+        Connect with top companies and launch your professional
+        life through our exclusive recruitment platform.
+      </p>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="auth-right">
+      <h1>Create Student Account</h1>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" />
+
+      <div class="form-row">
+        <div>
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="Enter your mobile number" />
+        </div>
+      </div>
+
+      <label>College Name</label>
+      <input type="text" placeholder="Enter your college name" />
+
+      <div class="form-row">
+        <div>
+          <label>Branch / Department</label>
+          <select>
+            <option>Computer Science</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+          </select>
+        </div>
+
+        <!-- PASSWORD WITH EYE -->
+        <div class="password-wrapper">
+          <label>Password</label>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter a strong password"
+          />
+          <img
+            class="eye-icon"
+            [src]="
+          showPassword
+            ? '/images/eye-open.png'
+            : '/images/eye-closed.png'
+        "
+            alt="toggle"
+            (click)="togglePassword()"
+          />
+        </div>
+      </div>
+
+      <!-- UPLOAD ROW -->
+     <div class="upload-row">
+        <!-- Profile Picture -->
+<div
+  class="profile-upload"
+  (click)="profileInput.click()"
+>
+  <span>Profile Picture <b>(Optional)</b></span>
+
+    <div class="profile-circle">
+      <img src="/images/add-photo.png" alt="camera" />
+    </div>
+    <input
+      #profileInput
+      type="file"
+      accept="image/*"
+      hidden
+      (change)="onProfileSelected($event)"
+    />
+  </div>
+        <!-- Resume -->
+    <div (click)="resumeInput.click()">
+      <span>Upload Resume <b>(Optional)</b></span>
+
+      <div class="resume-upload">
+        <img src="/images/upload.png" alt="upload" />
+        <p>Drag & drop or <span>browse files</span></p>
+        <small>PDF, DOCX up to 5MB</small>
+      </div>
+
+      <!-- hidden input -->
+      <input
+        #resumeInput
+        type="file"
+        accept=".pdf,.doc,.docx"
+        hidden
+        (change)="onResumeSelected($event)"
+      />
+    </div>
+    </div>
+    <div class="login-btn-container">
+        <button class="primary-btn" (click)="createAccount()">
+        Create Account
+      </button>
+
+      <p class="bottom-text">
+        Already registered?
+        <span (click)="goToLogin()">Log in</span>
+      </p>
+      </div>
+    </div>
+  </div>
+
+  </div>
