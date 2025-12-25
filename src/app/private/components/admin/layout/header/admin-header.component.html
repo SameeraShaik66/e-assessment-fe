@@ -1,0 +1,36 @@
+
+<header class="admin-header">
+
+  <!-- Left -->
+  <div class="left">
+    <h2>Admin Dashboard</h2>
+
+    <span class="p-input-icon-left search">
+      <i class="pi pi-search"></i>
+      <input pInputText placeholder="Search..." />
+    </span>
+  </div>
+
+  <!-- Right -->
+  <div class="right">
+    <button
+      pButton
+      label="Create New Exam"
+      class="p-button-sm"
+      (click)="createExam()">
+    </button>
+
+    <i class="pi pi-bell notification">
+      <span class="badge">3</span>
+    </i>
+
+    <div class="profile">
+      <i class="pi pi-user"></i>
+      <div>
+        <div class="name">{{ adminName }}</div>
+        <div class="email">{{ adminEmail }}</div>
+      </div>
+    </div>
+  </div>
+
+</header>

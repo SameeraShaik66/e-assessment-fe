@@ -1,0 +1,47 @@
+<h2 class="page-title">Users Management</h2>
+
+<div class="table-card">
+
+  <!-- Search -->
+  <span class="p-input-icon-left search-box">
+    <i class="pi pi-search"></i>
+    <input
+      pInputText
+      type="text"
+      placeholder="Search users"
+      [(ngModel)]="searchText" />
+  </span>
+
+  <!-- Table -->
+  <p-table
+    [value]="users"
+    [paginator]="true"
+    [rows]="5"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-user>
+      <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <p-tag
+            [value]="user.status"
+            [severity]="user.status === 'ACTIVE' ? 'success' : 'danger'">
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>

@@ -1,0 +1,61 @@
+<div class="admin-layout">
+
+<aside class="sidebar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <i class="pi pi-shield"></i>
+    <span>Admin Panel</span>
+  </div>
+
+  <!-- Menu -->
+  <nav class="menu">
+    <a routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <i class="pi pi-chart-pie"></i>
+        <span>Admin Dashboard</span>
+    </a>
+
+
+    <a routerLink="users" routerLinkActive="active">
+      <i class="pi pi-users"></i>
+      <span>Users</span>
+    </a>
+
+    <a routerLink="exams" routerLinkActive="active">
+      <i class="pi pi-file"></i>
+      <span>Exams</span>
+    </a>
+
+    <a routerLink="settings" routerLinkActive="active">
+        <i class="pi pi-cog"></i>
+        <span>Settings</span>
+    </a>
+  </nav>
+
+  <!-- Profile / Logout -->
+  <div class="profile">
+    <div class="profile-info">
+      <i class="pi pi-user"></i>
+      <span>{{ adminName }}</span>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">
+      <i class="pi pi-sign-out"></i>
+      Logout
+    </button>
+  </div>
+
+</aside>
+
+<div class="main">
+  <app-admin-header></app-admin-header>
+
+<!-- Content -->
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+
+
+</div>
