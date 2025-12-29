@@ -6,7 +6,7 @@ import { AttemptAssessment } from './private/components/attempt-assessment/attem
 import { EndAssessment } from './private/components/end-assessment/end-assessment';
 import { Dashboard } from './private/components/dashboard/dashboard'; 
 import { AllExams } from './private/components/all-exams/all-exams';
-
+import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
 
 export const routes: Routes = [
   {
@@ -42,9 +42,14 @@ export const routes: Routes = [
         component: EndAssessment
       },
       {
+        path: 'exam-settings',
+        component: ExamSettingsComponent
+      },
+      {
         path: "dashboard",
         component: Dashboard
       }
+      
     ]
   },
 
