@@ -1,5 +1,7 @@
 /* src/app/private/components/my-results/my-results.component.scss */
-
+.page-content{
+  margin-top: 64px;
+}
 /* Basic surface / card look (adjust to your theme variables) */
 .surface-card {
   background: var(--surface-0);
