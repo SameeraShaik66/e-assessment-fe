@@ -1,1 +1,66 @@
-<p>end-assessment works!</p>
+<div class="page">
+  <!-- SUCCESS ICON -->
+  <div class="success-icon">
+    <img src="/images/success-check.png" alt="success" />
+  </div>
+  <h1 class="title">Your Exam Has Been Submitted!</h1>
+  <p class="desc">
+    Your responses have been successfully recorded. Thank you for your participation.
+    We will review your submission and get back to you soon.
+  </p>
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <p class="label">Total Questions</p>
+      <h2 class="value">{{ totalQuestions }}</h2>
+    </div>
+    <div class="stat-card">
+      <p class="label">Answered</p>
+      <h2 class="value">{{ answered }}</h2>
+    </div>
+    <div class="stat-card">
+      <p class="label">Time Taken</p>
+      <h2 class="value">{{ timeTaken }}</h2>
+    </div>
+  </div>
+  <!-- WHAT HAPPENS NEXT -->
+  <div class="what-next">
+  <h3>WHAT HAPPENS NEXT?</h3>
+  <div class="timeline">
+    <!-- STEP 1 -->
+    <div class="step completed">
+      <div class="icon-circle top-icon">
+        <img src="/images/submitted-blue.png" />
+      </div>
+      <p class="title">Exam Submitted</p>
+      <p class="date">Oct 26</p>
+    </div>
+    <!-- STEP 2 -->
+    <div class="step inprogress">
+      <div class="icon-circle top-icon">
+        <img src="/images/review-blue.png" />
+      </div>
+      <p class="title">Review in Progress</p>
+      <p class="date">Oct 27</p>
+    </div>
+    <!-- STEP 3 -->
+    <div class="step pending">
+      <div class="icon-circle top-icon">
+        <img src="/images/results-gray.png" />
+      </div>
+      <p class="title">Results Published</p>
+      <p class="date">By Nov 5</p>
+    </div>
+  </div>
+</div>
+  <p class="note">
+    Results will be communicated via email and will also be available on your dashboard.
+  </p>
+  <button class="back-btn" (click)="goHome()">⬅ Back to Dashboard</button>
+  <footer class="copyright">
+    © 2025 AVK E-Assessment Platform. All rights reserved.
+    <span class="links">
+      <a href="#">Help Center</a> | <a href="#">Contact Support</a>
+    </span>
+  </footer>
+</div>

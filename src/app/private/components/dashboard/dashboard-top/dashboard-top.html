@@ -1,0 +1,49 @@
+<div class="dashboard-wrapper">
+
+    <!-- LEFT SIDE CONTENT -->
+    <div class="dashboard-left">
+
+      <!-- WELCOME SECTION -->
+      <div class="welcome-section">
+        <h2>Welcome back, {{ userName }}!</h2>
+        <p class="dashboard-subtitle">Here's a summary of your exam activities.</p>
+      </div>
+
+      <!-- SCORE SUMMARY -->
+      <h3 class="score-summary-heading">Score Summary</h3>
+
+      <div class="score-summary-cards">
+        <p-card class="summary-card">
+          <div class="card-title">Total Attempts</div>
+          <div class="card-number">{{ totalAttempts }}</div>
+        </p-card>
+
+        <p-card class="summary-card">
+          <div class="card-title">Best Performance</div>
+          <div class="card-number">{{ bestPerformance }}%</div>
+        </p-card>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE CONTENT -->
+    <div class="dashboard-right">
+      <div class="profile-card-wrapper">
+        <p-card class="profile-card">
+          <div class="profile-top">
+            <span class="profile-heading">Profile Completeness</span>
+            <span class="profile-percent">{{ profilePercent }}%</span>
+          </div>
+
+          <p-progressBar [value]="profilePercent" [showValue]="false" class="mt-2"></p-progressBar>
+
+          <p class="dashboard-subtitle profile-text">
+            Complete your profile to get noticed by top recruiters!
+          </p>
+           
+          <button class="update-profile-btn" (click)="goProfile()">Update Profile</button>
+        </p-card>
+      </div>
+    </div>
+
+</div>

@@ -1,0 +1,114 @@
+<section class="exams-page">
+  <header class="page-header">
+    <div>
+      <h1>All Exams</h1>
+      <p class="subtitle">Browse and attempt exams available for you.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="ghost-btn">
+        <span class="pi pi-question-circle" aria-hidden="true"></span>
+        Help & Support
+      </button>
+      <button type="button" class="primary-btn">
+        <span class="pi pi-plus" aria-hidden="true"></span>
+        New Assessment
+      </button>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="search">
+      <span class="pi pi-search" aria-hidden="true"></span>
+      <input
+        type="search"
+        placeholder="Search exams or companies"
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <div class="filter-actions">
+      <label class="filter">
+        <span class="label">Sort by:</span>
+        <select [value]="sort()" (change)="setSort($any($event.target).value)">
+          @for (option of sortOptions; track option.key) {
+            <option [value]="option.key">
+              {{ option.label }}
+            </option>
+          }
+        </select>
+      </label>
+
+      <label class="filter">
+        <span class="label">Status:</span>
+        <select [value]="statusFilter()" (change)="setStatusFilter($any($event.target).value)">
+          @for (option of statusOptions; track option.key) {
+            <option [value]="option.key">
+              {{ option.label }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="exam-grid" role="list">
+    @if (filteredExams().length === 0) {
+      <div class="empty-state">
+        <span class="pi pi-search" aria-hidden="true"></span>
+        <div>
+          <p class="empty-title">No exams match your filters</p>
+          <p class="empty-subtitle">Try clearing the search or adjusting the status.</p>
+        </div>
+      </div>
+    } @else {
+      @for (exam of filteredExams(); track exam.id) {
+        <article class="exam-card" role="listitem">
+          <div class="card-main">
+            <div class="title-row">
+              <div class="title-block">
+                <h2>
+                  {{ exam.title }}
+                  <span class="badge"
+                        [class.live]="exam.status === 'live'"
+                        [class.upcoming]="exam.status === 'upcoming'"
+                        [class.closed]="exam.status === 'closed'">
+                    {{ statusLabel(exam.status) }}
+                  </span>
+                </h2>
+                <p class="company">{{ exam.company }} · {{ exam.roleType }}</p>
+                <div class="meta">
+                  <span>
+                    <span class="pi pi-clock" aria-hidden="true"></span>
+                    {{ exam.durationMins }} Mins
+                  </span>
+                  <span>
+                    <span class="pi pi-list" aria-hidden="true"></span>
+                    {{ exam.questions }} Questions
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            @if (exam.startsAt) {
+              <span class="hint">{{ exam.startsAt }}</span>
+            }
+            <button
+              type="button"
+              class="cta"
+              [class.is-live]="exam.status === 'live'"
+              [class.is-ghost]="exam.status !== 'live'"
+              [disabled]="exam.ctaDisabled"
+            >
+              {{ exam.ctaLabel }}
+            </button>
+          </div>
+        </article>
+      }
+    }
+  </div>
+</section>
+
+

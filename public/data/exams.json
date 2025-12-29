@@ -1,0 +1,50 @@
+[
+  {
+    "id": "frontend-dev",
+    "title": "Frontend Developer Assessment",
+    "company": "TechSolutions Inc.",
+    "roleType": "Internship",
+    "durationMins": 60,
+    "questions": 50,
+    "status": "live",
+    "postedOn": "Today",
+    "ctaLabel": "Attempt Now"
+  },
+  {
+    "id": "dsa",
+    "title": "Data Structures & Algorithms",
+    "company": "Code Innovators",
+    "roleType": "Full-Time",
+    "durationMins": 90,
+    "questions": 30,
+    "status": "upcoming",
+    "startsAt": "Starts Tomorrow",
+    "postedOn": "2d ago",
+    "ctaLabel": "Attempt (Starts Tomorrow)",
+    "ctaDisabled": true
+  },
+  {
+    "id": "backend-quiz",
+    "title": "Backend Engineering Quiz",
+    "company": "DataFlow Systems",
+    "roleType": "Internship",
+    "durationMins": 45,
+    "questions": 40,
+    "status": "closed",
+    "postedOn": "5d ago",
+    "ctaLabel": "Closed",
+    "ctaDisabled": true
+  },
+  {
+    "id": "ux-ui",
+    "title": "UX/UI Design Principles Test",
+    "company": "Creative Minds Co.",
+    "roleType": "Full-Time",
+    "durationMins": 60,
+    "questions": 25,
+    "status": "live",
+    "postedOn": "1w ago",
+    "ctaLabel": "Attempt Now"
+  }
+]
+

@@ -1,0 +1,93 @@
+/* Dashboard container: left exams */
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.left-panel {
+  width: 65%;
+}
+ 
+
+/* Section titles */
+.section-title {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 15px;
+}
+
+/* Exam cards */
+.exam-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 24px;
+  margin-bottom: 1px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 2px 8px;
+}
+/* Apply top spacing ONLY to the second section */
+.left-panel h3.section-title:not(:first-child) {
+  margin-top: 20px;
+}
+/* Exam info text */
+.exam-info {
+  h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  p {
+    color: #6c6c6c;
+    font-size: 14px;
+  }
+}
+
+/* Buttons */
+.primary-btn, .view-details-btn, .view-results-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+/* Start Exam (blue fill) */
+.primary-btn {
+  background: #137fec;
+  color: #fff;
+  border: none;
+
+  &:hover {
+    background: #0f5bc4;
+  }
+}
+
+/* View Details (no border, black text) */
+.view-details-btn {
+  background: #eee9e9;
+  color: #333;
+  border: none;
+  font-weight: 600;
+  &:hover {
+  background: #bdbebe;
+}
+}
+
+/* View Results (outlined) */
+.view-results-btn {
+  background: #cfdbf1;
+  color: #287ae6;
+  border: none;
+  font-weight: 600;
+  &:hover {
+    background: #85a8e7;
+  }
+}
+
