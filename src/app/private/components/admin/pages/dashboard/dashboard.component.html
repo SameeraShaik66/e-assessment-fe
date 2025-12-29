@@ -3,57 +3,90 @@
   <!-- Stats (Top Row) -->
   <div class="stats-grid">
     <p-card *ngFor="let stat of stats" class="stat-card">
-      <div class="stat-content" [ngClass]="stat.color">
-        <div>
-          <div class="stat-title">{{ stat.title }}</div>
-          <div class="stat-value">{{ stat.value }}</div>
-        </div>
-        <i class="{{ stat.icon }} stat-icon"></i>
+      <div class="stat-content">
+        <div class="stat-title">{{ stat.title }}</div>
+        <div class="stat-value">{{ stat.value }}</div>
       </div>
     </p-card>
   </div>
 
-  <!-- Middle Section: Activity + Quick Access -->
+  <!-- Middle Section -->
   <div class="dashboard-middle">
 
-    <!-- Recent Activity (LEFT) -->
-    <p-card class="activity-card">
-      <h3>Recent Activity</h3>
+    <!-- LEFT COLUMN -->
+    <div class="dashboard-left">
 
-      <p-table [value]="activities" responsiveLayout="scroll">
-        <ng-template pTemplate="header">
-          <tr>
-            <th>Time</th>
-            <th>User</th>
-            <th>Action</th>
-            <th>Status</th>
-          </tr>
-        </ng-template>
+      <!-- Student Registrations -->
+<p-card class="chart-card registrations-card">
 
-        <ng-template pTemplate="body" let-row>
-          <tr>
-            <td>{{ row.time }}</td>
-            <td>{{ row.user }}</td>
-            <td>{{ row.action }}</td>
-            <td>
-              <p-tag
-                [value]="row.status"
-                [severity]="
-                  row.status === 'SUCCESS' ? 'success' :
-                  row.status === 'WARNING' ? 'warn' :
-                  'info'
-                ">
-              </p-tag>
-            </td>
-          </tr>
-        </ng-template>
-      </p-table>
-    </p-card>
+  <div class="chart-header">
+    <div class="chart-title">Student Registrations</div>
+    <div class="chart-value">{{ registrationsCount }}</div>
 
-    <!-- Quick Access (RIGHT) -->
+    <div class="chart-subtext">
+      Last 30 Days
+      <span class="positive">↑ {{ registrationsGrowth }}%</span>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <p-chart
+      type="line"
+      [data]="chartData"
+      [options]="chartOptions">
+    </p-chart>
+  </div>
+
+</p-card>
+
+
+      <!-- Recent Activity (SECOND) -->
+      <p-card class="activity-card">
+        <h3>Recent Activity</h3>
+
+        <p-table [value]="activities" responsiveLayout="scroll">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Time</th>
+              <th>User</th>
+              <th>Action</th>
+              <th>Status</th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-row>
+            <tr>
+              <td>{{ row.time }}</td>
+              <td>{{ row.user }}</td>
+              <td>{{ row.action }}</td>
+              <td>
+                <p-tag
+                  [value]="row.status"
+                  [severity]="
+                    row.status === 'SUCCESS' ? 'success' :
+                    row.status === 'WARNING' ? 'warn' :
+                    'info'
+                  ">
+                </p-tag>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-card>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
     <p-card class="quick-card">
       <h3>Quick Access</h3>
 
+      <!-- EMPTY STATE -->
+      <div *ngIf="quickAccess.length === 0" class="empty-state">
+        <i class="pi pi-inbox"></i>
+        <p>No exams available</p>
+      </div>
+
+      <!-- LIST -->
       <div
         class="quick-item"
         *ngFor="let exam of quickAccess">
@@ -70,17 +103,8 @@
           (click)="viewExam(exam)">
         </button>
       </div>
-
     </p-card>
 
   </div>
-
-  <!-- Chart (Bottom Full Width) -->
-  <p-card class="chart-card">
-    <h3>Weekly Exam Attempts</h3>
-    <div class="chart-container">
-      <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
-    </div>
-  </p-card>
 
 </div>

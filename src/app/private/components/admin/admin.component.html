@@ -1,53 +1,59 @@
 <div class="admin-layout">
 
-<aside class="sidebar">
+<!-- SIDEBAR -->
+<aside class="admin-sidebar">
 
-  <!-- Logo -->
-  <div class="logo">
-    <i class="pi pi-shield"></i>
-    <span>Admin Panel</span>
-  </div>
+  <div class="sidebar-title">Admin</div>
 
-  <!-- Menu -->
-  <nav class="menu">
-    <a routerLink="/admin"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }">
-        <i class="pi pi-chart-pie"></i>
-        <span>Admin Dashboard</span>
+  <nav class="sidebar-nav">
+    <a
+      routerLink="/admin"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <i class="pi pi-home"></i>
+      <span>Dashboard</span>
     </a>
 
-
-    <a routerLink="users" routerLinkActive="active">
-      <i class="pi pi-users"></i>
-      <span>Users</span>
-    </a>
-
-    <a routerLink="exams" routerLinkActive="active">
+    <a
+      routerLink="/admin/exams"
+      routerLinkActive="active">
       <i class="pi pi-file"></i>
       <span>Exams</span>
     </a>
 
-    <a routerLink="settings" routerLinkActive="active">
-        <i class="pi pi-cog"></i>
-        <span>Settings</span>
+    <a
+      routerLink="/admin/users"
+      routerLinkActive="active">
+      <i class="pi pi-users"></i>
+      <span>Students</span>
     </a>
+
+    <a
+      routerLink="/admin/leaderboard"
+      routerLinkActive="active">
+      <i class="pi pi-chart-bar"></i>
+      <span>Leaderboard</span>
+    </a>
+
+
+    <a
+      routerLink="/admin/settings"
+      routerLinkActive="active">
+      <i class="pi pi-cog"></i>
+      <span>Settings</span>
+    </a>
+
+    <!-- LOGOUT -->
+<div class="sidebar-logout">
+  <a (click)="logout()">
+    <i class="pi pi-sign-out"></i>
+    <span>Logout</span>
+  </a>
+</div>
   </nav>
 
-  <!-- Profile / Logout -->
-  <div class="profile">
-    <div class="profile-info">
-      <i class="pi pi-user"></i>
-      <span>{{ adminName }}</span>
-    </div>
-
-    <button class="logout-btn" (click)="logout()">
-      <i class="pi pi-sign-out"></i>
-      Logout
-    </button>
-  </div>
-
 </aside>
+
 
 <div class="main">
   <app-admin-header></app-admin-header>
@@ -56,6 +62,5 @@
 <main class="content">
   <router-outlet></router-outlet>
 </main>
-
 
 </div>

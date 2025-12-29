@@ -34,29 +34,35 @@ export class AdminDashboardComponent implements OnInit {
   loading = true;
   error = false;
 
-  /* ---------- STATS ---------- */
-  stats: any[] = [];
+  /* ---------- STATS (DEFAULT = 0) ---------- */
+  stats = [
+    { title: 'Total Students Registered', value: 0 },
+    { title: 'Active Exams', value: 0 },
+    { title: 'Total Submissions', value: 0 },
+    { title: 'Pending Reviews', value: 0 }
+  ];
+
+  /* ---------- STUDENT REGISTRATIONS METRIC ---------- */
+  registrationsCount = 0;
+  registrationsGrowth = 0;
 
   /* ---------- RECENT ACTIVITY ---------- */
   activities: any[] = [];
 
   /* ---------- QUICK ACCESS ---------- */
-  quickAccess = [
-    { id: 1, title: 'Java Basics', date: 'Active · Today' },
-    { id: 2, title: 'Angular Fundamentals', date: 'Draft · Yesterday' },
-    { id: 3, title: 'Database Assessment', date: 'Closed · 2 days ago' }
-  ];
+  quickAccess: any[] = [];
 
-  /* ---------- CHART ---------- */
+  /* ---------- AREA CHART (Student Registrations) ---------- */
   chartData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     datasets: [
       {
-        label: 'Exam Attempts',
-        data: [120, 190, 300, 250, 220, 340, 410],
-        fill: false,
-        tension: 0.4,
-        borderColor: '#3b82f6'
+        data: [120, 190, 160, 210, 140, 260, 200],
+        fill: true,
+        tension: 0.45,
+        borderColor: '#2563eb',
+        backgroundColor: 'rgba(37, 99, 235, 0.12)',
+        pointRadius: 0
       }
     ]
   };
@@ -66,8 +72,12 @@ export class AdminDashboardComponent implements OnInit {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        display: true
+        display: false
       }
+    },
+    scales: {
+      x: { display: false },
+      y: { display: false }
     }
   };
 
@@ -84,11 +94,15 @@ export class AdminDashboardComponent implements OnInit {
     this.dashboardService.getStats().subscribe({
       next: (data) => {
         this.stats = [
-          { title: 'Total Users', value: data.totalUsers, icon: 'pi pi-users', color: 'bg-blue' },
-          { title: 'Total Exams', value: data.totalExams, icon: 'pi pi-file', color: 'bg-green' },
-          { title: 'Active Exams', value: data.activeExams, icon: 'pi pi-check-circle', color: 'bg-orange' },
-          { title: 'Total Attempts', value: data.totalAttempts, icon: 'pi pi-chart-line', color: 'bg-purple' }
+          { title: 'Total Students Registered', value: data?.totalUsers ?? 0 },
+          { title: 'Active Exams', value: data?.activeExams ?? 0 },
+          { title: 'Total Submissions', value: data?.totalAttempts ?? 0 },
+          { title: 'Pending Reviews', value: data?.pendingReviews ?? 0 }
         ];
+
+        // Student Registrations Card
+        this.registrationsCount = data?.totalUsers ?? 0;
+        this.registrationsGrowth = data?.registrationsGrowth ?? 15.3;
       },
       error: () => {
         this.error = true;
@@ -97,7 +111,7 @@ export class AdminDashboardComponent implements OnInit {
 
     this.dashboardService.getRecentActivity().subscribe({
       next: (res) => {
-        this.activities = res;
+        this.activities = res ?? [];
         this.loading = false;
       },
       error: () => {

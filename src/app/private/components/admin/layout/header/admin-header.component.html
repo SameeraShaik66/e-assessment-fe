@@ -1,34 +1,40 @@
-
 <header class="admin-header">
 
-  <!-- Left -->
-  <div class="left">
+  <!-- LEFT -->
+  <div class="header-left">
     <h2>Admin Dashboard</h2>
+  </div>
 
-    <span class="p-input-icon-left search">
+  <!-- CENTER -->
+  <div class="header-center">
+    <span class="p-input-icon-left search-box">
       <i class="pi pi-search"></i>
-      <input pInputText placeholder="Search..." />
+      <input
+        pInputText
+        type="text"
+        placeholder="Search" />
     </span>
   </div>
 
-  <!-- Right -->
-  <div class="right">
+  <!-- RIGHT -->
+  <div class="header-right">
     <button
       pButton
       label="Create New Exam"
-      class="p-button-sm"
-      (click)="createExam()">
+      class="p-button-primary">
     </button>
 
-    <i class="pi pi-bell notification">
-      <span class="badge">3</span>
-    </i>
+    <i class="pi pi-bell notification-icon"></i>
 
-    <div class="profile">
-      <i class="pi pi-user"></i>
-      <div>
-        <div class="name">{{ adminName }}</div>
-        <div class="email">{{ adminEmail }}</div>
+    <div class="admin-profile">
+      <p-avatar
+        image="https://i.pravatar.cc/40"
+        shape="circle">
+      </p-avatar>
+
+      <div class="admin-info">
+        <div class="name">Admin Name</div>
+        <div class="email">admin@example.com</div>
       </div>
     </div>
   </div>

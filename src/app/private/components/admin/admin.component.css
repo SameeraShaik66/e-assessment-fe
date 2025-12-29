@@ -91,3 +91,101 @@
   display: flex;
   flex-direction: column;
 }
+
+/* ---------- SIDEBAR ---------- */
+.admin-sidebar {
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 20px 12px;
+}
+
+/* Title */
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 16px;
+  padding-left: 8px;
+}
+
+/* Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #374151;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.sidebar-nav a i {
+  font-size: 16px;
+}
+
+/* Hover */
+.sidebar-nav a:hover {
+  background: #f3f4f6;
+}
+
+/* Active state */
+.sidebar-nav a.active {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+
+.sidebar-nav a.active i {
+  color: #2563eb;
+}
+
+/* ---------- RESPONSIVE SIDEBAR ---------- */
+@media (max-width: 1023px) {
+  .admin-sidebar {
+    width: 72px;
+  }
+
+  .sidebar-nav a span {
+    display: none;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-sidebar {
+    display: none;
+  }
+}
+
+/* Logout section */
+.sidebar-logout {
+  margin-top: auto;
+  padding-top: 272px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sidebar-logout a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #374151;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sidebar-logout a:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}

@@ -26,11 +26,19 @@ export const ADMIN_ROUTES: Routes = [
       },
 
       {
-  path: 'settings',
-  loadComponent: () =>
-    import('./pages/settings/settings.component')
-      .then(m => m.AdminSettingsComponent)
-}
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/settings/settings.component')
+            .then(m => m.AdminSettingsComponent)
+      },
+
+      {
+        path: 'leaderboard',
+        loadComponent: () =>
+          import('./pages/leaderboard/leaderboard.component')
+            .then(m => m.LeaderboardComponent)
+      }
+
 
     ]
   }
