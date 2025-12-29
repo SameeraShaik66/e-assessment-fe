@@ -8,10 +8,11 @@ import { Menubar } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, ButtonModule],
+  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, ButtonModule,RouterModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
