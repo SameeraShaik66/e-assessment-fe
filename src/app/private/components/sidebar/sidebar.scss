@@ -1,4 +1,6 @@
-
+*{
+  font-size:17px;
+}
 :host {
   display: flex;
   width: 100%;
@@ -10,7 +12,7 @@
   flex-direction: column;
   height: 100%;
   padding: 20px;
-  margin-top: 64px;
+  // margin-top: 64px;
   box-sizing: border-box;
   background: #fbfdff;
   border-right: 1px solid #eef2f7;
@@ -88,15 +90,15 @@
   border: 1px solid #f1f5f9;
   cursor: pointer;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 18px;
   color: #374151;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .logout .icon {
-  width: 16px;
-  height: 16px;
+  width: 25px;
+  height: 25px;
   stroke: #374151;
 }
 .logout:hover { color: #d04545; }

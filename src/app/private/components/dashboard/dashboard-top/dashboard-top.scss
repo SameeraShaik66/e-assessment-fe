@@ -14,21 +14,21 @@
 }
 
 .welcome-section h2 {
-  font-size: 26px;
+  font-size: 35px;
   font-weight: 700;
   color: #1f2937;
   margin-bottom: 5px;
 }
 
 .dashboard-subtitle {
-  font-size: 15px;
+  font-size: 18px;
   color: #6b7280;
   line-height: 1.4;
   margin-bottom: 16px;
 }
 
 .score-summary-heading {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   color: #111827;
   margin-bottom: 8px;
@@ -36,11 +36,12 @@
 
 .score-summary-cards {
   display: flex;
-  gap: 13px;
+  gap: 18px;
+  margin-bottom: 30px;
 }
 
 .summary-card {
-  width: 180px;       // slightly smaller for reference look
+  width: 200px;       // slightly smaller for reference look
   height: 100px;
   border-radius: 12px;
   padding: 16px;
@@ -52,7 +53,7 @@
 }
 
 .card-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: #4b5563;
   white-space: nowrap;
@@ -74,7 +75,7 @@
 .profile-card-wrapper {
  
    /* aligns with Score Summary heading */
-  position: fixed;
+  // position: fixed;
   top: 200px; /* adjust based on your header space */
          /* same horizontal padding as page-content */
   width: 320px;       /* keep card width */
@@ -94,8 +95,9 @@
 
 .profile-top {
   display: flex;
-  color: #333;
+  color: #524f4f;
   font-weight: 600;
+  font-size:18px;
   justify-content: space-between;
   align-items: center;
   white-space: nowrap;       // title + % in one line
@@ -113,7 +115,7 @@
 }
 
 .profile-text {
-  font-size: 14px;
+  font-size: 16px;
   color: #6b7280;
   line-height: 1.35;
   margin-top: 5px;
@@ -121,7 +123,7 @@
 
 .update-profile-btn {
   width: 100%;
-  padding: 6px 0;
+  padding: 10px 0;
   border-radius: 6px;
   border: 1px solid #d1d5db;
   background: white;
