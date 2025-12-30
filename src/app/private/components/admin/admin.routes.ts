@@ -13,10 +13,10 @@ export const ADMIN_ROUTES: Routes = [
             .then(m => m.AdminDashboardComponent)
       },
       {
-        path: 'users',
+        path: 'students',
         loadComponent: () =>
-          import('./pages/users/users.component')
-            .then(m => m.AdminUsersComponent)
+          import('./pages/students/students.component')
+            .then(m => m. AdminStudentsComponent)
       },
       {
         path: 'exams',

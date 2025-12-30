@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AdminHeaderComponent } from './layout/header/admin-header.component';
+import { AuthService } from '../../../shared/services/auth.service';
 
 
 @Component({
@@ -14,10 +15,13 @@ export class AdminComponent {
 
   adminName = 'Admin User';
 
-  constructor(private router: Router) {}
+  constructor(
+  private authService: AuthService,
+  private router: Router
+) {}
 
-  logout() {
-    localStorage.clear();
-    this.router.navigate(['/home']);
-  }
+logout(): void {
+  this.authService.logout();
+  this.router.navigate(['/login']);
+}
 }

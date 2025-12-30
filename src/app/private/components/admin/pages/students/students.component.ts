@@ -7,12 +7,12 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   standalone: true,
-  selector: 'app-admin-users',
+  selector: 'app-admin-students',
   imports: [CommonModule, TableModule, TagModule, InputTextModule, FormsModule],
-  templateUrl: './users.component.html',
-  styleUrls: ['./users.component.scss']
+  templateUrl: './students.component.html',
+  styleUrls: ['./students.component.scss']
 })
-export class AdminUsersComponent {
+export class AdminStudentsComponent {
 
   searchText = '';
 
