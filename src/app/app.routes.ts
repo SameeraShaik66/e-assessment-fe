@@ -6,7 +6,8 @@ import { EndAssessment } from './private/components/end-assessment/end-assessmen
 import { Dashboard } from './private/components/dashboard/dashboard';
 import { AllExams } from './private/components/all-exams/all-exams';
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
-
+import { MyResultsComponent } from './private/components/my-results/my-results.component';
+import { SidebarComponent } from './private/components/sidebar/sidebar';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
