@@ -1,0 +1,121 @@
+<div class="exam-settings-page">
+
+
+  <div class="wizard-steps text-center mb-4">
+    <span>Details</span> /
+    <span>Questions</span> /
+    <span class="active">Settings</span> /
+    <span>Publish</span>
+  </div>
+
+  <h2 class="title">Exam Settings</h2>
+  <p class="subtitle">
+    Configure the rules, timing, scoring, and result display options for this examination.
+  </p>
+
+  <h4 class="section-title">Randomization</h4>
+
+  <p-card class="section">
+    <div class="setting-row">
+      <div>
+        <strong>Shuffle question order</strong>
+        <p>Randomize the sequence of questions for each candidate.</p>
+      </div>
+
+      <p-toggleSwitch
+        [ngModel]="shuffleQuestions()"
+        (ngModelChange)="shuffleQuestions.set($event)">
+      </p-toggleSwitch>
+    </div>
+  </p-card>
+
+  <p-card class="section">
+    <div class="setting-row">
+      <div>
+        <strong>Shuffle option order</strong>
+        <p>Randomize the answer options for multiple-choice questions.</p>
+      </div>
+
+      <p-toggleSwitch
+        [ngModel]="shuffleOptions()"
+        (ngModelChange)="shuffleOptions.set($event)">
+      </p-toggleSwitch>
+    </div>
+  </p-card>
+
+  <h4 class="section-title">Timing & Scoring</h4>
+
+  <p-card class="section">
+    <div class="setting-row">
+      <div>
+        <strong>Exam Duration</strong>
+        <p>Set the total time allowed for the exam.</p>
+      </div>
+
+    <p-inputNumber
+      class="duration-input"
+      [ngModel]="duration()"
+      (ngModelChange)="duration.set($event)"
+      suffix=" min"
+      [min]="1">
+    </p-inputNumber>
+    </div>
+  </p-card>
+
+  <p-card class="section">
+    <div class="setting-row">
+      <div>
+        <strong>Enable Negative Marking</strong>
+        <p>Deduct points for incorrect answers.</p>
+      </div>
+
+      <p-toggleSwitch
+        [ngModel]="negativeMarking()"
+        (ngModelChange)="negativeMarking.set($event)">
+      </p-toggleSwitch>
+    </div>
+  </p-card>
+
+<p-card class="section">
+  <p class="mb-3">
+    <strong>When should candidates see their results?</strong><br />
+    Choose how and when results are communicated to test-takers.
+  </p>
+
+  <div
+    class="radio-option"
+    [class.active]="resultMode() === 'immediate'"
+    (click)="resultMode.set('immediate')">
+
+    <p-radioButton
+      name="resultMode"
+      value="immediate"
+      [ngModel]="resultMode()"
+      (ngModelChange)="resultMode.set($event)">
+    </p-radioButton>
+
+    <label>Immediately after submission</label>
+  </div>
+
+  <div
+    class="radio-option"
+    [class.active]="resultMode() === 'manual'"
+    (click)="resultMode.set('manual')">
+
+    <p-radioButton
+      name="resultMode"
+      value="manual"
+      [ngModel]="resultMode()"
+      (ngModelChange)="resultMode.set($event)">
+    </p-radioButton>
+
+    <label>Manually released by an administrator later</label>
+  </div>
+</p-card>
+
+  <div class="footer-buttons">
+    <p-button label="Back" severity="secondary"></p-button>
+    <p-button label="Save & Continue" (onClick)="saveAndContinue()"></p-button>
+  </div>
+
+</div>
