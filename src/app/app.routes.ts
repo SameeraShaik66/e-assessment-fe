@@ -6,6 +6,9 @@ import { EndAssessment } from './private/components/end-assessment/end-assessmen
 import { Dashboard } from './private/components/dashboard/dashboard';
 import { AllExams } from './private/components/all-exams/all-exams';
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
+import { SidebarComponent } from '@private/components/sidebar/sidebar';
+import { MyResultsComponent } from '@private/components/my-results/my-results.component';
+import { HelpSupportComponent } from '@private/components/help-support/help-support';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -48,8 +51,11 @@ export const routes: Routes = [
       {
         path: "dashboard",
         component: Dashboard
+      },
+      {
+        path: 'help-support',
+        component: HelpSupportComponent
       }
-      
     ]
   },
 
