@@ -13,8 +13,8 @@
         optionValue="value"
         [ngModel]="selectedExam()"
         (ngModelChange)="setExam($event)"
-        placeholder="Select Exam"
-      ></p-select>
+        placeholder="Select Exam">
+      </p-select>
     </div>
 
     <!-- Filters -->
@@ -24,8 +24,7 @@
           pInputText
           placeholder="Search by name or ID..."
           [ngModel]="search()"
-          (ngModelChange)="setSearch($event)"
-        />
+          (ngModelChange)="setSearch($event)">
       </div>
 
       <!-- Branch -->
@@ -36,8 +35,8 @@
         optionValue="value"
         [ngModel]="selectedBranch()"
         (ngModelChange)="setBranch($event)"
-        placeholder="All Branches"
-      ></p-select>
+        placeholder="All Branches">
+      </p-select>
 
       <!-- Year -->
       <p-select
@@ -47,26 +46,32 @@
         optionValue="value"
         [ngModel]="selectedYear()"
         (ngModelChange)="setYear($event)"
-        placeholder="All Years"
-      ></p-select>
+        placeholder="All Years">
+      </p-select>
 
       <!-- Export -->
       <button
-        title="csv"
         pButton
         type="button"
         label="Export to CSV"
         icon="pi pi-download"
         class="export-btn"
-        (click)="exportCsvCurrentPage()"
-      ></button>
+        (click)="exportCsvCurrentPage()">
+      </button>
     </div>
   </div>
 
-  <!-- Table -->
+  <!-- PrimeNG Table -->
   <div class="card table-card">
-    <table class="table">
-      <thead>
+    <p-table
+      [value]="filtered()"
+      [paginator]="true"
+      [rows]="5"
+      [rowsPerPageOptions]="[5,10,20]"
+      responsiveLayout="scroll">
+
+      <!-- Header -->
+      <ng-template pTemplate="header">
         <tr>
           <th>Rank</th>
           <th>Candidate Name</th>
@@ -74,40 +79,32 @@
           <th>Score</th>
           <th>Time Taken</th>
           <th>Branch</th>
-          <th class="actions">Actions</th>
+          <th>Actions</th>
         </tr>
-      </thead>
+      </ng-template>
 
-      <tbody>
-        <tr *ngFor="let r of paginated()">
-          <td>{{ r.rank }}</td>
+      <!-- Body -->
+      <ng-template pTemplate="body" let-r let-i="rowIndex">
+        <tr>
+          <td>{{ r.rank ?? (i + 1) }}</td>
           <td>{{ r.name }}</td>
-          <td><a class="id-link">{{ r.id }}</a></td>
+          <td>
+            <a class="id-link">{{ r.id }}</a>
+          </td>
           <td class="score">{{ r.score }}</td>
           <td>{{ r.time }}</td>
           <td>{{ r.branch }}</td>
           <td class="actions">⋮</td>
         </tr>
+      </ng-template>
 
-        <tr *ngIf="filtered().length === 0">
+      <!-- Empty State -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
           <td colspan="7" class="no-data">No results</td>
         </tr>
-      </tbody>
-    </table>
+      </ng-template>
 
-    <!-- Footer -->
-    <div class="table-footer">
-      <div class="results-info">
-        Showing {{ startIndex() }} to {{ endIndex() }} of {{ filtered().length }} results
-      </div>
-
-      <p-paginator
-        [rows]="rowsPerPage()"
-        [first]="firstRow()"
-        [totalRecords]="filtered().length"
-        [rowsPerPageOptions]="[5,10,20]"
-        (onPageChange)="onPageChange($event)"
-      ></p-paginator>
-    </div>
+    </p-table>
   </div>
 </div>
