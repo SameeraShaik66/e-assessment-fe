@@ -38,8 +38,12 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/leaderboard/leaderboard.component')
             .then(m => m.LeaderboardComponent)
       }
-
-
     ]
-  }
+  },
+  {
+        path: 'sections-setup',
+        loadComponent: () =>
+          import('./sections-setup/sections-setup')
+            .then(m => m.SectionsSetup)
+      }, 
 ];

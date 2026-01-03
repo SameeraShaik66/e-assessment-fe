@@ -14,7 +14,6 @@ import { ExamSettingsComponent } from '@private/components/exam-settings/exam-se
 import { StartAssessment } from '@private/components/start-assessment/start-assessment';
 import { EndAssessment } from '@private/components/end-assessment/end-assessment';
 import { AttemptAssessment } from '@private/components/attempt-assessment/attempt-assessment';
-import { ProfileComponent } from '@private/components/profile/profile';
 import { StudentProfileComponent } from '@private/components/student-profile/student-profile';
 import { MyResultsComponent } from '@private/components/my-results/my-results.component';
 import { HelpSupportComponent } from '@private/components/help-support/help-support';
@@ -72,7 +71,7 @@ export const routes: Routes = [
       { path: 'exam-settings', component: ExamSettingsComponent }
     ]
   },
-
-  /* ---------- FALLBACK ---------- */
-  { path: '**', redirectTo: 'home' }
+    
+  // Fallback
+  { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
