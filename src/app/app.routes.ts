@@ -10,33 +10,18 @@ import { ResetPassword } from './core/components/auth/reset-password/reset-passw
 import { adminGuard } from './shared/guards/admin.guard';
 
 export const routes: Routes = [
-  // Public Routes
-  {
-    path: '',
-    component: Home
-  },
-  {
-    path: 'login',
-    component: Login
-  },
-  {
-    path: 'forgot-password',
-    component: ForgotPassword
-  },
-  {
-    path: 'verify-otp',
-    component: VerifyOtp
-  },
-  {
-    path: 'reset-password',
-    component: ResetPassword
-  },
-  {
-    path: 'signup',
-    component: Signup
-  },
 
-  // Admin Routes
+  /* ---------- PUBLIC ---------- */
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
+  { path: 'home', component: Home },
+
+  { path: 'login', component: Login },
+  { path: 'signup', component: Signup },
+  { path: 'forgot-password', component: ForgotPassword },
+  { path: 'verify-otp', component: VerifyOtp },
+  { path: 'reset-password', component: ResetPassword },
+
+  /* ---------- ADMIN ---------- */
   {
     path: 'admin',
     canActivate: [adminGuard],
@@ -45,9 +30,6 @@ export const routes: Routes = [
         .then(m => m.ADMIN_ROUTES)
   },
 
-  // Fallback
-  {
-    path: '**',
-    redirectTo: ''
-  }
+  /* ---------- FALLBACK ---------- */
+  { path: '**', redirectTo: 'home' }
 ];
