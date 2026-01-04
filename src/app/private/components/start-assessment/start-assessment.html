@@ -11,12 +11,16 @@
     <section class="metrics-row">
       <div class="metric-card">
         <p class="metric-label">Total Duration</p>
-        <p class="metric-value">90 Minutes</p>
+        <p class="metric-value">
+          {{ totalDurationMinutes }} Minutes
+        </p>
       </div>
 
       <div class="metric-card">
         <p class="metric-label">Total Questions</p>
-        <p class="metric-value">50</p>
+        <p class="metric-value">
+          {{ totalQuestions }}
+        </p>
       </div>
     </section>
 
@@ -76,8 +80,15 @@
 
     <footer class="footer-row">
       <div class="agreement">
-        <input id="agree" type="checkbox" [checked]="isAgreed" (change)="onToggleAgreement()" />
-        <label for="agree">I have read and understood all the instructions.</label>
+        <input
+          id="agree"
+          type="checkbox"
+          [checked]="isAgreed"
+          (change)="onToggleAgreement()"
+        />
+        <label for="agree">
+          I have read and understood all the instructions.
+        </label>
       </div>
 
       <button
