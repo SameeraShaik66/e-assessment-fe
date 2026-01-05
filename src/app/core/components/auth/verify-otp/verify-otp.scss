@@ -1,15 +1,12 @@
 * {
   box-sizing: border-box;
 }
-
 .forgot-wrapper {
-  min-height: 100vh;
-  margin-top: 80px;
+  min-height: calc(100vh - 80px); 
   background: #f6f9fc;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont;
   padding: 24px;
 }
 

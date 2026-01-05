@@ -13,9 +13,10 @@
 /* Section titles */
 .section-title {
   margin-top: 20px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   margin: 0 0 15px;
+  margin-left:10px;
 }
 
 /* Exam cards */
@@ -37,21 +38,21 @@
 /* Exam info text */
 .exam-info {
   h4 {
-    font-size: 16px;
+    font-size: 18px;
     margin-bottom: 6px;
     font-weight: 600;
   }
 
   p {
     color: #6c6c6c;
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
 /* Buttons */
 .primary-btn, .view-details-btn, .view-results-btn {
-  padding: 10px 20px;
-  font-size: 14px;
+  padding: 10px 22px;
+  font-size: 16px;
   
   cursor: pointer;
   border-radius: 6px;
@@ -63,7 +64,7 @@
   background: #137fec;
   color: #fff;
   border: none;
-
+  font-weight: 600;
   &:hover {
     background: #0f5bc4;
   }
