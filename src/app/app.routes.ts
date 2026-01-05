@@ -7,6 +7,16 @@ import { ForgotPassword } from './core/components/auth/forgot-password/forgot-pa
 import { VerifyOtp } from './core/components/auth/verify-otp/verify-otp';
 import { ResetPassword } from './core/components/auth/reset-password/reset-password';
 
+import { StartAssessment } from './private/components/start-assessment/start-assessment';
+import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
+import { EndAssessment } from './private/components/end-assessment/end-assessment';
+import { Dashboard } from './private/components/dashboard/dashboard';
+import { AllExams } from './private/components/all-exams/all-exams';
+import { MyResultsComponent } from './private/components/my-results/my-results.component';
+import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
+import { HelpSupportComponent } from './private/components/help-support/help-support';
+import { SidebarComponent } from './private/components/sidebar/sidebar';
+
 import { adminGuard } from './shared/guards/admin.guard';
 
 export const routes: Routes = [
