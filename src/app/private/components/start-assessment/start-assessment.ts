@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { QuizService } from '../../../core/services/quiz.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-start-assessment',
@@ -12,7 +13,7 @@ export class StartAssessment implements OnInit {
   totalQuestions = 0;
   isAgreed = false;
 
-  constructor(private quizService: QuizService) {}
+  constructor(private quizService: QuizService, private router: Router) {}
 
   ngOnInit(): void {
     this.loadMetadata();
@@ -36,5 +37,6 @@ export class StartAssessment implements OnInit {
 
   onStartExam(): void {
     console.log('Start Exam clicked');
+     this.router.navigate(['/private/attempt-assessment']);
   }
 }

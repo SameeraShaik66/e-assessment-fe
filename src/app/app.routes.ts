@@ -14,6 +14,24 @@ export const routes: Routes = [
   /* ---------- PUBLIC ---------- */
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
+  {
+    path: '',
+    component: Home
+  },
+  {
+    path: 'login',
+    component: Login
+  },
+  {
+  path: 'forgot-password',
+  component: ForgotPassword
+},
+ { path: 'verify-otp', component: VerifyOtp },
+  { path: 'reset-password', component: ResetPassword },
+  {
+    path: 'signup',
+    component: Signup
+  },
 
   { path: 'login', component: Login },
   { path: 'signup', component: Signup },
@@ -28,6 +46,22 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./private/components/admin/admin.routes')
         .then(m => m.ADMIN_ROUTES)
+  },
+  {
+    path: 'private',
+    component: SidebarComponent,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: Dashboard },
+      { path: 'exams', component: AllExams },
+      { path: 'my-results', component: MyResultsComponent },
+      { path: 'profile', component: ProfileComponent },        
+      { path: 'help-support', component: HelpSupportComponent },
+      { path: 'start-assessment', component: StartAssessment },
+      { path: 'attempt-assessment', component: AttemptAssessment },
+      { path: 'end-assessment', component: EndAssessment },
+      { path: 'exam-settings', component: ExamSettingsComponent }
+    ]
   },
 
   /* ---------- FALLBACK ---------- */

@@ -1,8 +1,6 @@
 :host {
   display: block;
   min-height: 100vh;
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* PAGE */
@@ -23,7 +21,7 @@
 /* LEFT */
 .auth-left {
   background: #eaf2fb;
-  padding-top: 130px;
+  padding-top: 50px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -60,7 +58,7 @@
 
 /* RIGHT */
 .auth-right {
-  padding: 120px 60px;
+  padding: 50px 60px;
 }
 
 .auth-right h1 {

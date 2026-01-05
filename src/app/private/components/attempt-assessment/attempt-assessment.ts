@@ -7,9 +7,7 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 import { FormsModule } from '@angular/forms';
 // import { QuestionPalette } from '../question-palette/question-palette';
 import { QuestionApiService } from '../../../core/services/auth.services';
-
-
-
+import { Router } from '@angular/router';
 type Status = 'white' | 'red' | 'green' | 'yellow';
 
 interface Question {
@@ -129,7 +127,7 @@ export class AttemptAssessment implements OnInit, AfterViewInit, OnDestroy {
   private _resizeObserver?: ResizeObserver;
 
   // constructor(private http: HttpClient) {}
-  constructor(private questionApi: QuestionApiService) {}
+  constructor(private questionApi: QuestionApiService,private router: Router) {}
 
 
   ngOnInit() {
@@ -633,7 +631,7 @@ private updateSidebarPalettePosition() {
 
     // TODO: place actual submission logic here (API call etc.)
     this.showConfirmModal.set(false);
-
+      this.router.navigate(['/private/end-assessment']);
     // Optionally you might navigate away or show a toast
   }
 
