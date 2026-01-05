@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
 import { BadgeModule } from 'primeng/badge';
@@ -21,7 +21,8 @@ import { ButtonModule } from 'primeng/button';
     AvatarModule,
     InputTextModule,
     Ripple,
-    ButtonModule
+    ButtonModule,
+    RouterModule
   ],
   templateUrl: './header.html',
   styleUrl: './header.scss',
