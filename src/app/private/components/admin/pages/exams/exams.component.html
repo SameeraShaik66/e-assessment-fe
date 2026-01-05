@@ -1,0 +1,179 @@
+<!-- Page Header -->
+<div class="page-header">
+
+  <!-- Left: Search + Filter -->
+  <div class="filters">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        type="text"
+        placeholder="Search exams"
+        [(ngModel)]="searchText" />
+    </span>
+
+    <p-select
+      class="status-filter"
+      [options]="statusOptions"
+      optionLabel="label"
+      optionValue="value"
+      [(ngModel)]="selectedStatus"
+      placeholder="Filter by status">
+    </p-select>
+  </div>
+
+  <!-- Right: Add Button -->
+  <button
+    pButton
+    label="Add Exam"
+    icon="pi pi-plus"
+    class="p-button-sm"
+    (click)="openAddDialog()">
+  </button>
+
+</div>
+
+<!-- Loading / Error States -->
+<p *ngIf="loading" class="loading-text">
+  Loading exams...
+</p>
+
+<p *ngIf="error" class="error-text">
+  Failed to load exams. Please try again.
+</p>
+
+<!-- Table -->
+<div class="table-card" *ngIf="!loading && !error">
+
+  <p-table
+    [value]="exams | examFilter:searchText:selectedStatus"
+    [paginator]="true"
+    [rows]="5"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Exam Title</th>
+        <th>Duration</th>
+        <th>Questions</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-exam>
+      <tr [class.selected-row]="isSelected(exam)">
+        <td>{{ exam.title }}</td>
+        <td>{{ exam.duration }}</td>
+        <td>{{ exam.totalQuestions }}</td>
+        <td>
+          <p-tag
+            [value]="exam.status"
+            [severity]="
+              exam.status === 'ACTIVE' ? 'success' :
+              exam.status === 'DRAFT' ? 'info' :
+              'danger'
+            ">
+          </p-tag>
+        </td>
+        <td>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            (click)="openEditDialog(exam)">
+          </button>
+
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-text p-button-sm p-button-danger"
+            (click)="confirmDelete(exam)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>
+
+<!-- Dialog -->
+<p-dialog
+  [(visible)]="showDialog"
+  [modal]="true"
+  [header]="isEdit ? 'Edit Exam' : 'Create Exam'"
+  [style]="{ width: '400px' }">
+
+  <div class="form-group">
+    <label>Title</label>
+    <input pInputText [(ngModel)]="examForm.title" />
+  </div>
+
+  <div class="form-group">
+    <label>Duration</label>
+    <input pInputText [(ngModel)]="examForm.duration" />
+  </div>
+
+  <div class="form-group">
+    <label>Total Questions</label>
+    <input type="number" pInputText [(ngModel)]="examForm.totalQuestions" />
+  </div>
+
+  <div class="form-group">
+    <label>Status</label>
+    <p-select
+      [options]="statusOptions"
+      optionLabel="label"
+      optionValue="value"
+      [(ngModel)]="examForm.status"
+      placeholder="Select status">
+    </p-select>
+  </div>
+
+  <div class="dialog-actions">
+    <button
+      pButton
+      label="Cancel"
+      class="p-button-text"
+      (click)="showDialog = false">
+    </button>
+
+    <button
+      pButton
+      label="Save"
+      (click)="saveExam()">
+    </button>
+  </div>
+
+</p-dialog>
+
+<p-dialog
+  [(visible)]="showDeleteDialog"
+  [modal]="true"
+  header="Confirm Delete"
+  [style]="{ width: '350px' }">
+
+  <p>
+    Are you sure you want to delete
+    <strong>{{ examToDelete?.title }}</strong>?
+  </p>
+
+  <div class="dialog-actions">
+    <button
+      pButton
+      label="Cancel"
+      class="p-button-text"
+      (click)="showDeleteDialog = false">
+    </button>
+
+    <button
+      pButton
+      label="Delete"
+      class="p-button-danger"
+      (click)="deleteExam()">
+    </button>
+  </div>
+
+</p-dialog>
+

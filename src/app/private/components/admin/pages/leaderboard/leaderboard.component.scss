@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  padding: 0;
+}
+
+$card: #ffffff;
+$muted: #97a0ad;
+$primary: #1e88ff;
+$border: #e6eef6;
+
+.leaderboard-page {
+
+  /* ---------- HEADER ---------- */
+  .page-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .exam-card {
+    max-width: 760px;
+
+    .label {
+      font-size: 12px;
+      color: $muted;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .p-dropdown {
+      width: 100%;
+    }
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    .search-box {
+      flex: 1;
+
+      input {
+        width: 100%;
+      }
+    }
+
+    .small .p-dropdown {
+      min-width: 160px;
+    }
+
+    .export-btn {
+      background: $primary;
+      border-radius: 8px;
+    }
+  }
+
+  /* ---------- TABLE CARD ---------- */
+  .table-card {
+    background: $card;
+    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid $border;
+  }
+
+  /* ---------- PRIME TABLE OVERRIDES ---------- */
+  ::ng-deep .p-datatable {
+    font-size: 14px;
+  }
+
+  ::ng-deep .p-datatable-thead > tr > th {
+    background: #fafafa;
+    color: $muted;
+    font-weight: 600;
+    padding: 12px;
+    border-bottom: 1px solid $border;
+  }
+
+  ::ng-deep .p-datatable-tbody > tr > td {
+    padding: 14px;
+    border-bottom: 1px solid $border;
+  }
+
+  ::ng-deep .p-datatable-tbody > tr:last-child > td {
+    border-bottom: none;
+  }
+
+  /* Score highlight */
+  ::ng-deep .p-datatable .score {
+    color: #0d63d6;
+    font-weight: 600;
+  }
+
+  /* Actions column */
+  ::ng-deep .p-datatable .actions {
+    text-align: right;
+    color: $muted;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* Empty state */
+  ::ng-deep .p-datatable-emptymessage td {
+    text-align: center;
+    padding: 24px;
+    color: $muted;
+  }
+}

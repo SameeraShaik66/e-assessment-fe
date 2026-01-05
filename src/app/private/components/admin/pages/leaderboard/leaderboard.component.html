@@ -1,0 +1,110 @@
+<div class="leaderboard-page">
+  <div class="page-header">
+    <h2>Leaderboard</h2>
+  </div>
+
+  <div class="controls">
+    <!-- Select Exam -->
+    <div class="exam-card">
+      <label class="label">Select Exam</label>
+      <p-select
+        [options]="examOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="selectedExam()"
+        (ngModelChange)="setExam($event)"
+        placeholder="Select Exam">
+      </p-select>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <div class="search-box">
+        <input
+          pInputText
+          placeholder="Search by name or ID..."
+          [ngModel]="search()"
+          (ngModelChange)="setSearch($event)">
+      </div>
+
+      <!-- Branch -->
+      <p-select
+        class="small"
+        [options]="branchOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="selectedBranch()"
+        (ngModelChange)="setBranch($event)"
+        placeholder="All Branches">
+      </p-select>
+
+      <!-- Year -->
+      <p-select
+        class="small"
+        [options]="yearOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="selectedYear()"
+        (ngModelChange)="setYear($event)"
+        placeholder="All Years">
+      </p-select>
+
+      <!-- Export -->
+      <button
+        pButton
+        type="button"
+        label="Export to CSV"
+        icon="pi pi-download"
+        class="export-btn"
+        (click)="exportCsvCurrentPage()">
+      </button>
+    </div>
+  </div>
+
+  <!-- PrimeNG Table -->
+  <div class="card table-card">
+    <p-table
+      [value]="filtered()"
+      [paginator]="true"
+      [rows]="5"
+      [rowsPerPageOptions]="[5,10,20]"
+      responsiveLayout="scroll">
+
+      <!-- Header -->
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Rank</th>
+          <th>Candidate Name</th>
+          <th>Candidate ID</th>
+          <th>Score</th>
+          <th>Time Taken</th>
+          <th>Branch</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template pTemplate="body" let-r let-i="rowIndex">
+        <tr>
+          <td>{{ r.rank ?? (i + 1) }}</td>
+          <td>{{ r.name }}</td>
+          <td>
+            <a class="id-link">{{ r.id }}</a>
+          </td>
+          <td class="score">{{ r.score }}</td>
+          <td>{{ r.time }}</td>
+          <td>{{ r.branch }}</td>
+          <td class="actions">⋮</td>
+        </tr>
+      </ng-template>
+
+      <!-- Empty State -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="no-data">No results</td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </div>
+</div>

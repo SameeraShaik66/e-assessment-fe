@@ -1,21 +1,17 @@
 import { Routes } from '@angular/router';
 import { Home } from './private/components/home/home';
-import { StartAssessment } from './private/components/start-assessment/start-assessment';
-import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
-import { EndAssessment } from './private/components/end-assessment/end-assessment';
-import { Dashboard } from './private/components/dashboard/dashboard';
-import { AllExams } from './private/components/all-exams/all-exams';
-import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
-import { MyResultsComponent } from './private/components/my-results/my-results.component';
-import { SidebarComponent } from './private/components/sidebar/sidebar';
+
 import { Login } from './core/components/auth/login/login';
 import { Signup } from './core/components/auth/signup/signup';
 import { ForgotPassword } from './core/components/auth/forgot-password/forgot-password';
 import { VerifyOtp } from './core/components/auth/verify-otp/verify-otp';
 import { ResetPassword } from './core/components/auth/reset-password/reset-password';
-import { ProfileComponent } from './private/components/profile/profile';
-import { HelpSupportComponent } from './private/components/help-support/help-support';
+
+import { adminGuard } from './shared/guards/admin.guard';
+
 export const routes: Routes = [
+
+  /* ---------- PUBLIC ---------- */
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
   {
@@ -37,12 +33,20 @@ export const routes: Routes = [
     component: Signup
   },
 
-  // Private pages without sidebar
-  { path: 'private/start-assessment', component: StartAssessment },
-  { path: 'private/attempt-assessment', component: AttemptAssessment },
-  { path: 'private/end-assessment', component: EndAssessment },
+  { path: 'login', component: Login },
+  { path: 'signup', component: Signup },
+  { path: 'forgot-password', component: ForgotPassword },
+  { path: 'verify-otp', component: VerifyOtp },
+  { path: 'reset-password', component: ResetPassword },
 
-  // Private pages WITH sidebar
+  /* ---------- ADMIN ---------- */
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadChildren: () =>
+      import('./private/components/admin/admin.routes')
+        .then(m => m.ADMIN_ROUTES)
+  },
   {
     path: 'private',
     component: SidebarComponent,
@@ -60,6 +64,6 @@ export const routes: Routes = [
     ]
   },
 
-  // Fallback
-  { path: '**', redirectTo: '', pathMatch: 'full' }
+  /* ---------- FALLBACK ---------- */
+  { path: '**', redirectTo: 'home' }
 ];

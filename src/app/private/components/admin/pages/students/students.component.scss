@@ -1,0 +1,29 @@
+.page-title {
+  margin-bottom: 20px;
+}
+
+.table-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.search-box {
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.p-input-icon-left {
+  position: relative;
+}
+
+.p-input-icon-left .pi {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.p-input-icon-left .p-inputtext {
+  padding-left: 35px;
+}
