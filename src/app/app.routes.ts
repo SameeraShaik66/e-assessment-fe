@@ -16,7 +16,7 @@ import { MyResultsComponent } from './private/components/my-results/my-results.c
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
 import { HelpSupportComponent } from './private/components/help-support/help-support';
 import { SidebarComponent } from './private/components/sidebar/sidebar';
-
+import { ProfileComponent } from './private/components/profile/profile';
 import { adminGuard } from './shared/guards/admin.guard';
 
 export const routes: Routes = [
@@ -24,10 +24,14 @@ export const routes: Routes = [
   /* ---------- PUBLIC ---------- */
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
-  {
-    path: '',
-    component: Home
-  },
+  // {
+  //   path: '',
+  //   component: Home
+  // },
+  
+   { path: 'private/start-assessment', component: StartAssessment },
+      { path: 'private/attempt-assessment', component: AttemptAssessment },
+      { path: 'private/end-assessment', component: EndAssessment },
   {
     path: 'login',
     component: Login
@@ -43,11 +47,11 @@ export const routes: Routes = [
     component: Signup
   },
 
-  { path: 'login', component: Login },
-  { path: 'signup', component: Signup },
-  { path: 'forgot-password', component: ForgotPassword },
-  { path: 'verify-otp', component: VerifyOtp },
-  { path: 'reset-password', component: ResetPassword },
+  // { path: 'login', component: Login },
+  // { path: 'signup', component: Signup },
+  // { path: 'forgot-password', component: ForgotPassword },
+  // { path: 'verify-otp', component: VerifyOtp },
+  // { path: 'reset-password', component: ResetPassword },
 
   /* ---------- ADMIN ---------- */
   {
@@ -67,9 +71,6 @@ export const routes: Routes = [
       { path: 'my-results', component: MyResultsComponent },
       { path: 'profile', component: ProfileComponent },        
       { path: 'help-support', component: HelpSupportComponent },
-      { path: 'start-assessment', component: StartAssessment },
-      { path: 'attempt-assessment', component: AttemptAssessment },
-      { path: 'end-assessment', component: EndAssessment },
       { path: 'exam-settings', component: ExamSettingsComponent }
     ]
   },
