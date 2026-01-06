@@ -16,6 +16,7 @@ import { MyResultsComponent } from './private/components/my-results/my-results.c
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
 import { HelpSupportComponent } from './private/components/help-support/help-support';
 import { SidebarComponent } from './private/components/sidebar/sidebar';
+import { ProfileComponent } from '@private/components/profile/profile';
 
 import { adminGuard } from './shared/guards/admin.guard';
 
