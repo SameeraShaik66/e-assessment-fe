@@ -4,6 +4,7 @@
 }
 
 /* ---------- VARIABLES ---------- */
+/* ---------- VARIABLES ---------- */
 $card: #ffffff;
 $muted: #97a0ad;
 $primary: #1e88ff;
@@ -281,7 +282,6 @@ $text: #1f2937;
   pointer-events: none;
 }
 
-/* Optional: focus effect like design */
 .search-input:focus + .search-icon,
 .search-wrapper:focus-within .search-icon {
   color: #1e88ff;
