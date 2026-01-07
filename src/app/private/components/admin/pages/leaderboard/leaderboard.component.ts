@@ -5,6 +5,7 @@ import { TableModule } from 'primeng/table';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
+import { PaginatorModule } from 'primeng/paginator';
 
 type Candidate = {
   rank: number;
@@ -26,7 +27,8 @@ type Candidate = {
     TableModule,
     SelectModule,
     InputTextModule,
-    ButtonModule
+    ButtonModule,
+    PaginatorModule
   ],
   templateUrl: './leaderboard.component.html',
   styleUrls: ['./leaderboard.component.scss'],
