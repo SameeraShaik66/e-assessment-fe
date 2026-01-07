@@ -72,10 +72,9 @@
     </div>
   </div>
 
-  <!-- Leaderboard Table -->
+  <!-- Leaderboard Table Card -->
   <div class="card table-card">
 
-    <!-- PrimeNG Table -->
     <p-table
       [value]="filtered()"
       [rows]="5"
@@ -128,7 +127,7 @@
         </tr>
       </ng-template>
 
-      <!-- Empty State -->
+      <!-- Empty -->
       <ng-template pTemplate="emptymessage">
         <tr>
           <td colspan="6" class="no-data">
@@ -139,10 +138,9 @@
 
     </p-table>
 
-    <!-- FOOTER (LEFT TEXT + RIGHT PAGINATION) -->
+    <!-- Footer -->
     <div class="table-footer">
 
-      <!-- LEFT -->
       <div class="footer-info">
         Showing
         <strong>{{ filtered().length ? 1 : 0 }}–{{ filtered().length }}</strong>
@@ -151,7 +149,6 @@
         candidates
       </div>
 
-      <!-- RIGHT -->
       <p-paginator
         [rows]="5"
         [totalRecords]="filtered().length"
