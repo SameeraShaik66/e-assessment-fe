@@ -22,10 +22,14 @@ export const routes: Routes = [
   /* ---------- PUBLIC ---------- */
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
-  {
-    path: '',
-    component: Home
-  },
+  // {
+  //   path: '',
+  //   component: Home
+  // },
+  
+   { path: 'private/start-assessment', component: StartAssessment },
+      { path: 'private/attempt-assessment', component: AttemptAssessment },
+      { path: 'private/end-assessment', component: EndAssessment },
   {
     path: 'login',
     component: Login
@@ -67,7 +71,7 @@ export const routes: Routes = [
       { path: 'exam-settings', component: ExamSettingsComponent }
     ]
   },
-    
-  // Fallback
-  { path: '**', redirectTo: '', pathMatch: 'full' }
+
+  /* ---------- FALLBACK ---------- */
+  { path: '**', redirectTo: 'home' }
 ];

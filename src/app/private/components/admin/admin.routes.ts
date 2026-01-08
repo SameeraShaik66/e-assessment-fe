@@ -45,5 +45,5 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () =>
           import('./sections-setup/sections-setup')
             .then(m => m.SectionsSetup)
-      }, 
+      },
 ];
