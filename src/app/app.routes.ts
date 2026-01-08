@@ -7,6 +7,8 @@ import { EndAssessment } from './private/components/end-assessment/end-assessmen
 import { Dashboard } from './private/components/dashboard/dashboard'; 
 import { AllExams } from './private/components/all-exams/all-exams';
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
+import { QuizCreateComponent } from './private/components/quiz-create/quiz-create.component';
+import { ExamConfigurationComponent } from './private/components/exam-configuration/exam-configuration.component';
 
 export const routes: Routes = [
   {
@@ -46,8 +48,16 @@ export const routes: Routes = [
         component: ExamSettingsComponent
       },
       {
+         path: 'quiz-create',
+         component: QuizCreateComponent
+      },
+      {
         path: "dashboard",
         component: Dashboard
+      },
+      {
+        path: 'exam-configuration',
+        component: ExamConfigurationComponent
       }
       
     ]

@@ -1,0 +1,206 @@
+.create-exam-container {
+  display: flex;
+  gap: 28px;
+  padding: 28px;
+  margin-top: 40px;
+  background: #f3f4f6;
+}
+
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// circular blue icon
+.wizard-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+//icon inside circle
+.wizard-icon .pi {
+  font-size: 18px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.wizard-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wizard-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.wizard-sub {
+  margin-top: 2px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.step-icon {
+  font-size: 18px;
+  color: #6b7280;;
+}
+
+//THIN SECTION DIVIDER
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 6px 0 14px;
+}
+
+.req {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+// LEFT PANEL 
+.wizard-box {
+  width: 260px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  align-self: flex-start;
+  margin-top: 36px;
+}
+
+.wizard-title { font-size: 18px; font-weight: 700;  }
+.wizard-sub { color: #6b7280; margin-bottom: 8px; }
+
+.wizard-steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+
+  li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: #6b7280;
+  }
+
+  .active {
+    background: #e8f0ff;
+    color: #2563eb;
+    border: 1px solid #c7d8ff;
+    font-weight: 600;
+  }
+}
+
+//RIGHT PANEL
+.exam-content { flex: 1; margin-top: 36px; }
+.page-header { margin-bottom: 10px; }
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.page-step { color: #6b7280; }
+
+//MAIN CARD
+.exam-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  margin-top: 6px;
+}
+
+.section-header {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+
+  label { font-weight: 600; }
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+.hint { color: #6b7280; font-size: 12px; }
+
+.filled-field,
+.filled-field ::ng-deep .p-inputtext,
+.filled-field ::ng-deep textarea,
+.filled-field ::ng-deep .p-dropdown,
+.filled-field ::ng-deep .p-dropdown-label {
+  background: #f1f5f9 !important;
+  border: 1px solid #d6dae3 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.filled-field:hover {
+  border-color: #2563eb !important;
+}
+
+.filled-field:focus-within {
+  border-color: #2563eb !important;
+}
+
+.config-input { width: 360px; }
+
+.inline-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d6dae3;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: #f1f5f9;
+}
+
+.inline-box:hover,
+.inline-box:focus-within {
+  border-color: #2563eb;
+}
+ 
+.inline-box ::ng-deep input,
+.inline-box ::ng-deep .p-inputtext {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.suffix-text {
+  margin-left: auto;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.inline-box ::ng-deep .p-datepicker-trigger,
+.inline-box ::ng-deep button {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.action-bar {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
