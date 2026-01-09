@@ -1,4 +1,6 @@
-<div class="card" style="position: relative; z-index: 1000;">
+
+<header *ngIf="showHeader">
+  <div class="card" style="position: relative; z-index: 1000;">
   <p-menubar [model]="items()">
     <ng-template #start>
       <img src="images/e-logo.png" alt="AVK Logo" style="height: 60px; width: 150px;" />
@@ -17,13 +19,22 @@
         }
       </a>
     </ng-template>
-    <ng-template #end>
-      <div class="flex align-items-center gap-2">
-        <span class="p-input-icon-left">
-          <p-button label="Login" variant="outlined" class="mr-2"/>
-          <p-button label="Profile" icon="pi pi-user" variant="outlined" />
-        </span>
+      <ng-template #end>
+      <div class="header-actions">
+        <p-button
+          label="Login"
+          variant="outlined"
+          routerLink="/login"
+        ></p-button>
+
+        <p-button
+          label="Profile"
+          icon="pi pi-user"
+          variant="outlined"
+          routerLink="/signup"
+        ></p-button>
       </div>
     </ng-template>
   </p-menubar>
 </div>
+</header>

@@ -1,0 +1,45 @@
+import { Routes } from '@angular/router';
+import { AdminComponent } from './admin.component';
+
+export const ADMIN_ROUTES: Routes = [
+  {
+    path: '',
+    component: AdminComponent,
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard.component')
+            .then(m => m.AdminDashboardComponent)
+      },
+      {
+        path: 'students',
+        loadComponent: () =>
+          import('./pages/students/students.component')
+            .then(m => m. AdminStudentsComponent)
+      },
+      {
+        path: 'exams',
+        loadComponent: () =>
+          import('./pages/exams/exams.component')
+            .then(m => m.AdminExamsComponent)
+      },
+
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/settings/settings.component')
+            .then(m => m.AdminSettingsComponent)
+      },
+
+      {
+        path: 'leaderboard',
+        loadComponent: () =>
+          import('./pages/leaderboard/leaderboard.component')
+            .then(m => m.LeaderboardComponent)
+      }
+
+
+    ]
+  }
+];
