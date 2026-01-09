@@ -14,11 +14,8 @@ import { Dashboard } from './private/components/dashboard/dashboard';
 import { AllExams } from './private/components/all-exams/all-exams';
 import { MyResultsComponent } from './private/components/my-results/my-results.component';
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
-import { HelpSupportComponent } from './private/components/help-support/help-support';
-import { SidebarComponent } from './private/components/sidebar/sidebar';
-import { ProfileComponent } from '@private/components/profile/profile';
-
-import { adminGuard } from './shared/guards/admin.guard';
+import { QuizCreateComponent } from './private/components/quiz-create/quiz-create.component';
+import { ExamConfigurationComponent } from './private/components/exam-configuration/exam-configuration.component';
 
 export const routes: Routes = [
 
@@ -66,13 +63,43 @@ export const routes: Routes = [
     path: 'private',
     component: SidebarComponent,
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: Dashboard },
-      { path: 'exams', component: AllExams },
-      { path: 'my-results', component: MyResultsComponent },
-      { path: 'profile', component: ProfileComponent },        
-      { path: 'help-support', component: HelpSupportComponent },
-      { path: 'exam-settings', component: ExamSettingsComponent }
+      { 
+         path: 'my-results',
+         component: MyResultsComponent 
+      },
+      {
+        path: 'exams',
+        component: AllExams
+      },
+      {
+        path: 'start-assessment',
+        component: StartAssessment
+      },
+      {
+        path: 'attempt-assessment',
+        component: AttemptAssessment
+      },
+      {
+        path: 'end-assessment',
+        component: EndAssessment
+      },
+      {
+        path: 'exam-settings',
+        component: ExamSettingsComponent
+      },
+      {
+         path: 'quiz-create',
+         component: QuizCreateComponent
+      },
+      {
+        path: "dashboard",
+        component: Dashboard
+      },
+      {
+        path: 'exam-configuration',
+        component: ExamConfigurationComponent
+      }
+      
     ]
   },
 
