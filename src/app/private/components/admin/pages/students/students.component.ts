@@ -106,4 +106,22 @@ export class AdminStudentsComponent {
     console.log('Reset', student);
     // Implement reset password or data logic
   }
+  /* -------------------- New Methods for Status Labels -------------------- */
+  getAccountStatusLabel(status: 'ACTIVE' | 'FROZEN' | null): string {
+    if (status === 'ACTIVE') return 'Active';
+    if (status === 'FROZEN') return 'Frozen';
+    return 'All';
+  }
+
+  getUserStatusLabel(status: 'ACTIVE' | 'FROZEN'): string {
+    return status === 'ACTIVE' ? 'Active' : 'Frozen';
+  }
+
+  getUserStatusSeverity(status: 'ACTIVE' | 'FROZEN'): 'success' | 'warn' {
+    return status === 'ACTIVE' ? 'success' : 'warn';
+  }
+  // Returns display label for selected exam filter
+  getExamLabel(exam: string | null): string {
+  return exam ? exam : 'All';
+}
 }

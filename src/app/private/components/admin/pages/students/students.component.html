@@ -29,12 +29,7 @@
     <ng-template pTemplate="selectedItem">
       <i class="pi pi-bars"></i>
       <span>
-        Account Status :
-        {{ selectedAccountStatus === 'ACTIVE'
-            ? 'Active'
-            : selectedAccountStatus === 'FROZEN'
-            ? 'Frozen'
-            : 'All' }}
+        Account Status : {{ getAccountStatusLabel(selectedAccountStatus) }}
        </span>
     </ng-template>
   </p-select>
@@ -50,12 +45,7 @@
     <ng-template pTemplate="selectedItem">
       <i class="pi pi-book"></i>
       <span>
-        Exam :
-        {{ selectedExam === 'exam1' 
-            ? 'Exam 1'
-            : selectedExam === 'exam2'
-            ? 'Exam 2'
-            : 'All' }}
+        Exam: {{ getExamLabel(selectedExam) }}
       </span>
     </ng-template>
   </p-select>
@@ -91,8 +81,8 @@
         <td>{{ user.registeredOn}}</td>
         <td>
           <p-tag
-            [value]="user.status === 'ACTIVE' ? 'Active' : 'Frozen'"
-            [severity]="user.status === 'ACTIVE' ? 'success' : 'warn'">
+          [value]="getUserStatusLabel(user.status)"
+          [severity]="getUserStatusSeverity(user.status)">
           </p-tag>
         </td>
         <td class="actions">
