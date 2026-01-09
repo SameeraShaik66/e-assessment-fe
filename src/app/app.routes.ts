@@ -6,30 +6,27 @@ import { Signup } from './core/components/auth/signup/signup';
 import { ForgotPassword } from './core/components/auth/forgot-password/forgot-password';
 import { VerifyOtp } from './core/components/auth/verify-otp/verify-otp';
 import { ResetPassword } from './core/components/auth/reset-password/reset-password';
-
-import { StartAssessment } from './private/components/start-assessment/start-assessment';
-import { AttemptAssessment } from './private/components/attempt-assessment/attempt-assessment';
-import { EndAssessment } from './private/components/end-assessment/end-assessment';
-import { Dashboard } from './private/components/dashboard/dashboard';
-import { AllExams } from './private/components/all-exams/all-exams';
-import { MyResultsComponent } from './private/components/my-results/my-results.component';
-import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
-import { QuizCreateComponent } from './private/components/quiz-create/quiz-create.component';
-import { ExamConfigurationComponent } from './private/components/exam-configuration/exam-configuration.component';
-
+import { SidebarComponent } from '@private/components/sidebar/sidebar';
+import { Dashboard } from '@private/components/dashboard/dashboard';
+import { adminGuard } from './shared/guards/admin.guard';
+import { AllExams } from '@private/components/all-exams/all-exams';
+import { ExamSettingsComponent } from '@private/components/exam-settings/exam-settings.component';
+import { StartAssessment } from '@private/components/start-assessment/start-assessment';
+import { EndAssessment } from '@private/components/end-assessment/end-assessment';
+import { AttemptAssessment } from '@private/components/attempt-assessment/attempt-assessment';
+import { ProfileComponent } from '@private/components/profile/profile';
+import { StudentProfileComponent } from '@private/components/student-profile/student-profile';
+import { MyResultsComponent } from '@private/components/my-results/my-results.component';
+import { HelpSupportComponent } from '@private/components/help-support/help-support';
 export const routes: Routes = [
 
   /* ---------- PUBLIC ---------- */
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
-  // {
-  //   path: '',
-  //   component: Home
-  // },
-  
-   { path: 'private/start-assessment', component: StartAssessment },
-      { path: 'private/attempt-assessment', component: AttemptAssessment },
-      { path: 'private/end-assessment', component: EndAssessment },
+  {
+    path: '',
+    component: Home
+  },
   {
     path: 'login',
     component: Login
@@ -45,11 +42,11 @@ export const routes: Routes = [
     component: Signup
   },
 
-  // { path: 'login', component: Login },
-  // { path: 'signup', component: Signup },
-  // { path: 'forgot-password', component: ForgotPassword },
-  // { path: 'verify-otp', component: VerifyOtp },
-  // { path: 'reset-password', component: ResetPassword },
+  { path: 'login', component: Login },
+  { path: 'signup', component: Signup },
+  { path: 'forgot-password', component: ForgotPassword },
+  { path: 'verify-otp', component: VerifyOtp },
+  { path: 'reset-password', component: ResetPassword },
 
   /* ---------- ADMIN ---------- */
   {
@@ -63,43 +60,16 @@ export const routes: Routes = [
     path: 'private',
     component: SidebarComponent,
     children: [
-      { 
-         path: 'my-results',
-         component: MyResultsComponent 
-      },
-      {
-        path: 'exams',
-        component: AllExams
-      },
-      {
-        path: 'start-assessment',
-        component: StartAssessment
-      },
-      {
-        path: 'attempt-assessment',
-        component: AttemptAssessment
-      },
-      {
-        path: 'end-assessment',
-        component: EndAssessment
-      },
-      {
-        path: 'exam-settings',
-        component: ExamSettingsComponent
-      },
-      {
-         path: 'quiz-create',
-         component: QuizCreateComponent
-      },
-      {
-        path: "dashboard",
-        component: Dashboard
-      },
-      {
-        path: 'exam-configuration',
-        component: ExamConfigurationComponent
-      }
-      
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: Dashboard },
+      { path: 'exams', component: AllExams },
+      { path: 'my-results', component: MyResultsComponent },
+      { path: 'profile', component: StudentProfileComponent },        
+      { path: 'help-support', component: HelpSupportComponent },
+      { path: 'start-assessment', component: StartAssessment },
+      { path: 'attempt-assessment', component: AttemptAssessment },
+      { path: 'end-assessment', component: EndAssessment },
+      { path: 'exam-settings', component: ExamSettingsComponent }
     ]
   },
 
