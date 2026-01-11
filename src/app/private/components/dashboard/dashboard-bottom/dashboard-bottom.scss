@@ -1,22 +1,20 @@
-/* Dashboard container: left exams */
 .dashboard-container {
   display: flex;
-  gap: 20px;
   align-items: flex-start;
+  max-width: 1250px;
+  margin: 0 auto;
 }
 
 .left-panel {
-  width: 65%;
+  width: 100%;
 }
- 
+
 
 /* Section titles */
 .section-title {
-  margin-top: 20px;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
-  margin: 0 0 15px;
-  margin-left:10px;
+  margin: 40px 0 16px;   /* clean spacing between sections */
 }
 
 /* Exam cards */
@@ -31,10 +29,7 @@
   align-items: center;
   box-shadow: rgba(0, 0, 0, 0.05) 0px 2px 8px;
 }
-/* Apply top spacing ONLY to the second section */
-.left-panel h3.section-title:not(:first-child) {
-  margin-top: 20px;
-}
+
 /* Exam info text */
 .exam-info {
   h4 {
