@@ -1,14 +1,74 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
+
+export interface RegisterPayload {
+  fullName: string;
+  email: string;
+  password: string;
+  mobileNumber: string;
+  collegeName: string;
+  collegeBranch: string;
+  profilePictureUrl: string | null;
+  resumeUrl: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
-export class QuestionApiService {
+export class AuthService {
 
-  private baseUrl = 'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1/quizzes/2';
+  private api = environment.apiBaseUrl;
 
-  constructor(private http: HttpClient) {}
+  private loggedInSubject = new BehaviorSubject<boolean>(false);
+  isLoggedIn$ = this.loggedInSubject.asObservable();
 
-  // GET /api/v1/quizzes/1
-  getQuiz(quizId: number) {
-    return this.http.get(`${this.baseUrl}`);
+  constructor(private http: HttpClient, private router: Router) {
+    this.loggedInSubject.next(!!localStorage.getItem('accessToken'));
+  }
+
+  login(data: { email: string; password: string }) {
+    return this.http.post<any>(`${this.api}/auth/login`, data).pipe(
+      tap(res => {
+        localStorage.setItem('accessToken', res.accessToken);
+        localStorage.setItem('refreshToken', res.refreshToken);
+        localStorage.setItem('user', JSON.stringify(res.user));
+        this.loggedInSubject.next(true);
+      })
+    );
+  }
+
+  // ✅ RESTORED REGISTER METHOD
+  register(payload: RegisterPayload): Observable<any> {
+    return this.http.post<any>(`${this.api}/auth/register`, payload);
+  }
+
+  logout() {
+    const refreshToken = localStorage.getItem('refreshToken');
+    const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
+
+    this.clearAuth();
+    this.loggedInSubject.next(false);
+    this.router.navigate(['/login']);
+
+    return this.http.post(`${this.api}/auth/logout`, {}, { headers });
+  }
+
+  refreshToken() {
+    const refreshToken = localStorage.getItem('refreshToken');
+    return this.http.post<any>(`${this.api}/auth/refresh`, {}, {
+      headers: { 'Refresh-Token': refreshToken || '' }
+    }).pipe(
+      tap(res => {
+        localStorage.setItem('accessToken', res.accessToken);
+        localStorage.setItem('refreshToken', res.refreshToken);
+      })
+    );
+  }
+
+  clearAuth() {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('user');
   }
 }
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';

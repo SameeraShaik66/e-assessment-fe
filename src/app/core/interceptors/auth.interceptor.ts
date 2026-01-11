@@ -1,13 +1,36 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { STATIC_ACCESS_TOKEN } from '../constants/auth.constants';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.services';
+import { catchError, switchMap, throwError } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const authService = inject(AuthService);
+  const token = localStorage.getItem('accessToken');
 
-  const authReq = req.clone({
-    setHeaders: {
-      Authorization: `Bearer ${STATIC_ACCESS_TOKEN}`
-    }
-  });
+  // Skip auth APIs
+  if (req.url.includes('/auth/')) {
+    return next(req);
+  }
 
-  return next(authReq);
+  const authReq = token
+    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+    : req;
+
+  return next(authReq).pipe(
+    catchError(err => {
+      if (err.status === 401 && !req.url.includes('/auth/refresh')) {
+        return authService.refreshToken().pipe(
+          switchMap(() => {
+            const newToken = localStorage.getItem('accessToken');
+            return next(
+              req.clone({
+                setHeaders: { Authorization: `Bearer ${newToken}` }
+              })
+            );
+          })
+        );
+      }
+      return throwError(() => err);
+    })
+  );
 };

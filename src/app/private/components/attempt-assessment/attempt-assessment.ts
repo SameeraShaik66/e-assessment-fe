@@ -6,8 +6,8 @@ import { CardModule } from 'primeng/card';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { FormsModule } from '@angular/forms';
 // import { QuestionPalette } from '../question-palette/question-palette';
-import { QuestionApiService } from '../../../core/services/auth.services';
-import { Router } from '@angular/router';
+import { QuestionApiService } from '../../../core/services/question-api.service';
+import { Router, ActivatedRoute } from '@angular/router';
 type Status = 'white' | 'red' | 'green' | 'yellow';
 
 interface Question {
@@ -127,7 +127,8 @@ export class AttemptAssessment implements OnInit, AfterViewInit, OnDestroy {
   private _resizeObserver?: ResizeObserver;
 
   // constructor(private http: HttpClient) {}
-  constructor(private questionApi: QuestionApiService,private router: Router) {}
+  constructor(private questionApi: QuestionApiService, private router: Router, private route: ActivatedRoute) {}
+
 
 
   ngOnInit() {

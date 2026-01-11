@@ -11,7 +11,8 @@ import { Router, RouterModule } from '@angular/router';
 export class VerifyOtp {
   constructor(private router: Router) {}
 
-  goToResetPassword() {
+  verifyOtp() {
+    // later: API call
     this.router.navigate(['/reset-password']);
   }
 }
