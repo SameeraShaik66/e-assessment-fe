@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { ProgressBarModule } from 'primeng/progressbar';
-import {Router} from '@angular/router';
+import { ExamService } from '../../../services/exam.service';
 
 @Component({
   selector: 'app-dashboard-top',
@@ -11,15 +11,22 @@ import {Router} from '@angular/router';
   styleUrls: ['./dashboard-top.scss'],
 })
 export class DashboardTop {
-  userName = 'Ananya';
-  totalAttempts = 12;
-  bestPerformance= 95;
-  profilePercent = 75;
 
-  constructor(private router: Router) {}
+  private readonly examService = inject(ExamService);
 
-  goProfile() {
-    this.router.navigate(['/profile']);
-  }
- }
+  userName = 'Ananya';   // later we can make this dynamic
 
+  private readonly exams = this.examService.getExamsSignal();
+
+  // Total Attempts
+  totalAttempts = computed(() => this.exams().length);
+
+  // Best Performance
+  bestPerformance = computed(() => {
+    const scores = this.exams()
+      .map(e => e.score)
+      .filter((s): s is number => s !== null && s !== undefined);
+
+    return scores.length ? Math.max(...scores) : 0;
+  });
+}
