@@ -1,0 +1,81 @@
+<div class="page-bg">
+  <div class="page-wrapper">
+    <!-- Header -->
+    <div class="header-row">
+      <div>
+        <h2>Sections Setup</h2>
+        <p class="subtitle">Define the sections for this exam. You can add multiple sections as required.
+        </p>
+      </div>
+      <button pButton icon="pi pi-plus" label="Add New Section" (click)="addSection()"></button>
+    </div>
+
+  <!-- Section Cards -->
+  <p-card *ngFor="let section of sections; let i = index" class="section-card">
+
+   <!-- TOP ROW -->
+  <div class="top-row">
+    <div class="full-width">
+      <label>Section Name</label>
+      <input
+        pInputText
+        [(ngModel)]="section.sectionName"
+        [disabled]="!section.isEditing" />
+    </div>
+
+    <button
+      pButton
+      class="p-button-text icon-btn"
+      [icon]="section.isEditing ? 'pi pi-check' : 'pi pi-pencil'"
+      (click)="toggleEdit(section)">
+    </button>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="bottom-row">
+    <div>
+      <label>No. of Questions</label>
+      <input
+        pInputText
+        type="number"
+        [(ngModel)]="section.noOfQuestions"
+        [disabled]="!section.isEditing" />
+    </div>
+
+    <div>
+      <label>Marks per Question</label>
+      <input
+        pInputText
+        type="number"
+        [(ngModel)]="section.marksPerQuestion"
+        [disabled]="!section.isEditing" />
+    </div>
+
+    <button
+      pButton
+      class="p-button-text icon-btn delete-btn"
+      icon="pi pi-trash"
+      (click)="deleteSection(i)">
+    </button>
+    </div>
+   </p-card>
+
+    <!-- Empty State -->
+    <div class="empty-box">
+    <i class="pi pi-plus-circle"></i>
+      <h4>No more sections</h4>
+      <p>Click 'Add New Section' to create another one.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span class="draft" (click)="saveDraft()">Save as Draft</span>
+     
+      <div class="footer-actions">
+        <button pButton label="Back" class="p-button-secondary" (click)="goBack()"></button>
+        <button pButton label="Next: Add Question" icon="pi pi-arrow-right"
+           iconPos="right" class="p-button-primary" (click)="goAddQuestion()" [disabled]="!isValid()"></button>
+      </div>
+    </div>
+  </div>
+</div>
