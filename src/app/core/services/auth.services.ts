@@ -1,74 +1,67 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
-
+import { tap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 export interface RegisterPayload {
   fullName: string;
   email: string;
   password: string;
   mobileNumber: string;
-  collegeName: string;
-  collegeBranch: string;
-  profilePictureUrl: string | null;
-  resumeUrl: string | null;
+  collegeName?: string | null;
+  collegeBranch?: string | null;
+  profilePictureUrl?: string | null;
+  resumeUrl?: string | null;
 }
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-
   private api = environment.apiBaseUrl;
-
-  private loggedInSubject = new BehaviorSubject<boolean>(false);
-  isLoggedIn$ = this.loggedInSubject.asObservable();
-
-  constructor(private http: HttpClient, private router: Router) {
-    this.loggedInSubject.next(!!localStorage.getItem('accessToken'));
-  }
-
+  constructor(private http: HttpClient, private router: Router) {}
   login(data: { email: string; password: string }) {
     return this.http.post<any>(`${this.api}/auth/login`, data).pipe(
-      tap(res => {
+      tap((res) => {
         localStorage.setItem('accessToken', res.accessToken);
         localStorage.setItem('refreshToken', res.refreshToken);
         localStorage.setItem('user', JSON.stringify(res.user));
-        this.loggedInSubject.next(true);
       })
     );
   }
-
-  // ✅ RESTORED REGISTER METHOD
-  register(payload: RegisterPayload): Observable<any> {
-    return this.http.post<any>(`${this.api}/auth/register`, payload);
+  register(data: RegisterPayload) {
+    return this.http.post<any>(`${this.api}/auth/register`, data);
   }
-
   logout() {
     const refreshToken = localStorage.getItem('refreshToken');
     const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
-
-    this.clearAuth();
-    this.loggedInSubject.next(false);
-    this.router.navigate(['/login']);
-
-    return this.http.post(`${this.api}/auth/logout`, {}, { headers });
+    return this.http.post(`${this.api}/auth/logout`, {}, { headers }).pipe(
+      tap(() => {
+        this.clearAuth();
+        this.router.navigate(['/login']);
+      })
+    );
   }
-
   refreshToken() {
     const refreshToken = localStorage.getItem('refreshToken');
-    return this.http.post<any>(`${this.api}/auth/refresh`, {}, {
-      headers: { 'Refresh-Token': refreshToken || '' }
-    }).pipe(
-      tap(res => {
+    const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
+    return this.http.post<any>(`${this.api}/auth/refresh`, {}, { headers }).pipe(
+      tap((res) => {
         localStorage.setItem('accessToken', res.accessToken);
         localStorage.setItem('refreshToken', res.refreshToken);
       })
     );
   }
-
   clearAuth() {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
+  }
+  isAuthenticated(): boolean {
+    return !!localStorage.getItem('accessToken');
+  }
+  getLoggedInUserDetails() {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : null;
+  }
+  getAccessToken() {
+    return localStorage.getItem('accessToken');
   }
 }

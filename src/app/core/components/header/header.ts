@@ -33,13 +33,18 @@ export class Header {
       items: [
         {
           label: 'Start Assessment',
-          icon: 'pi pi-play',
-          command: () => this.router.navigate(['/private/start-assessment'])
+          command: () =>
+            this.router.navigate(['/private/start-assessment'])
         },
         {
           label: 'Attempt Assessment',
-          icon: 'pi pi-pencil',
-          command: () => this.router.navigate(['/private/attempt-assessment'])
+          command: () =>
+            this.router.navigate(['/private/attempt-assessment'])
+        },
+        {
+          label: 'End Assessment',
+          command: () =>
+            this.router.navigate(['/private/end-assessment'])
         }
       ]
     }
@@ -56,10 +61,8 @@ export class Header {
         this.showHeader = !event.urlAfterRedirects.startsWith('/admin');
       });
 
-    // 🔥 INSTANT auth state update
-    this.auth.isLoggedIn$.subscribe(val => {
-      this.isLoggedIn = val;
-    });
+    // Auth state update
+    this.isLoggedIn = this.auth.isAuthenticated();
   }
 
   logout() {

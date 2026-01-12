@@ -1,21 +1,17 @@
 <header *ngIf="showHeader">
-  <div class="card" style="position: relative; z-index: 1000;">
+  <div class="header-card">
     <p-menubar [model]="items">
-
-      <!-- LOGO -->
+      
       <ng-template #start>
         <img
           src="images/e-logo.png"
           alt="AVK Logo"
-          style="height: 60px; width: 150px;"
+          class="header-logo"
         />
       </ng-template>
 
-      <!-- RIGHT ACTIONS -->
       <ng-template #end>
         <div class="header-actions">
-
-          <!-- 🔴 LOGGED OUT -->
           <p-button
             *ngIf="!isLoggedIn"
             pRipple
@@ -24,9 +20,7 @@
             routerLink="/login">
           </p-button>
 
-          <!-- 🟢 LOGGED IN -->
           <ng-container *ngIf="isLoggedIn">
-
             <p-button
               pRipple
               label="Profile"
@@ -43,9 +37,7 @@
               variant="outlined"
               (click)="logout()">
             </p-button>
-
           </ng-container>
-
         </div>
       </ng-template>
 
