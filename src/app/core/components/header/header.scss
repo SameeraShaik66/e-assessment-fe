@@ -5,32 +5,37 @@
   left: 0;
   z-index: 1000;
 }
-
-.logo {
+.header-card {
+  position: relative;
+  z-index: 1000;
+}
+.logo,
+.header-logo {
   height: 60px;
   width: 150px;
+  object-fit: contain;
 }
-
 .header-actions {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
-
 ::ng-deep .p-menubar {
   width: 100%;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
-
-::ng-deep .p-menubar-submenu {
-  z-index: 1001 !important;
-}
-
-::ng-deep .p-menu-overlay {
-  z-index: 1001 !important;
-}
-
 ::ng-deep .p-menubar-submenu,
 ::ng-deep .p-menu-overlay {
   z-index: 1001 !important;
+}
+@media (max-width: 768px) {
+  .logo,
+  .header-logo {
+    height: 45px;
+    width: 120px;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
 }
