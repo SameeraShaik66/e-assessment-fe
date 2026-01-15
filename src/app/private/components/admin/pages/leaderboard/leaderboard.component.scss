@@ -1,254 +1,285 @@
-:host {
-  display: block;
-  padding: 0;
-}
-
-/* ---------- VARIABLES ---------- */
-/* ---------- VARIABLES ---------- */
-$card: #ffffff;
-$muted: #97a0ad;
-$primary: #1e88ff;
-$border: #e6eef6;
-$text: #1f2937;
-
-/* =========================================================
-   PAGE LAYOUT
-========================================================= */
+/* ================= PAGE ================= */
 .leaderboard-page {
-  width: 100%;
+  padding: 24px;
 }
 
-/* =========================================================
-   HEADER
-========================================================= */
+/* ================= HEADER ================= */
 .page-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
 
   h2 {
+    margin: 0;
     font-size: 22px;
     font-weight: 600;
-    color: $text;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #6b7280;
   }
 
   .export-btn {
-    background: #fff;
-    border: 1px solid $border;
-    color: $text;
-    border-radius: 8px;
-    font-size: 13px;
+    height: 36px;
   }
 }
 
-/* =========================================================
-   FILTERS CARD
-========================================================= */
+/* ================= FILTERS ================= */
 .filters-card {
-  background: $card;
-  border: 1px solid $border;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
 .filters-grid {
   display: grid;
-  grid-template-columns: 1.5fr 2fr 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
 }
 
-.filter-item {
+/* subtle grouping */
+.filters-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.filter-control {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-
-  label {
-    font-size: 11px;
-    color: $muted;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .p-dropdown {
-    width: 100%;
-  }
 }
 
-/* Search input */
-.search-input {
-  width: 100%;
-}
-
-
-
-/* =========================================================
-   TABLE CARD
-========================================================= */
-.table-card {
-  background: $card;
-  border-radius: 12px;
-  padding: 8px;
-  border: 1px solid $border;
-}
-
-/* =========================================================
-   PRIME NG TABLE OVERRIDES
-========================================================= */
-::ng-deep .p-datatable {
-  font-size: 14px;
-}
-
-::ng-deep .p-datatable-thead > tr > th {
-  background: #fafafa;
-  color: $muted;
-  font-weight: 600;
+.filter-control label {
   font-size: 12px;
-  padding: 12px;
-  border-bottom: 1px solid $border;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
   text-transform: uppercase;
 }
 
-::ng-deep .p-datatable-tbody > tr > td {
-  padding: 14px;
-  border-bottom: 1px solid $border;
-  vertical-align: middle;
+/* shared input / select */
+.filter-control input,
+.filter-control select {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
 }
 
-::ng-deep .p-datatable-tbody > tr:last-child > td {
-  border-bottom: none;
+/* hover */
+.filter-control input:hover,
+.filter-control select:hover {
+  border-color: #c7d2fe;
+  background: #ffffff;
 }
 
-/* =========================================================
-   RANK BADGE
-========================================================= */
+/* focus */
+.filter-control input:focus,
+.filter-control select:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+/* search with icon */
+.filter-control.search .search-box {
+  position: relative;
+}
+
+.filter-control.search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.filter-control.search input {
+  padding-left: 36px;
+}
+
+/* ================= TABLE ================= */
+.table-card {
+  border-radius: 12px;
+}
+
+/* ================= RANK BADGES ================= */
 .rank-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   font-size: 13px;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #f1f5f9;
-  color: $text;
+  color: #334155;
 }
 
-/* =========================================================
-   CANDIDATE CELL
-========================================================= */
-.candidate {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+/* 🥇 Gold */
+.rank-badge.gold {
+  background: linear-gradient(135deg, #fde68a, #facc15);
+  color: #78350f;
+}
 
+/* 🥈 Silver */
+.rank-badge.silver {
+  background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+  color: #374151;
+}
+
+/* 🥉 Bronze */
+.rank-badge.bronze {
+  background: linear-gradient(135deg, #fed7aa, #fb923c);
+  color: #7c2d12;
+}
+
+/* ================= CANDIDATE ================= */
+.candidate {
   .name {
     font-weight: 600;
-    color: $text;
-    font-size: 14px;
   }
 
   .id {
-    font-size: 11px;
-    color: $muted;
-  }
-}
-
-/* =========================================================
-   SCORE
-========================================================= */
-.score {
-  font-weight: 600;
-  color: $primary;
-
-  span {
-    color: $muted;
-    font-weight: 500;
     font-size: 12px;
-    margin-left: 4px;
+    color: #6b7280;
   }
 }
 
-/* =========================================================
-   BRANCH PILL
-========================================================= */
+/* ================= BRANCH PILL ================= */
 .branch-pill {
-  display: inline-block;
   padding: 4px 10px;
-  font-size: 12px;
   border-radius: 999px;
-  background: #eef4ff;
-  color: $primary;
+  font-size: 12px;
   font-weight: 500;
+  display: inline-block;
+  background: #f1f5f9;
+  color: #64748b;
 }
 
-/* =========================================================
-   ACTIONS
-========================================================= */
+.branch-cs {
+  background: #e0edff;
+  color: #2563eb;
+}
+
+.branch-ece {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.branch-mech {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* ================= ACTIONS ================= */
 .actions {
-  text-align: right;
-  color: $muted;
-  font-size: 18px;
+  color: #9ca3af;
   cursor: pointer;
 }
 
-/* =========================================================
-   EMPTY STATE
-========================================================= */
-::ng-deep .p-datatable-emptymessage td {
-  text-align: center;
-  padding: 24px;
-  color: $muted;
-}
-
-/* =========================================================
-   TABLE FOOTER (LEFT INFO + RIGHT PAGINATION)
-========================================================= */
-
+/* ================= FOOTER ================= */
 .table-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 12px 12px 6px;
-  border-top: 1px solid $border;
-  margin-top: 4px;
+  align-items: center;
+  margin-top: 12px;
 }
 
-/* Left text */
 .footer-info {
-  font-size: 12px;
-  color: #6b7280;
+  font-size: 13px;
+  color: #374151;
+}
 
-  strong {
-    color: #111827;
-    font-weight: 600;
+/* ================= EMPTY STATE ================= */
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  color: #9ca3af;
+
+  i {
+    font-size: 28px;
+    margin-bottom: 8px;
   }
 }
 
-/* Right paginator */
-::ng-deep .leaderboard-paginator {
+/* ================= PRIME TABLE OVERRIDES ================= */
+:host ::ng-deep .p-datatable {
   border: none;
 }
 
-::ng-deep .leaderboard-paginator .p-paginator {
+:host ::ng-deep .p-datatable-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+  background: #ffffff;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 16px;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:hover {
+  background: #f9fafb;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+/* ================= PAGINATOR ================= */
+:host ::ng-deep .p-paginator {
+  border: none;
   padding: 0;
 }
 
-::ng-deep .leaderboard-paginator .p-paginator-pages .p-paginator-page {
-  min-width: 28px;
-  height: 28px;
-  font-size: 12px;
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
+  border-radius: 8px;
+  min-width: 32px;
+  height: 32px;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-page.p-highlight {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-page:not(.p-highlight):hover {
+  background: #e5e7eb;
+}
+
+:host ::ng-deep .p-column-title {
+  display: none;
 }
 
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+/* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .filters-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -256,34 +287,12 @@ $text: #1f2937;
   .filters-grid {
     grid-template-columns: 1fr;
   }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }
 
-/* =========================================================
-   SEARCH INPUT – ICON INSIDE PLACEHOLDER
-========================================================= */
-
-.search-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.search-input {
-  width: 100%;
-  padding-left: 40px !important; /* space for icon */
-}
-
-.search-icon {
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  transform: translateY(-50%);
-  color: #9ca3af;
-  font-size: 14px;
-  pointer-events: none;
-}
-
-.search-input:focus + .search-icon,
-.search-wrapper:focus-within .search-icon {
-  color: #1e88ff;
-}
 

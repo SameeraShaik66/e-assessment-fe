@@ -1,22 +1,25 @@
-import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  signal,
+  OnInit
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
+
 import { TableModule } from 'primeng/table';
-import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { PaginatorModule } from 'primeng/paginator';
+import { ExamOption } from '../../../../models/exam-option.model';
 
-type Candidate = {
-  rank: number;
-  name: string;
-  id: string;
-  score: string;
-  time: string;
-  branch: string;
-  year: number;
-  exam: string;
-};
+import {
+  AdminLeaderboardService
+} from '../../services/admin-leaderboard.service';
+
+import { LeaderboardRow } from '../../../../models/leaderboard.model';
 
 @Component({
   selector: 'app-leaderboard',
@@ -25,7 +28,6 @@ type Candidate = {
     CommonModule,
     FormsModule,
     TableModule,
-    SelectModule,
     InputTextModule,
     ButtonModule,
     PaginatorModule
@@ -34,63 +36,207 @@ type Candidate = {
   styleUrls: ['./leaderboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class LeaderboardComponent {
+export class LeaderboardComponent implements OnInit {
 
-  /* ---------- DATA ---------- */
-  private allData: Candidate[] = [
-    { rank: 1, name: 'Priya Sharma', id: 'CS101', score: '95/100', time: '01:25:30', branch: 'Computer Science', year: 2024, exam: 'SDE Intern - Summer 2024' },
-    { rank: 2, name: 'Rohan Verma', id: 'EE202', score: '92/100', time: '01:30:15', branch: 'Electronics', year: 2024, exam: 'SDE Intern - Summer 2024' },
-    { rank: 3, name: 'Anjali Singh', id: 'CS102', score: '90/100', time: '01:15:45', branch: 'Computer Science', year: 2024, exam: 'SDE Intern - Summer 2024' },
-    { rank: 4, name: 'Vikram Rathod', id: 'ME301', score: '88/100', time: '01:45:00', branch: 'Mechanical', year: 2024, exam: 'SDE Intern - Summer 2024' },
-    { rank: 5, name: 'Sneha Gupta', id: 'CS103', score: '85/100', time: '01:22:10', branch: 'Computer Science', year: 2024, exam: 'SDE Intern - Summer 2024' }
-  ];
+  private searchDebounceTimer: any;
 
-  data = signal<Candidate[]>(this.allData);
+  // table
+  rows = signal<LeaderboardRow[]>([]);
+  totalRecords = signal(0);
+  loading = signal(false);
 
-  /* ---------- FILTER STATE ---------- */
+  page = signal(0);
+  size = signal(10);
+
+  // filters
   search = signal('');
-  selectedExam = signal<string | null>(this.allData[0]?.exam ?? null);
-  selectedBranch = signal<string | null>(null);
-  selectedYear = signal<number | null>(null);
+  exam = signal<number | null>(null);
+  branch = signal<string | null>(null);
+  year = signal<number | null>(null);
+  
+  exams = signal<{ id: number; title: string }[]>([]);
+  branches = signal<string[]>([]);
+  years = signal<number[]>([
+  2026,
+  2025,
+  2024,
+  2023,
+  2022
+]);
 
-  /* ---------- DROPDOWN OPTIONS ---------- */
-  examOptions = computed(() =>
-    [...new Set(this.data().map(d => d.exam))]
-      .map(e => ({ label: e, value: e }))
-  );
 
-  branchOptions = computed(() => [
-    { label: 'All Branches', value: null },
-    ...[...new Set(this.data().map(d => d.branch))]
-      .map(b => ({ label: b, value: b }))
-  ]);
+  constructor(private leaderboardService: AdminLeaderboardService) {}
 
-  yearOptions = computed(() => [
-    { label: 'All Years', value: null },
-    ...[...new Set(this.data().map(d => d.year))]
-      .sort((a, b) => b - a)
-      .map(y => ({ label: String(y), value: y }))
-  ]);
-
-  /* ---------- FILTERED DATA ---------- */
-  filtered = computed(() =>
-    this.data().filter(d =>
-      (!this.selectedExam() || d.exam === this.selectedExam()) &&
-      (!this.selectedBranch() || d.branch === this.selectedBranch()) &&
-      (!this.selectedYear() || d.year === this.selectedYear()) &&
-      (!this.search() ||
-        d.name.toLowerCase().includes(this.search().toLowerCase()) ||
-        d.id.toLowerCase().includes(this.search().toLowerCase()))
-    )
-  );
-
-  /* ---------- ACTIONS ---------- */
-  setSearch(v: string) { this.search.set(v); }
-  setExam(v: string) { this.selectedExam.set(v); }
-  setBranch(v: string | null) { this.selectedBranch.set(v); }
-  setYear(v: number | null) { this.selectedYear.set(v); }
-
-  exportCsvCurrentPage() {
-    console.log('CSV export');
-  }
+  ngOnInit(): void {
+  this.loadExams();
+  this.loadLeaderboard();
 }
+
+loadExams(): void {
+  this.leaderboardService.getExamOptions().subscribe({
+    next: res => this.exams.set(res),
+    error: () => this.exams.set([])
+  });
+}
+
+
+
+
+  loadLeaderboard(): void {
+    this.loading.set(true);
+
+    this.leaderboardService
+      .getLeaderboard(
+        this.page(),
+        this.size(),
+        this.exam() || undefined,
+        this.branch() || undefined,
+        this.search() || undefined
+      )
+      .subscribe({
+        next: res => {
+          this.rows.set(res.content || []);
+          this.totalRecords.set(res.totalElements || 0);
+
+          const uniqueBranches = Array.from(
+            new Set(
+              this.rows()
+                .map(r => r.branch)
+                .filter(b => !!b)
+            )
+          ) as string[];
+
+          this.branches.set(uniqueBranches);
+
+          this.loading.set(false);
+        },
+        error: () => {
+          this.rows.set([]);
+          this.totalRecords.set(0);
+          this.loading.set(false);
+        }
+      });
+  }
+
+  onPageChange(event: any): void {
+    this.page.set(event.page);
+    this.size.set(event.rows);
+    this.loadLeaderboard();
+  }
+
+  setSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(0);
+
+    clearTimeout(this.searchDebounceTimer);
+    this.searchDebounceTimer = setTimeout(() => {
+      this.loadLeaderboard();
+    }, 300);
+  }
+
+  setExam(value: number | null): void {
+  this.exam.set(value);
+  this.page.set(0);
+  this.loadLeaderboard();
+}
+
+
+  setBranch(value: string | null): void {
+    this.branch.set(value);
+    this.page.set(0);
+    this.loadLeaderboard();
+  }
+
+  setYear(value: number | null): void {
+  this.year.set(value);
+}
+
+
+  // ===== helpers =====
+
+  formatScore(score: number | null, max: number | null): string {
+    if (score == null || max == null) return '-';
+    return `${score} / ${max}`;
+  }
+
+  formatDuration(seconds: number | null): string {
+    if (seconds == null) return '-';
+
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+
+    return `${h.toString().padStart(2, '0')}:${m
+      .toString()
+      .padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+
+  
+  /* ================= CSV EXPORT ================= */
+  exportCsvCurrentPage(): void {
+    const data = this.rows();
+    if (!data.length) return;
+
+    const headers = [
+      'Rank',
+      'Name',
+      'User ID',
+      'Score',
+      'Max Score',
+      'Time Taken (sec)',
+      'Branch',
+      'Exam'
+    ];
+
+    const rows = data.map((r, i) => [
+      r.rank ?? (this.page() * this.size() + i + 1),
+      r.name,
+      r.userId,
+      r.score ?? '',
+      r.maxScore ?? '',
+      r.timeTakenSeconds ?? '',
+      r.branch ?? '',
+      r.exam ?? ''
+    ]);
+
+    const csv = [headers, ...rows]
+      .map(row => row.map(v => `"${v}"`).join(','))
+      .join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leaderboard_page_${this.page() + 1}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  getStartRecord(): number {
+    return this.totalRecords() === 0 ? 0 : this.page() * this.size() + 1;
+  }
+
+  getEndRecord(): number {
+    return Math.min(
+      (this.page() + 1) * this.size(),
+      this.totalRecords()
+    );
+  }
+
+  getBranchClass(branch: string | null): string {
+  if (!branch) return 'branch-default';
+
+  const b = branch.toLowerCase();
+
+  if (b.includes('comp')) return 'branch-cs';
+  if (b.includes('elect')) return 'branch-ece';
+  if (b.includes('mech')) return 'branch-mech';
+
+  return 'branch-default';
+}
+
+
+}
+
+
