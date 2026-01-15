@@ -13,17 +13,14 @@
   <div class="auth-right">
     <h1>Welcome Back</h1>
     <p class="subtitle">Take the next step in your career.</p>
-    <label>Email or Mobile Number</label>
-    <input type="text" placeholder="Enter your email or mobile" />
+    <label>Email </label>
+    <input type="text" [(ngModel)]="email" placeholder="Enter your email" />
     <div class="password-row">
       <label>Password</label>
       <a class="forgot" routerLink="/forgot-password">Forgot Password?</a>
     </div>
     <div class="password-wrapper">
-      <input
-        [type]="showPassword ? 'text' : 'password'"
-        placeholder="Enter your password"
-      />
+     <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Enter password" />
       <img
         class="eye-icon"
         [src]="
@@ -35,7 +32,13 @@
         (click)="togglePassword()"
       />
     </div>
-    <button class="primary-btn">Login</button>
+   <button class="primary-btn"
+        [disabled]="loading"
+        (click)="doLogin()">
+  {{ loading ? 'Logging in...' : 'Login' }}
+</button>
+
+
     <p class="bottom-text">
       Don’t have an account?
       <a routerLink="/signup">Sign Up</a>

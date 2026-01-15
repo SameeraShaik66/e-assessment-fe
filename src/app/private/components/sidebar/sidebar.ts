@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { AuthService } from '../../../core/services/auth.services';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -10,10 +11,10 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
   styleUrls: ['./sidebar.scss']
 })
 export class SidebarComponent {
-  constructor(private router: Router) {}
+  constructor(private auth: AuthService) {}
     logout() {
            localStorage.removeItem('authToken');  
            localStorage.removeItem('user');      
-          this.router.navigate(['/']);    
+          this.auth.logout().subscribe();  
     }        
   }
