@@ -1,0 +1,100 @@
+<div class="page">
+
+  <!-- HEADER -->
+  <h1>Extra Config Settings</h1>
+  <p class="subtitle">
+    Fine-tune your exam behavior, timers, randomization, and result visibility.
+  </p>
+
+  <!-- STEPPER -->
+  <div class="stepper">
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/quiz-create')">
+      Basic Info
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/add-sections')">
+      Add Sections
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/add-questions')">
+      Add Questions
+    </div>
+
+    <div class="step active">
+      Extra Config Settings
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/review-publish')">
+      Review & Publish
+    </div>
+
+  </div>
+
+  <!-- SHUFFLING CARD -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon-box blue">🔀</div>
+      <h3>Shuffling & Randomization</h3>
+    </div>
+
+    <div class="row">
+      <div>
+        <strong>Shuffle Questions</strong>
+        <p>Randomize question order for each candidate.</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="config().shuffleQuestions">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <strong>Shuffle Options</strong>
+        <p>Randomize order of answer choices.</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="config().shuffleOptions">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- TIMER CARD -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon-box orange">⏱</div>
+      <h3>Timer Configuration</h3>
+    </div>
+
+    <label class="field-label">Total Exam Duration (in minutes)</label>
+
+    <div class="input-with-icon">
+      <span class="clock">🕒</span>
+      <input type="number" [(ngModel)]="config().examDuration">
+    </div>
+
+    <p class="note">
+      The exam will automatically submit when this time expires.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button class="btn-secondary" (click)="goPrevious()">
+      ← Previous: Add Questions
+    </button>
+
+    <button class="btn-primary" (click)="goNext()">
+      Next: Review & Publish →
+    </button>
+  </div>
+
+</div>
