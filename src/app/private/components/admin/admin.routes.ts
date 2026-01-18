@@ -46,4 +46,10 @@ export const ADMIN_ROUTES: Routes = [
           import('./sections-setup/sections-setup')
             .then(m => m.SectionsSetup)
       },
+     {
+    path: 'add-question',
+        loadComponent: () =>
+          import('./add-question/add-question')
+            .then(m => m.AddQuestion)
+   }
 ];

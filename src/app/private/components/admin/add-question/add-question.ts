@@ -78,7 +78,7 @@ export class AddQuestion {
   }
     // Navigate to SectionsSetup component
   goToSectionsSetup() {
-    this.router.navigate(['/']);  
+    this.router.navigate(['/admin/sections-setup']);  
   }
 
   // Navigate to ExamConfiguration component
