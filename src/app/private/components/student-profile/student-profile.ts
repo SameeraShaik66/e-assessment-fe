@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { ProfileService, StudentProfile } from '../../../core/services/profile.service';
+import { AuthService } from '../../../core/services/auth.services';
 
 @Component({
   selector: 'app-student-profile',
@@ -18,6 +20,7 @@ export class StudentProfileComponent implements OnInit {
   resumeFile = signal<File | null>(null);
   resumeFileName = signal<string | null>(null);
   resumeLastUpdated = signal<string>('');
+  isEditMode = signal<boolean>(false);
 
   colleges = [
     'Massachusetts Institute of Technology',
@@ -43,7 +46,7 @@ export class StudentProfileComponent implements OnInit {
     'Software Engineering'
   ];
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private profileService: ProfileService, private auth: AuthService) {}
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -53,6 +56,39 @@ export class StudentProfileComponent implements OnInit {
       college: ['', [Validators.required]],
       branch: ['', [Validators.required]]
     });
+
+    // Fetch profile data on init
+    this.loadProfile();
+  }
+
+  loadProfile(): void {
+    this.profileService.getProfile().subscribe({
+      next: (profile: StudentProfile) => {
+        this.profileForm.patchValue({
+          mobileNumber: profile.mobileNumber,
+          college: profile.collegeName,
+          branch: profile.branchName
+        });
+        this.resumeLastUpdated.set(`Last updated: ${new Date(profile.resumeUpdatedAt).toLocaleDateString()}`);
+      },
+      error: (error: any) => {
+        console.error('Error loading profile:', error);
+        // Handle error appropriately
+      }
+    });
+
+    // Load fullname and email from user object
+    const user = this.auth.getLoggedInUserDetails();
+    if (user) {
+      this.profileForm.patchValue({
+        fullName: user.fullname,
+        email: user.email
+      });
+    }
+  }
+
+  toggleEditMode(): void {
+    this.isEditMode.set(!this.isEditMode());
   }
 
   onProfileImageSelected(event: Event): void {
@@ -115,17 +151,25 @@ export class StudentProfileComponent implements OnInit {
 
   onSubmit(): void {
     if (this.profileForm.valid) {
-      const formData = {
-        ...this.profileForm.value,
-        profileImage: this.profileImageFile(),
-        resume: this.resumeFile()
+      const profileData: Partial<StudentProfile> = {
+        mobileNumber: this.profileForm.value.mobileNumber,
+        collegeName: this.profileForm.value.college,
+        branchName: this.profileForm.value.branch
       };
-      console.log('Form submitted:', formData);
-      // TODO: Implement API call to save profile
-      alert('Profile updated successfully!');
+
+      this.profileService.updateProfile(profileData).subscribe({
+        next: (updatedProfile: StudentProfile) => {
+          this.isEditMode.set(false);
+          this.resumeLastUpdated.set(`Last updated: ${new Date(updatedProfile.resumeUpdatedAt).toLocaleDateString()}`);
+          alert('Profile updated successfully!');
+        },
+        error: (error: any) => {
+          console.error('Error updating profile:', error);
+          alert('Failed to update profile. Please try again.');
+        }
+      });
     } else {
       this.profileForm.markAllAsTouched();
     }
   }
 }
-
