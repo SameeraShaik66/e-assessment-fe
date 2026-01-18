@@ -3,16 +3,20 @@
 
     <!-- STEPS -->
     <div class="steps">
-      <div class="step">
-        <span>1</span>
+      <div class="step completed">
+        <span>✓</span>
         <p>Enter Email</p>
       </div>
-      <div class="line"></div>
+
+      <div class="line completed"></div>
+
       <div class="step active">
         <span>2</span>
         <p>Verify OTP</p>
       </div>
+
       <div class="line"></div>
+
       <div class="step">
         <span>3</span>
         <p>New Password</p>
@@ -21,16 +25,20 @@
 
     <h1>Verify OTP</h1>
     <p class="subtitle">
-      Enter the verification code sent to your registered email.
+      Enter the 6-digit verification code sent to your registered email.
     </p>
 
-    <label>OTP Code</label>
-    <input type="text" placeholder="Enter 6-digit OTP" />
+    <label>One-Time Password</label>
+    <input type="text" placeholder="Enter Code" maxlength="6" />
 
-    <button class="primary-btn" (click)="goToResetPassword()">
+    <a class="resend">Resend OTP</a>
+
+    <button class="primary-btn" (click)="verifyOtp()">
       Verify OTP
     </button>
 
-    <a class="back" routerLink="/forgot-password">← Back</a>
+    <a class="back" routerLink="/forgot-password">
+      ← Go Back to Email Entry
+    </a>
   </div>
 </div>
