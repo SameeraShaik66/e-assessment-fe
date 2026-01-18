@@ -9,6 +9,7 @@ import { AllExams } from './private/components/all-exams/all-exams';
 import { ExamSettingsComponent } from './private/components/exam-settings/exam-settings.component';
 import { QuizCreateComponent } from './private/components/quiz-create/quiz-create.component';
 import { ExamConfigurationComponent } from './private/components/exam-configuration/exam-configuration.component';
+import { PublishExamComponent } from './private/components/publish-exam/publish-exam.component';
 
 export const routes: Routes = [
   {
@@ -24,8 +25,8 @@ export const routes: Routes = [
     path: 'private',
     children: [
       { 
-         path: 'my-results',
-         component: MyResultsComponent 
+        path: 'my-results',
+        component: MyResultsComponent 
       },
       {
         path: 'exams',
@@ -46,20 +47,23 @@ export const routes: Routes = [
       {
         path: 'exam-settings',
         component: ExamSettingsComponent
-      },
-      {
-         path: 'quiz-create',
-         component: QuizCreateComponent
       },
       {
-        path: "dashboard",
-        component: Dashboard
+        path: 'quiz-create',
+        component: QuizCreateComponent
       },
       {
         path: 'exam-configuration',
         component: ExamConfigurationComponent
+      },
+      {
+        path: 'publish',
+        component: PublishExamComponent
+      },
+      {
+        path: 'dashboard',
+        component: Dashboard
       }
-      
     ]
   },
 
