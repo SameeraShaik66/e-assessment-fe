@@ -1,10 +1,14 @@
-// src/app/private/components/my-results/my-results.component.ts
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TableModule } from 'primeng/table';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
+import { TagModule } from 'primeng/tag';
+import { SelectModule } from 'primeng/select';
 
-// imports for PrimeNG button classes are not required here; ngClass comes from CommonModule
 import type { Exam, ExamStatus } from '../../models/exam.model';
 import { ExamService } from '../../services/exam.service';
 
@@ -14,83 +18,38 @@ import { ExamService } from '../../services/exam.service';
   styleUrls: ['./my-results.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule]
+  imports: [CommonModule, RouterModule, FormsModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, TagModule, SelectModule]
 })
-export class MyResultsComponent {
+export class MyResultsComponent implements OnInit {
+
   private readonly router = inject(Router);
   private readonly examService = inject(ExamService);
+  protected readonly examsSignal = this.examService.getExamsSignal();
+  protected readonly loading = signal(false);
+  protected globalFilter = '';
+  protected statusFilterValue = '';
 
-  // UI state signals
-  protected readonly search = signal('');
-  protected readonly statusFilter = signal<'All' | ExamStatus>('All');
-  protected readonly page = signal(1);
+  protected statuses = [
+    { label: 'Passed', value: 'Passed' },
+    { label: 'Failed', value: 'Failed' },
+    { label: 'In Review', value: 'In Review' }
+  ];
 
-  // pagination config
-  protected readonly pageSize = 6;
-
-  // base exams signal from service
-  private readonly examsSignal = this.examService.getExamsSignal();
-
-  // computed filtered list based on search & status
-  protected readonly filteredExams = computed(() => {
-    const q = this.search().trim().toLowerCase();
-    const status = this.statusFilter();
-    return this.examsSignal().filter((exam) => {
-      const matchesText = q ? exam.name.toLowerCase().includes(q) : true;
-      const matchesStatus = status === 'All' ? true : exam.status === status;
-      return matchesText && matchesStatus;
+  ngOnInit(): void {
+    this.loading.set(true);
+    this.examService.loadExamHistory().subscribe({
+      next: () => this.loading.set(false),
+      error: () => this.loading.set(false)
     });
-  });
-
-  // computed paginated slice
-  protected readonly pagedExams = computed(() => {
-    const all = this.filteredExams();
-    const start = (this.page() - 1) * this.pageSize;
-    return all.slice(start, start + this.pageSize);
-  });
-
-  // total count (computed)
-  protected readonly totalCount = computed(() => this.filteredExams().length);
-
-  // page count (computed)
-  protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.totalCount() / this.pageSize)));
-
-  // ---------------------------
-  // Helper methods used by template
-  // ---------------------------
-
-  /** Return the 1-based index of the last item shown on the current page */
-  protected endIndex(): number {
-    const end = this.page() * this.pageSize;
-    return Math.min(end, this.totalCount());
   }
 
-  /** Return an array of page numbers [1, 2, ..., pageCount()] for *ngFor */
-  protected pageNumbers(): number[] {
-    const n = this.pageCount();
-    const result: number[] = [];
-    for (let i = 1; i <= n; i++) result.push(i);
-    return result;
-  }
-
-  // ---------------------------
-  // Event handlers
-  // ---------------------------
-
-  protected onSearchChange(value: string) {
-    this.search.set(value);
-    this.page.set(1);
-  }
-
-  protected onStatusChange(value: 'All' | ExamStatus) {
-    this.statusFilter.set(value);
-    this.page.set(1);
-  }
-
-  protected goToPage(p: number) {
-    if (p < 1) p = 1;
-    if (p > this.pageCount()) p = this.pageCount();
-    this.page.set(p);
+  protected getSeverity(status: string): 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast' | null {
+    switch (status) {
+      case 'Passed': return 'success';
+      case 'Failed': return 'danger';
+      case 'In Review': return 'info';
+      default: return 'secondary';
+    }
   }
 
   protected viewResults(exam: Exam) {
