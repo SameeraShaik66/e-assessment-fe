@@ -7,26 +7,29 @@
   <div class="card">
     <h3 class="card-title">Submit a Request</h3>
 
+    <!-- GLOBAL MESSAGE: ONLY FOR BACKEND SUCCESS / ERROR -->
+    <p-message
+      *ngIf="showGlobalMessage"
+      [severity]="messageSeverity"
+      [icon]="messageSeverity === 'success' ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+      class="mb-3"
+    >
+      {{ messageText }}
+    </p-message>
+
     <div class="form-row">
       <div class="form-group">
         <label>Full Name</label>
-        <input
-          type="text"
-          [(ngModel)]="fullName"
-          disabled
-        />
+        <input type="text" [(ngModel)]="fullName" disabled />
       </div>
 
       <div class="form-group">
         <label>Email Address</label>
-        <input
-          type="email"
-          [(ngModel)]="email"
-          disabled
-        />
+        <input type="email" [(ngModel)]="email" disabled />
       </div>
     </div>
 
+    <!-- SUBJECT -->
     <div class="form-group">
       <label>Subject</label>
       <input
@@ -34,8 +37,21 @@
         placeholder="Brief summary of your issue"
         [(ngModel)]="subject"
       />
+
+      <!-- FIELD LEVEL ERROR -->
+      <p-message
+        *ngIf="showFieldErrors && !subject"
+        severity="error"
+        variant="simple"
+        size="small"
+      >
+        Subject is required
+      </p-message>
+
+      <small class="char-count">{{ subject.length }}/50</small>
     </div>
 
+    <!-- DESCRIPTION -->
     <div class="form-group">
       <label>Description / Feedback</label>
       <textarea
@@ -43,10 +59,24 @@
         placeholder="Please describe your issue or feedback in detail..."
         [(ngModel)]="description"
       ></textarea>
+
+      <!-- FIELD LEVEL ERROR -->
+      <p-message
+        *ngIf="showFieldErrors && !description"
+        severity="error"
+        variant="simple"
+        size="small"
+      >
+        Description is required
+      </p-message>
+
+      <small class="char-count">{{ description.length }}/500</small>
     </div>
 
     <div class="actions">
-      <button (click)="submitRequest()">Submit Request</button>
+      <button type="button" (click)="submitRequest()">
+        Submit Request
+      </button>
     </div>
   </div>
 </div>
