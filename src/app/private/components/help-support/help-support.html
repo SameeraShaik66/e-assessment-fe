@@ -36,6 +36,7 @@
         type="text"
         placeholder="Brief summary of your issue"
         [(ngModel)]="subject"
+        maxlength="50"
       />
 
       <!-- FIELD LEVEL ERROR -->
@@ -58,6 +59,7 @@
         rows="5"
         placeholder="Please describe your issue or feedback in detail..."
         [(ngModel)]="description"
+        maxlength="500"
       ></textarea>
 
       <!-- FIELD LEVEL ERROR -->

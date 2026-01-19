@@ -72,10 +72,8 @@ export class HelpSupportComponent implements OnInit {
     }
 
     const payload = {
-      full_name: this.fullName,
-      email: this.email,
-      feedback_subject: this.subject,
-      feedback_message: this.description,
+      feedbackSubject: this.subject,
+      feedbackComment: this.description
     };
 
     this.helpSupportService.submitFeedback(payload).subscribe({
