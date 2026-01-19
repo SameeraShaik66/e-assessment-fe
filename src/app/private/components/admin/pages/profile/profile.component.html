@@ -1,0 +1,251 @@
+
+<div class="page">
+  <div class="content">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="profile-section">
+      <div class="profile-card">
+<img class="profile-img" src="https://i.pravatar.cc/40" />
+
+        <h3>{{ profile.name }}</h3>
+        <p class="role">{{ profile.role }}</p>
+
+        <div class="info">
+          <p class="info-item"> <svg
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+  <polyline points="22,6 12,13 2,6"></polyline>
+</svg> {{ profile.email }}</p>
+          <p>  <svg
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="black"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+</svg> {{ profile.phone }}</p>
+          <p>   <svg
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="black"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+</svg>
+ {{ profile.linkedin }}</p>
+        </div>
+<button class="btn-primary" (click)="openEdit()">Edit Profile</button>
+
+      </div>
+
+      <div class="completion-card">
+        <p class="title">Profile Completion</p>
+        <div class="progress-wrapper">
+          <span class="percentage">{{ profile.completion }}%</span>
+          <div class="progress"><div class="progress-fill"></div></div>
+        </div>
+        <p class="completion-text">Complete your profile to increase your visibility</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <section class="details">
+
+      <div class="line-card">
+        <span (click)="selectTab('about')" [class.active]="selectedTab === 'about'">About Me</span>
+        <span (click)="selectTab('education')" [class.active]="selectedTab === 'education'">Education</span>
+        <span (click)="selectTab('experience')" [class.active]="selectedTab === 'experience'">Experience</span>
+        <span (click)="selectTab('resume')" [class.active]="selectedTab === 'resume'">Resume</span>
+      </div>
+
+      <!-- ABOUT -->
+      <div *ngIf="selectedTab === 'about'">
+        <div class="card">
+          <h3>About Me</h3>
+          <div class="separator-line"></div>
+          <p>{{ profile.about }}</p>
+        </div>
+
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="separator-line"></div>
+
+          <div class="skills" *ngIf="profile.skills.length > 0; else noSkills">
+            <span *ngFor="let skill of profile.skills">{{ skill }}</span>
+          </div>
+
+          <ng-template #noSkills>
+            <p class="muted">No skills added</p>
+          </ng-template>
+        </div>
+
+        <div class="card resume">
+          <h3 class="resume-heading">Resume</h3>
+          <div class="separator-line"></div>
+<div *ngIf="hasResume; else uploadBlock" class="resume-row">
+
+  <!-- LEFT -->
+  <div class="resume-left">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+      stroke="#1e88e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6C4.895 2 4 2.895 4 4V20C4 21.105 4.895 22 6 22H18C19.105 22 20 21.105 20 20V8L14 2Z"/>
+      <path d="M14 2V8H20L14 2Z"/>
+      <line x1="8" y1="13" x2="16" y2="13"/>
+      <line x1="8" y1="17" x2="14" y2="17"/>
+    </svg>
+
+    <div class="resume-info">
+      <strong>{{ profile.resume?.fileName }}</strong>
+      <span class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</span>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="resume-buttons">
+    <button class="replace-btn" (click)="fileInput.click()">Replace</button>
+    <button class="download-btn" (click)="downloadResume()">Download</button>
+    <input type="file" #fileInput hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+  </div>
+
+</div>
+
+
+        </div>
+
+        <ng-template #uploadBlock>
+          <div class="upload-block"
+               (dragover)="onDragOver($event)"
+               (dragleave)="onDragLeave($event)"
+               (drop)="onDrop($event)"
+               [class.drag-active]="isDragOver">
+
+            <h4 class="upload-text">Upload your file here</h4>
+            <p class="supported-files">Files: PDF, DOC, DOCX</p>
+            <div class="divider">OR</div>
+
+            <label class="browse-btn">
+              BROWSE
+              <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+            </label>
+
+            <p class="max-size">Max: 2MB</p>
+          </div>
+        </ng-template>
+      </div>
+<!-- EDUCATION TAB -->
+<div *ngIf="selectedTab === 'education'">
+
+  <div *ngIf="profile.education.length > 0; else noEducation">
+
+    <div *ngFor= "let edu of profile.education" class="card edu-card">
+      <h3>{{ edu.degree }}</h3>
+      <div class="separator-line"></div>
+      <p class="edu-university">{{ edu.university }}</p>
+      <p class="edu-year">{{ edu.year }}</p>
+    </div>
+
+  </div>
+
+  <ng-template #noEducation>
+    <p class="muted">No education details available</p>
+  </ng-template>
+
+</div>
+
+      <!-- EXPERIENCE -->
+   <div *ngIf="selectedTab === 'experience'">
+
+  <div *ngIf="profile.experience.length > 0; else noExperience">
+
+    <div *ngFor="let exp of profile.experience" class="card exp-card">
+      <h3>{{ exp.role }}</h3>
+      <div class="separator-line"></div>
+      <p class="exp-company">{{ exp.company }}</p>
+      <p class="exp-years">{{ exp.years}}</p>
+    </div>
+
+  </div>
+
+  <ng-template #noExperience>
+    <p class="muted">No experience details available</p>
+  </ng-template>
+
+</div>
+
+      <!-- RESUME TAB -->
+     <!-- RESUME TAB -->
+<div *ngIf="selectedTab === 'resume'" class="card resume">
+
+  <h3>Resume</h3>
+  <div class="separator-line"></div>
+
+  <!-- If resume exists -->
+  <div *ngIf="hasResume; else uploadResumeTab">
+    <strong>{{ profile.resume?.fileName }}</strong>
+    <p class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</p>
+
+    <div class="resume-actions">
+      <button class="replace-btn" (click)="fileInputTab.click()">Replace</button>
+      <button class="download-btn" (click)="downloadResume()">Download</button>
+      <input type="file" #fileInputTab hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+    </div>
+  </div>
+
+  <!-- If no resume uploaded -->
+  <ng-template #uploadResumeTab>
+    <p class="muted">No resume uploaded</p>
+    <label class="browse-btn">
+      Upload Resume
+      <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+    </label>
+  </ng-template>
+
+</div>
+
+    </section>
+  </div>
+</div>
+<div class="modal-backdrop" *ngIf="showEditModal">
+  <div class="modal">
+
+    <h3>Edit Profile</h3>
+    <div class="separator-line"></div>
+
+    <label>Name</label>
+    <input type="text" [(ngModel)]="editData.name">
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="editData.email">
+
+    <label>Phone</label>
+    <input type="text" [(ngModel)]="editData.phone">
+
+    <label>LinkedIn</label>
+    <input type="text" [(ngModel)]="editData.linkedin">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" (click)="closeEdit()">Cancel</button>
+      <button class="save-btn" (click)="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
