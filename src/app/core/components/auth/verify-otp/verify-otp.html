@@ -1,0 +1,44 @@
+<div class="forgot-wrapper">
+  <div class="forgot-card">
+
+    <!-- STEPS -->
+    <div class="steps">
+      <div class="step completed">
+        <span>✓</span>
+        <p>Enter Email</p>
+      </div>
+
+      <div class="line completed"></div>
+
+      <div class="step active">
+        <span>2</span>
+        <p>Verify OTP</p>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="step">
+        <span>3</span>
+        <p>New Password</p>
+      </div>
+    </div>
+
+    <h1>Verify OTP</h1>
+    <p class="subtitle">
+      Enter the 6-digit verification code sent to your registered email.
+    </p>
+
+    <label>One-Time Password</label>
+    <input type="text" placeholder="Enter Code" maxlength="6" />
+
+    <a class="resend">Resend OTP</a>
+
+    <button class="primary-btn" (click)="verifyOtp()">
+      Verify OTP
+    </button>
+
+    <a class="back" routerLink="/forgot-password">
+      ← Go Back to Email Entry
+    </a>
+  </div>
+</div>

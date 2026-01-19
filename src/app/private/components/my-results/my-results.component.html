@@ -1,105 +1,77 @@
-<!-- src/app/private/components/my-results/my-results.component.html -->
-<div class="p-4 flex flex-column gap-4">
-  <!-- Header -->
-  <div class="flex align-items-center justify-content-between">
-    <div>
-      <h1 class="text-3xl font-bold attempt-title">Attempt History</h1>
-      <p class="text-sm text-surface-700">Here is a detailed list of all the exams you have attempted.</p>
-    </div>
-
-    <div class="flex gap-2 align-items-center">
-      <!-- Status dropdown -->
-      <div class="flex align-items-center gap-2">
-        <label class="text-sm">Status</label>
-        <select class="p-inputtext p-component" (change)="onStatusChange($any($event.target).value)">
-          <option value="All" selected>All Status</option>
-          <option value="Passed">Passed</option>
-          <option value="Failed">Failed</option>
-          <option value="In Review">In Review</option>
-        </select>
+<div class="page-content">
+  <div class="p-4 flex flex-column gap-4">
+    <div class="flex align-items-center justify-content-between">
+      <div>
+        <h1 class="font-bold attempt-title">Attempt History</h1>
+        <p class="text-surface-700">
+          Here is a detailed list of all the exams you have attempted.
+        </p>
       </div>
-
-      <!-- Filter button (placeholder) -->
-      <button class="p-button p-button-outlined">Filter</button>
     </div>
-  </div>
-
-  <!-- Search -->
-  <div class="flex">
-    <input
-      type="text"
-      class="p-inputtext p-component p-fluid"
-      placeholder="Search by exam name..."
-      (input)="onSearchChange($any($event.target).value)"
-    />
-  </div>
-
-  <!-- Table / List -->
-  <div class="surface-card p-4 border-round shadow-1">
-    <div class="table-responsive">
-      <table class="w-full">
-        <thead>
-          <tr class="text-surface-700 text-sm">
-            <th class="text-left">EXAM NAME</th>
-            <th class="text-left">DATE ATTEMPTED</th>
-            <th class="text-left">SCORE</th>
-            <th class="text-left">STATUS</th>
-            <th class="text-right">ACTION</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngIf="pagedExams().length === 0">
-            <td colspan="5" class="text-center p-4">No results found.</td>
-          </tr>
-
-          <tr *ngFor="let exam of pagedExams()" class="align-items-center" style="border-top: 1px solid var(--surface-border);">
-            <td class="py-3">
-              <div class="font-medium">{{ exam.name }}</div>
-            </td>
-            <td class="py-3">{{ exam.dateAttempted ?? '-' }}</td>
-            <td class="py-3">
-              <span *ngIf="exam.score !== null && exam.score !== undefined; else dash">{{ exam.score }}%</span>
-              <ng-template #dash>-</ng-template>
-            </td>
-            <td class="py-3">
-              <span class="status-badge" [attr.data-status]="exam.status">{{ exam.status }}</span>
-            </td>
-            <td class="py-3 text-right">
-              <button *ngIf="exam.status === 'In Review'; else viewBtn" class="p-button p-button-text" (click)="showDetails(exam)">Details</button>
-              <ng-template #viewBtn>
-                <button class="p-button" (click)="viewResults(exam)">View Results</button>
+    <p-table
+      [value]="examsSignal()"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [loading]="loading()"
+      [paginator]="true"
+      [tableStyle]="{ 'min-width': '75rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th style="width:25%">Name</th>
+          <th style="width:20%">Date Attempted</th>
+          <th style="width:15%">Score</th>
+          <th style="width:25%">Status</th>
+          <th style="width:15%">Action</th>
+        </tr>
+        <tr>
+          <th>
+            <p-columnFilter type="text" field="name" placeholder="Type to search" ariaLabel="Filter Name" filterOn="input"></p-columnFilter>
+          </th>
+          <th></th>
+          <th></th>
+          <th>
+            <p-columnFilter field="status" matchMode="equals" [showMenu]="false">
+              <ng-template #filter let-value let-filter="filterCallback">
+                <p-select [ngModel]="value" [options]="statuses" placeholder="Select One" (ngModelChange)="filter($event)" [showClear]="true" style="min-width: 12rem">
+                  <ng-template let-option #item>
+                    <p-tag [value]="option.value" [severity]="getSeverity(option.value)" />
+                  </ng-template>
+                </p-select>
               </ng-template>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Pagination & summary -->
-    <div class="flex align-items-center justify-content-between mt-4">
-      <div class="text-sm text-surface-700">
-        Showing <strong>{{ ((page() - 1) * pageSize) + 1 }}</strong>
-        to <strong>{{ endIndex() }}</strong>
-        of <strong>{{ totalCount() }}</strong> results
-      </div>
-
-      <div class="flex gap-2 align-items-center">
-        <button class="p-button p-button-text" (click)="goToPage(page() - 1)" [disabled]="page() <= 1">‹</button>
-
-        <!-- numeric pages -->
-        <ng-container *ngFor="let i of pageNumbers()">
-          <button
-            class="p-button p-button-text"
-            [class.p-button-outlined]="page() !== i"
-            [class.p-button-primary]="page() === i"
-            (click)="goToPage(i)"
-          >
-            {{ i }}
-          </button>
-        </ng-container>
-
-        <button class="p-button p-button-text" (click)="goToPage(page() + 1)" [disabled]="page() >= pageCount()">›</button>
-      </div>
-    </div>
+            </p-columnFilter>
+          </th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-exam>
+        <tr>
+          <td>
+            {{ exam.name }}
+          </td>
+          <td>
+            {{ exam.dateAttempted ? (exam.dateAttempted | date:'dd/MM/yyyy') : "-" }}
+          </td>
+          <td>
+            <span *ngIf="exam.score !== null && exam.score !== undefined; else dash">{{ exam.score }}</span>
+            <ng-template #dash>-</ng-template>
+          </td>
+          <td>
+            <p-tag [value]="exam.status" [severity]="getSeverity(exam.status)" />
+          </td>
+          <td>
+            <button *ngIf="exam.status === 'In Review'; else viewBtn" class="p-button p-button-text" (click)="showDetails(exam)">Details</button>
+            <ng-template #viewBtn>
+              <button class="p-button" (click)="viewResults(exam)">View Results</button>
+            </ng-template>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="5">No exams found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </div>

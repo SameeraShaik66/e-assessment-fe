@@ -1,0 +1,138 @@
+<div class="page-header">
+<h2>Students Management</h2>
+<p class="subtitle">Manage all registered student accounts.</p>
+</div>
+
+<div class="toolbar-card">
+
+  <!-- Search -->
+  <div class="search-box">
+  <span class="p-input-icon-left">
+    <i class="pi pi-search"></i>
+    <input
+      pInputText
+      type="text"
+      placeholder="Search by name, email, or ID..."
+      [(ngModel)]="searchText" />
+  </span>
+  </div>
+
+   <!-- Filters -->
+  <div class="filters">
+    <p-select
+    [options]="accountStatusOptions"
+    [(ngModel)]="selectedAccountStatus"
+    optionLabel="label"
+    optionValue="value"
+    placeholder="Account Status"
+    styleClass="filter-select">
+    <ng-template pTemplate="selectedItem">
+      <i class="pi pi-bars"></i>
+      <span>
+        Account Status : {{ getAccountStatusLabel(selectedAccountStatus) }}
+       </span>
+    </ng-template>
+  </p-select>
+
+  <!-- Exam Filter -->
+  <p-select
+    [options]="examOptions"
+    [(ngModel)]="selectedExam"
+    optionLabel="label"
+    optionValue="value"
+    placeholder="Exam"
+    styleClass="filter-select">
+    <ng-template pTemplate="selectedItem">
+      <i class="pi pi-book"></i>
+      <span>
+        Exam: {{ getExamLabel(selectedExam) }}
+      </span>
+    </ng-template>
+  </p-select>
+   </div>
+</div>
+
+
+  <!-- Table -->
+  <div class="table-card"> 
+  <p-table
+    [value]="paginatedUsers"
+    responsiveLayout="scroll">
+    <!-- Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Student Name</th>
+        <th>Email Address</th>
+        <th>Registered On</th>
+        <th>Account Status</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <!-- Body -->
+    <ng-template pTemplate="body" let-user>
+      <tr>
+         <td>
+          <div class="candidate">
+            <div class="name">{{ user.name }}</div>
+            <div class="id">ID: {{ user.id }}</div>
+          </div>
+        </td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.registeredOn}}</td>
+        <td>
+          <p-tag
+          [value]="getUserStatusLabel(user.status)"
+          [severity]="getUserStatusSeverity(user.status)">
+          </p-tag>
+        </td>
+        <td class="actions">
+          <!-- Edit -->
+          <i class="pi pi-file-edit" title="Edit"></i>
+             <!-- Block / Unblock -->
+          <i 
+           *ngIf="user.status === 'ACTIVE'"
+           class="pi pi-ban"
+           title="Block"
+           (click)="blockStudent(user)">
+          </i>
+          <i 
+            *ngIf="user.status === 'FROZEN'"
+            class="pi pi-check-circle text-success"
+            title="Unblock"
+            (click)="unblockStudent(user)">
+          </i>
+          <i class="pi pi-refresh" title="Reset"></i>
+        </td>
+      </tr>
+    </ng-template>
+     <!-- Empty -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="no-data">No students found</td>
+      </tr>
+    </ng-template>
+   </p-table>
+    <!-- Footer -->
+      <div class="table-footer">
+
+      <div class="footer-info">
+        Showing
+        <strong>{{ startRecord }}–{{ endRecord }}</strong>
+        of
+        <strong>{{ filteredUsers.length }}</strong>
+        candidates
+      </div>
+
+      <p-paginator
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="filteredUsers.length"
+        (onPageChange)="onPageChange($event)"
+        [showFirstLastIcon]="false"
+        styleClass="student-paginator">
+      </p-paginator>
+
+    </div>
+  </div>
+  
+  

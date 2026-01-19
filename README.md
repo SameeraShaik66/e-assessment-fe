@@ -2,6 +2,9 @@
 
 A modern Angular 20+ application for online assessments and evaluations, built with PrimeNG, PrimeFlex, and custom theming.
 
+# Demo Link
+https://e-assessment-fe-vert.vercel.app/home
+
 ## 🚀 Features
 
 - ✨ **Angular 20+** with standalone components

@@ -1,1 +1,333 @@
-<p>attempt-assessment works!</p>
+<div #assessmentRoot class="assessment-wrapper surface-ground">
+  <div class="assessment-top-bar">
+    <div class="top-bar-left">
+      <span class="assessment-icon">
+        <i class="pi pi-book"></i>
+      </span>
+      <h2 class="assessment-title">{{ examTitle() }}</h2>
+    </div>
+
+    <div class="top-bar-right flex align-items-center gap-3">
+      <span class="status-badge">
+        <i class="pi pi-check-circle"></i>
+        Saved
+      </span>
+
+      <div class="timer-display" title="Time left">
+        <i class="pi pi-clock"></i>
+        Time Left: <strong>{{ timeLeft() }}</strong>
+      </div>
+      <button
+        title="Maximise"
+        pButton
+        [icon]="isMaximized() ? 'pi pi-window-minimize' : 'pi pi-window-maximize'"
+        class="p-button-rounded p-button-text maximise-btn"
+        (click)="toggleMaximize()"
+      ></button>
+    </div>
+  </div>
+
+  <div class="assessment-container" [class.maximized]="isMaximized()">
+    <div class="side-panel">
+      <div #sectionsSidebar class="sections-sidebar">
+        <!-- INNER sticky wrapper: keeps the sidebar stuck under topbar while outer is the containing block -->
+        <div class="sections-sidebar-inner">
+          <div class="sidebar-content">
+            <div class="sections-palette-scroll" aria-hidden="false">
+              <div class="sidebar-header">
+                <h4>SECTIONS</h4>
+              </div>
+
+              <div
+                class="active-section-card"
+                (click)="switchSection(currentSection()?.id ?? sections()[0].id)"
+              >
+                <div class="asc-left">
+                  <div class="asc-icon">
+                    <i class="pi pi-check"></i>
+                  </div>
+                </div>
+                <div class="asc-center">
+                  <div class="asc-title">
+                    {{ currentSection()?.name ?? 'Section' }}
+                  </div>
+                  <div class="asc-sub">
+                    {{ currentSection()?.answered ?? 0 }} / {{
+                    currentSection()?.totalQuestions ?? totalQuestions() }}
+                    Answered
+                  </div>
+                </div>
+                <div class="asc-right">
+                  <i class="pi pi-chevron-right"></i>
+                </div>
+              </div>
+
+              <div class="sections-list" role="list">
+                <ng-container *ngFor="let section of sections()">
+                  <div
+                    (click)="switchSection(section.id)"
+                    [ngClass]="{'active': activeSectionId() === section.id, 'current-hidden': section.id === currentSection()?.id}"
+                    class="section-item"
+                  >
+                    <div class="section-icon">
+                      <i class="pi pi-circle-fill"></i>
+                    </div>
+                    <div class="section-info">
+                      <h3 class="section-name">{{ section.name }}</h3>
+                      <p class="section-meta">
+                        {{ section.answered }} Answered
+                      </p>
+                    </div>
+                    <div class="section-arrow">
+                      <i
+                        *ngIf="section.answered === 0"
+                        class="pi pi-lock lock-icon"
+                        title="Locked"
+                      ></i>
+                      <i
+                        *ngIf="section.answered !== 0"
+                        class="pi pi-chevron-right"
+                      ></i>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+
+              <div class="sidebar-palette" aria-hidden="false">
+                <div class="palette-header">
+                  <h4>
+                    {{ currentSection()?.name ?? 'Section' }} - Question Palette
+                  </h4>
+                  <p class="palette-meta">
+                    {{ currentSection()?.answered ?? 0 }} / {{
+                    currentSection()?.totalQuestions ?? totalQuestions() }}
+                    Answered
+                  </p>
+                </div>
+
+                <div
+                  class="palette-grid"
+                  #paletteGrid
+                  role="list"
+                  aria-label="Question palette"
+                >
+                  <button
+                    *ngFor="let q of getQuestionNumbers()"
+                    type="button"
+                    class="palette-btn"
+                    [ngClass]="[ getQuestionStatus(q), (currentQuestionNumber() === q) ? 'current' : '' ]"
+                    (click)="goToQuestion(q)"
+                    title="Question {{ q }}"
+                    [attr.aria-current]="currentQuestionNumber() === q ? 'true' : null"
+                  >
+                    {{ q }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div #sidebarPaletteActions class="palette-actions sidebar-footer">
+              <button
+                pButton
+                title="submit-section"
+                label="Submit Section"
+                class="p-button-secondary submit-section"
+                (click)="onSubmitSection()"
+              ></button>
+              <button
+                pButton
+                title="submit-exam"
+                label="Submit Exam"
+                class="p-button-primary submit-exam"
+                (click)="onSubmitExam()"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="content-grid">
+        <div class="question-section" #questionSection>
+          <div class="section-info-bar">
+            <div class="info-breadcrumb">
+              <div
+                class="section-label"
+                *ngIf="currentSection(); else noSection"
+              >
+                Section {{ currentSection()?.id }}: {{ currentSection()?.name }}
+              </div>
+              <ng-template #noSection>
+                <div class="section-label">Section</div>
+              </ng-template>
+
+              <h2 class="question-title">
+                Question {{ currentQuestionNumber() }} of {{
+                currentSection()?.totalQuestions ?? totalQuestions() }}
+              </h2>
+              <div class="question-meta">
+                {{ getCurrentQuestion().type }} | {{ getCurrentQuestion().marks
+                }} Mark
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <p-card class="question-card">
+            <div class="question-content">
+              <p class="question-text">{{ getCurrentQuestion().text }}</p>
+
+              <div *ngIf="getCurrentQuestion().code" class="code-block light">
+                <pre>{{ getCurrentQuestion().code }}</pre>
+              </div>
+
+              <!-- Essay area -->
+              <div *ngIf="isEssayQuestion()" class="essay-area">
+                <label for="essay-ans" class="essay-label"
+                  >Write your answer</label
+                >
+                <textarea
+                  id="essay-ans"
+                  class="essay-textarea"
+                  [ngModel]="selectedAnswer()"
+                  (ngModelChange)="selectedAnswer.set($event)"
+                  rows="10"
+                  maxlength="5000"
+                  placeholder="Type your essay here..."
+                ></textarea>
+                <div class="essay-controls">
+                  <span class="char-count"
+                    >{{ (selectedAnswer() || '').length }} / 5000</span
+                  >
+                </div>
+              </div>
+
+              <!-- Options list for non-essay questions -->
+              <div *ngIf="!isEssayQuestion()" class="options-list">
+                <div
+                  *ngFor="let option of getCurrentQuestion().options; let i = index"
+                  class="option-item"
+                  [class.selected]="selectedAnswer() === option"
+                  (click)="selectedAnswer.set(option)"
+                >
+                  <p-radioButton
+                    [value]="option"
+                    [ngModel]="selectedAnswer()"
+                    (ngModelChange)="selectedAnswer.set($event)"
+                    [inputId]="'option-' + i"
+                    class="option-radio"
+                  >
+                  </p-radioButton>
+                  <label [for]="'option-' + i" class="option-label"
+                    >{{ option }}</label
+                  >
+                </div>
+              </div>
+            </div>
+          </p-card>
+
+          <!-- QUESTION-LEVEL ACTIONS: -->
+          <div
+            #questionActions
+            class="question-actions"
+            role="group"
+            aria-label="Question actions"
+          >
+            <div class="footer-left flex gap-3">
+              <button
+                pButton
+                title="prev-btn"
+                label="Previous"
+                icon="pi pi-arrow-left"
+                class="custom-gap-btn p-button-secondary"
+                (click)="onPreviousQuestion()"
+                [disabled]="currentQuestionIndex() === 0"
+              ></button>
+
+              <button
+                pButton
+                title="save-btn"
+                [label]="isEssayQuestion() ? 'Save Draft' : 'Save & Next'"
+                icon="pi pi-arrow-right"
+                class="custom-gap-btn p-button-primary"
+                iconPos="right"
+                (click)="onNextQuestion()"
+                [disabled]="currentQuestionIndex() === (currentSection()?.totalQuestions ?? totalQuestions()) - 1"
+              ></button>
+            </div>
+
+            <div class="footer-right flex gap-3">
+              <button
+                pButton
+                title="clear-btn"
+                label="Clear Selection"
+                icon="pi pi-times"
+                class="custom-gap-btn p-button-secondary"
+                (click)="onClearSelection()"
+              ></button>
+              <button
+                pButton
+                title="mark-btn"
+                label="Mark for Review"
+                icon="pi pi-flag"
+                class="custom-gap-btn p-button-warning mark-review-btn"
+                (click)="onMarkForReview()"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal  -->
+  <div
+    *ngIf="showConfirmModal()"
+    class="confirm-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+  >
+    <div
+      class="confirm-dialog"
+      role="document"
+      (keydown.escape)="cancelSubmission()"
+    >
+      <div class="confirm-icon">?</div>
+
+      <h3 id="confirmTitle" class="confirm-title">Confirm Submission</h3>
+      <p class="confirm-sub">
+        Are you sure you want to submit the exam? This action cannot be undone.
+      </p>
+
+      <div class="confirm-summary">
+        <div class="summary-card">
+          <div class="summary-number attempted">{{ attemptedCount() }}</div>
+          <div class="summary-label">Attempted</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number marked">{{ markedCount() }}</div>
+          <div class="summary-label">Marked for Review</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number not-attempted">
+            {{ notAttemptedCount() }}
+          </div>
+          <div class="summary-label">Not Attempted</div>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <button pButton class="p-button-outlined" (click)="cancelSubmission()">
+          Go Back to Exam
+        </button>
+        <button pButton class="p-button-primary" (click)="confirmSubmission()">
+          Confirm Submission
+        </button>
+      </div>
+    </div>
+
+    <div class="confirm-overlay-backdrop" (click)="cancelSubmission()"></div>
+  </div>
+</div>

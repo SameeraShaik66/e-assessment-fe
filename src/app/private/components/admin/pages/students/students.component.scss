@@ -1,0 +1,184 @@
+.page-header {
+  margin-bottom: 20px;
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #6b7280;
+  }
+}
+
+.toolbar-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+}
+
+.search-box {
+  flex: 1;
+}
+.search-box .p-inputtext {
+  width: 70%;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+::ng-deep .filter-select {
+  min-width: 170px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+::ng-deep .filter-select .p-select-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+::ng-deep .filter-select .pi {
+  color: #6b7280;
+}
+
+ 
+
+.p-input-icon-left {
+  position: relative;
+}
+
+.p-input-icon-left .pi {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.p-input-icon-left .p-inputtext {
+  padding-left: 35px;
+}
+
+/* Candidate name style*/
+.candidate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .name {
+    font-weight: 500;
+  }
+
+  .id {
+    font-size: 12px;
+    color: #6b7280;
+    //color: #9ca3af;
+  }
+}
+
+.table-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid #e6eef6;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 27px;
+  i {
+    cursor: pointer;
+    color: #6b7280;
+
+    &:hover {
+      color: #2563eb;
+    }
+  }
+} 
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 6px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 4px;
+}
+
+/* Left text */
+.footer-info {
+  font-size: 12px;
+  color: #6b7280;
+
+  strong {
+    color: #111827;
+    font-weight: 600;
+  }
+}
+
+/* ===== Custom Paginator (Right aligned, boxed like design) ===== */
+
+::ng-deep .student-paginator {
+  display: flex;
+  justify-content: flex-end;
+   border: none;
+}
+
+::ng-deep .student-paginator .p-paginator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+
+/* Page buttons */
+::ng-deep .student-paginator .p-paginator-page {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  min-width: 36px;
+  height: 36px;
+  font-size: 14px;
+  color: #374151;
+  background: #ffffff;
+}
+
+/* Active page */
+::ng-deep .student-paginator .p-paginator-page.p-highlight {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Prev / Next */
+::ng-deep .student-paginator .p-paginator-prev,
+::ng-deep .student-paginator .p-paginator-next {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+}
+
+/* Disabled */
+::ng-deep .student-paginator .p-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ellipsis (...) */
+::ng-deep .student-paginator .p-paginator-ellipsis {
+  padding: 0 8px;
+  color: #6b7280;
+}

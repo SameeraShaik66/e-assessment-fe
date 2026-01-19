@@ -1,0 +1,52 @@
+<div class="page">
+  <h1 class="title">Help & Support</h1>
+  <p class="subtitle">
+    Have a question or need assistance? We are here to help you.
+  </p>
+
+  <div class="card">
+    <h3 class="card-title">Submit a Request</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          [(ngModel)]="fullName"
+          disabled
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          disabled
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Subject</label>
+      <input
+        type="text"
+        placeholder="Brief summary of your issue"
+        [(ngModel)]="subject"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Description / Feedback</label>
+      <textarea
+        rows="5"
+        placeholder="Please describe your issue or feedback in detail..."
+        [(ngModel)]="description"
+      ></textarea>
+    </div>
+
+    <div class="actions">
+      <button (click)="submitRequest()">Submit Request</button>
+    </div>
+  </div>
+</div>

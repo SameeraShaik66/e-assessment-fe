@@ -1,0 +1,163 @@
+<div class="leaderboard-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2>Leaderboard</h2>
+
+    <button
+      pButton
+      type="button"
+      label="Export CSV"
+      icon="pi pi-download"
+      class="export-btn"
+      (click)="exportCsvCurrentPage()">
+    </button>
+  </div>
+
+  <!-- Filters Card -->
+  <div class="filters-card">
+    <div class="filters-grid">
+
+      <!-- Select Exam -->
+      <div class="filter-item">
+        <label>Select Exam</label>
+        <p-select
+          [options]="examOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="selectedExam()"
+          (ngModelChange)="setExam($event)">
+        </p-select>
+      </div>
+
+      <!-- Search -->
+      <div class="filter-item search">
+        <label>Search</label>
+
+        <div class="search-wrapper">
+          <i class="pi pi-search search-icon"></i>
+          <input
+            pInputText
+            class="search-input"
+            placeholder="Search by name or ID..."
+            [ngModel]="search()"
+            (ngModelChange)="setSearch($event)">
+        </div>
+      </div>
+
+      <!-- Branch -->
+      <div class="filter-item">
+        <label>Branch</label>
+        <p-select
+          [options]="branchOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="selectedBranch()"
+          (ngModelChange)="setBranch($event)">
+        </p-select>
+      </div>
+
+      <!-- Year -->
+      <div class="filter-item">
+        <label>Year</label>
+        <p-select
+          [options]="yearOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="selectedYear()"
+          (ngModelChange)="setYear($event)">
+        </p-select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Leaderboard Table Card -->
+  <div class="card table-card">
+
+    <p-table
+      [value]="filtered()"
+      [rows]="5"
+      responsiveLayout="scroll">
+
+      <!-- Header -->
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Rank</th>
+          <th>Candidate</th>
+          <th>Score</th>
+          <th>Time Taken</th>
+          <th>Branch</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template pTemplate="body" let-r let-i="rowIndex">
+        <tr>
+
+          <td>
+            <span class="rank-badge">
+              {{ r.rank ?? (i + 1) }}
+            </span>
+          </td>
+
+          <td>
+            <div class="candidate">
+              <div class="name">{{ r.name }}</div>
+              <div class="id">ID: {{ r.id }}</div>
+            </div>
+          </td>
+
+          <td class="score">
+            {{ r.score.split('/')[0] }}
+            <span>/100</span>
+          </td>
+
+          <td>{{ r.time }}</td>
+
+          <td>
+            <span class="branch-pill">{{ r.branch }}</span>
+          </td>
+
+          <td class="actions">
+            <i class="pi pi-ellipsis-v"></i>
+          </td>
+
+        </tr>
+      </ng-template>
+
+      <!-- Empty -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="no-data">
+            No results found
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+    <!-- Footer -->
+    <div class="table-footer">
+
+      <div class="footer-info">
+        Showing
+        <strong>{{ filtered().length ? 1 : 0 }}–{{ filtered().length }}</strong>
+        of
+        <strong>{{ filtered().length }}</strong>
+        candidates
+      </div>
+
+      <p-paginator
+        [rows]="5"
+        [totalRecords]="filtered().length"
+        [rowsPerPageOptions]="[5,10,20]"
+        styleClass="leaderboard-paginator">
+      </p-paginator>
+
+    </div>
+
+  </div>
+
+</div>

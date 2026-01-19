@@ -1,25 +1,27 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { BadgeModule } from 'primeng/badge';
-import { AvatarModule } from 'primeng/avatar';
-import { InputTextModule } from 'primeng/inputtext';
-import { Ripple } from 'primeng/ripple';
-import { MenuItem } from 'primeng/api';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
+
 import { Menubar } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
-import { Router } from '@angular/router';
-import { inject } from '@angular/core';
+import { MenuItem } from 'primeng/api';
+
+import { AuthService } from '../../services/auth.services';
 
 @Component({
   selector: 'app-header',
-  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, ButtonModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule, Menubar, ButtonModule],
   templateUrl: './header.html',
-  styleUrl: './header.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './header.scss'
 })
 export class Header {
-  private readonly router = inject(Router);
 
-  protected readonly items = signal<MenuItem[]>([
+  showHeader = true;
+  isLoggedIn = false;
+
+  items: MenuItem[] = [
     {
       label: 'Home',
       icon: 'pi pi-home',
@@ -28,27 +30,42 @@ export class Header {
     {
       label: 'Assessments',
       icon: 'pi pi-clipboard',
-      badge: '3',
       items: [
         {
           label: 'Start Assessment',
-          icon: 'pi pi-play',
-          command: () => this.router.navigate(['/private/start-assessment'])
+          command: () =>
+            this.router.navigate(['/private/start-assessment'])
         },
         {
           label: 'Attempt Assessment',
-          icon: 'pi pi-pencil',
-          command: () => this.router.navigate(['/private/attempt-assessment'])
-        },
-        {
-          separator: true,
+          command: () =>
+            this.router.navigate(['/private/attempt-assessment'])
         },
         {
           label: 'End Assessment',
-          icon: 'pi pi-check',
-          command: () => this.router.navigate(['/private/end-assessment'])
-        },
-      ],
-    },
-  ]);
+          command: () =>
+            this.router.navigate(['/private/end-assessment'])
+        }
+      ]
+    }
+  ];
+
+  constructor(private auth: AuthService, private router: Router) {
+
+    // Header visibility logic
+    this.showHeader = !this.router.url.startsWith('/admin');
+
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.showHeader = !event.urlAfterRedirects.startsWith('/admin');
+      });
+
+    // Auth state update
+    this.isLoggedIn = this.auth.isAuthenticated();
+  }
+
+  logout() {
+    this.auth.logout().subscribe();
+  }
 }

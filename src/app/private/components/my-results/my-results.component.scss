@@ -1,13 +1,62 @@
 /* src/app/private/components/my-results/my-results.component.scss */
-
-/* Basic surface / card look (adjust to your theme variables) */
+// .page-content{
+//   // margin-top: 64px;
+// }
+// /* Basic surface / card look (adjust to your theme variables) */
 .surface-card {
   background: var(--surface-0);
   border: 1px solid var(--surface-border);
 }
+
+
 /* Attempt History title */
 .attempt-title {
-  color: #000000;   /* black */
+  color: #000000;
+  font-size: 35px; 
+ /* black */
+}
+
+.Status{
+  width: 120px;
+  height:50px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #d1d5db; /* light gray */
+  padding:8px 12px;
+}
+
+.Filter{
+  width: 120px;
+  height:50px;
+  font-size:16px;
+  border-radius:8px;
+  border: 1px solid #d1d5db;
+  color:#000000
+}
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color-secondary);
+  pointer-events: none;
+}
+
+.search-input-wrapper input {
+  padding-left: 2.5rem;
+}
+
+.Search{
+  width: 250px;
+  height:50px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #d1d5db; /* light gray */
+  padding:8px 12px;
 }
 /* status badges */
 .status-badge {
@@ -51,4 +100,8 @@ table {
   background-color: var(--primary);
   border-color: var(--primary);
   color: white;
+}
+
+.btn{
+  color: black;
 }
