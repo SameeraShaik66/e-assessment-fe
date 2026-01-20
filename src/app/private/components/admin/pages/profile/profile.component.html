@@ -1,57 +1,53 @@
 <div class="page">
   <div class="content">
-
     <aside class="profile-section">
       <div class="profile-card">
         <img class="profile-img" src="https://i.pravatar.cc/40" />
-
         <h3>{{ profile.name }}</h3>
         <p class="role">{{ profile.role }}</p>
-
         <div class="info">
           <p class="info-item">
-            <!-- email icon -->
+            <img class="icon-img" src="/images/svg/email.svg" />
             {{ profile.email }}
           </p>
-          <p>{{ profile.phone }}</p>
-          <p>{{ profile.linkedin }}</p>
+          <p class="info-item">
+            <img class="icon-img" src="/images/svg/phone.svg" />
+            {{ profile.phone }}
+          </p>
+          <p class="info-item">
+            <img class="icon-img" src="/images/svg/linkedin.svg" />
+            {{ profile.linkedin }}
+          </p>
         </div>
-
         <button class="btn-primary" (click)="openEdit()">Edit Profile</button>
       </div>
-
       <div class="completion-card">
         <p class="title">Profile Completion</p>
         <div class="progress-wrapper">
           <span class="percentage">{{ profile.completion }}%</span>
-          <div class="progress"><div class="progress-fill"></div></div>
+          <div class="progress">
+            <div class="progress-fill"></div>
+          </div>
         </div>
         <p class="completion-text">Complete your profile to increase your visibility</p>
       </div>
     </aside>
-
     <section class="details">
-
       <div class="line-card">
         <span (click)="selectTab('about')" [class.active]="selectedTab === 'about'">About Me</span>
         <span (click)="selectTab('education')" [class.active]="selectedTab === 'education'">Education</span>
         <span (click)="selectTab('experience')" [class.active]="selectedTab === 'experience'">Experience</span>
         <span (click)="selectTab('resume')" [class.active]="selectedTab === 'resume'">Resume</span>
       </div>
-
-
-      <!-- ABOUT TAB -->
       @if (selectedTab === 'about') {
         <div class="card">
           <h3>About Me</h3>
           <div class="separator-line"></div>
           <p>{{ profile.about }}</p>
         </div>
-
         <div class="card">
           <h3>Skills</h3>
           <div class="separator-line"></div>
-
           @if (profile.skills.length > 0) {
             <div class="skills">
               @for (skill of profile.skills; track skill) {
@@ -62,52 +58,43 @@
             <p class="muted">No skills added</p>
           }
         </div>
-
         <div class="card resume">
           <h3 class="resume-heading">Resume</h3>
           <div class="separator-line"></div>
-
           @if (hasResume) {
             <div class="resume-row">
               <div class="resume-left">
-                <strong>{{ profile.resume?.fileName }}</strong>
-                <span class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</span>
+                <div class="resume-info">
+                  <strong>{{ profile.resume?.fileName }}</strong>
+                  <span class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</span>
+                </div>
               </div>
               <div class="resume-buttons">
                 <button (click)="fileInput.click()">Replace</button>
                 <button (click)="downloadResume()">Download</button>
-                <input type="file" #fileInput hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+                <input type="file" #fileInput hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)" />
               </div>
             </div>
           } @else {
-            <div class="upload-block"
-              (dragover)="onDragOver($event)"
-              (dragleave)="onDragLeave($event)"
-              (drop)="onDrop($event)"
-              [class.drag-active]="isDragOver">
-
+            <div class="upload-block" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class.drag-active]="isDragOver">
               <h4 class="upload-text">Upload your file here</h4>
               <p class="supported-files">Files: PDF, DOC, DOCX</p>
               <div class="divider">OR</div>
-
               <label class="browse-btn">
                 BROWSE
-                <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+                <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)" />
               </label>
-
               <p class="max-size">Max: 2MB</p>
             </div>
           }
         </div>
       }
-
-
-      <!-- EDUCATION TAB -->
       @if (selectedTab === 'education') {
         @if (profile.education.length > 0) {
           @for (edu of profile.education; track edu) {
             <div class="card edu-card">
               <h3>{{ edu.degree }}</h3>
+              <div class="separator-line"></div>
               <p>{{ edu.university }}</p>
               <p>{{ edu.year }}</p>
             </div>
@@ -116,14 +103,12 @@
           <p class="muted">No education details available</p>
         }
       }
-
-
-      <!-- EXPERIENCE TAB -->
       @if (selectedTab === 'experience') {
         @if (profile.experience.length > 0) {
           @for (exp of profile.experience; track exp) {
             <div class="card exp-card">
               <h3>{{ exp.role }}</h3>
+              <div class="separator-line"></div>
               <p>{{ exp.company }}</p>
               <p>{{ exp.years }}</p>
             </div>
@@ -132,55 +117,41 @@
           <p class="muted">No experience details available</p>
         }
       }
-
-
-      <!-- RESUME TAB -->
       @if (selectedTab === 'resume') {
-        <div class="card resume">
+        <div class="card resume-card">
           <h3>Resume</h3>
           <div class="separator-line"></div>
-
-          @if (hasResume) {
-            <strong>{{ profile.resume?.fileName }}</strong>
-            <p class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</p>
-            <div class="resume-actions">
-              <button (click)="fileInputTab.click()">Replace</button>
-              <button (click)="downloadResume()">Download</button>
-              <input type="file" #fileInputTab hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
+          <div class="resume-row">
+            <div class="resume-left">
+              <div class="resume-info">
+                <strong>{{ profile.resume?.fileName }}</strong>
+                <span class="upload-date">Uploaded on {{ profile.resume?.uploadedDate }}</span>
+              </div>
             </div>
-          } @else {
-            <p class="muted">No resume uploaded</p>
-            <label class="browse-btn">
-              Upload Resume
-              <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)">
-            </label>
-          }
+            <div class="resume-buttons">
+              <button (click)="fileInput.click()" class="btn btn-primary">Replace</button>
+              <button (click)="downloadResume()" class="btn btn-primary">Download</button>
+              <input type="file" #fileInput hidden accept=".pdf,.doc,.docx" (change)="onFileSelect($event)" />
+            </div>
+          </div>
         </div>
       }
     </section>
   </div>
 </div>
-
-
-<!-- MODAL -->
 @if (showEditModal) {
   <div class="modal-backdrop">
     <div class="modal">
       <h3>Edit Profile</h3>
       <div class="separator-line"></div>
-
       <label>Name</label>
-      <input [(ngModel)]="editData.name">
-
+      <input [(ngModel)]="editData.name" />
       <label>Email</label>
-      <input [(ngModel)]="editData.email">
-
+      <input [(ngModel)]="editData.email" />
       <label>Phone</label>
-      <input [(ngModel)]="editData.phone">
-
+      <input [(ngModel)]="editData.phone" />
       <label>LinkedIn</label>
-      <input [(ngModel)]="editData.linkedin">
-
+      <input [(ngModel)]="editData.linkedin" />
       <div class="modal-actions">
         <button (click)="closeEdit()">Cancel</button>
         <button (click)="saveEdit()">Save</button>
