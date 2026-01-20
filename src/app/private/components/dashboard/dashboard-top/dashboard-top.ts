@@ -1,32 +1,49 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
+import { DashboardService } from '../../../services/dashboard.service';
 import { CardModule } from 'primeng/card';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { ExamService } from '../../../services/exam.service';
 
 @Component({
   selector: 'app-dashboard-top',
   standalone: true,
-  imports: [CardModule, ProgressBarModule],
+  imports: [CardModule],
   templateUrl: './dashboard-top.html',
   styleUrls: ['./dashboard-top.scss'],
 })
-export class DashboardTop {
+export class DashboardTop implements OnInit {
 
-  private readonly examService = inject(ExamService);
+  private dashboardService = inject(DashboardService);
+  private dashboard = this.dashboardService.dashboardSignal;
 
-  userName = 'Ananya';   // later we can make this dynamic
+  // USER NAME (FROM LOCAL STORAGE)
+  userName = '';
 
-  private readonly exams = this.examService.getExamsSignal();
+  ngOnInit(): void {
+    this.loadUserFromLocalStorage();
+  }
 
-  // Total Attempts
-  totalAttempts = computed(() => this.exams().length);
+  private loadUserFromLocalStorage(): void {
+    try {
+      const userRaw = localStorage.getItem('user');
+      if (!userRaw) {
+        this.userName = 'User';
+        return;
+      }
 
-  // Best Performance
-  bestPerformance = computed(() => {
-    const scores = this.exams()
-      .map(e => e.score)
-      .filter((s): s is number => s !== null && s !== undefined);
+      const user = JSON.parse(userRaw);
 
-    return scores.length ? Math.max(...scores) : 0;
-  });
+      // match backend auth response structure
+      this.userName = user.fullname || user.fullName || 'User';
+    } catch (err) {
+      console.error('Failed to read user from localStorage', err);
+      this.userName = 'User';
+    }
+  }
+
+  totalAttempts = computed(
+    () => this.dashboard()?.stats.totalAttempts ?? 0
+  );
+
+  bestPerformance = computed(
+    () => this.dashboard()?.stats.bestPerformance ?? '0%'
+  );
 }

@@ -9,12 +9,17 @@
   width: 100%;
 }
 
+.empty-text {
+  font-size: 15px;
+  color: #6c6c6c;
+  margin: 12px 0 28px;
+}
 
 /* Section titles */
 .section-title {
   font-size: 20px;
   font-weight: 600;
-  margin: 40px 0 16px;   /* clean spacing between sections */
+  margin: 40px 0 16px;
 }
 
 /* Exam cards */
@@ -23,19 +28,27 @@
   background: #fff;
   border-radius: 12px;
   padding: 18px 24px;
-  margin-bottom: 1px;
+  margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   box-shadow: rgba(0, 0, 0, 0.05) 0px 2px 8px;
+  overflow: hidden;
 }
 
 /* Exam info text */
 .exam-info {
+  min-width: 0; /* allow shrink in flex */
+  flex: 1; /* allow it to take available space */
+
   h4 {
     font-size: 18px;
     margin-bottom: 6px;
     font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* prevent long titles breaking layout */
   }
 
   p {
@@ -45,45 +58,75 @@
 }
 
 /* Buttons */
-.primary-btn, .view-details-btn, .view-results-btn {
+.primary-btn,
+.view-details-btn,
+.view-results-btn {
   padding: 10px 22px;
   font-size: 16px;
-  
   cursor: pointer;
   border-radius: 6px;
   transition: 0.2s;
+  box-sizing: border-box;
+  flex-shrink: 0; /* prevents button from stealing text space */
 }
 
-/* Start Exam (blue fill) */
+/* Start Exam */
 .primary-btn {
   background: #137fec;
   color: #fff;
   border: none;
   font-weight: 600;
+
   &:hover {
     background: #0f5bc4;
   }
 }
 
-/* View Details (no border, black text) */
+/* View Details */
 .view-details-btn {
   background: #eee9e9;
   color: #333;
   border: none;
   font-weight: 600;
+
   &:hover {
-  background: #bdbebe;
-}
+    background: #bdbebe;
+  }
 }
 
-/* View Results (outlined) */
+/* View Results */
 .view-results-btn {
   background: #cfdbf1;
   color: #287ae6;
   border: none;
   font-weight: 600;
+
   &:hover {
     background: #85a8e7;
   }
 }
 
+/* Mobile */
+@media (max-width: 768px) {
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .exam-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .exam-card button {
+    width: 100%;
+  }
+
+  .exam-info h4 {
+    font-size: 16px;
+  }
+
+  .exam-info p {
+    font-size: 14px;
+  }
+}
