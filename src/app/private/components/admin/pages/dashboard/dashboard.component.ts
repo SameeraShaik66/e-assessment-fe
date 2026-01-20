@@ -1,13 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
 import { ChartModule } from 'primeng/chart';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
-
-import { AdminDashboardService } from '../../services/admin-dashboard.service';
 
 @Component({
   standalone: true,
@@ -16,52 +13,86 @@ import { AdminDashboardService } from '../../services/admin-dashboard.service';
     CommonModule,
     CardModule,
     TableModule,
-    TagModule,
     ChartModule,
     ButtonModule
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class AdminDashboardComponent implements OnInit {
+export class AdminDashboardComponent {
 
-  constructor(
-    private router: Router,
-    private dashboardService: AdminDashboardService
-  ) {}
+  constructor(private router: Router) {}
 
-  /* ---------- UI STATES ---------- */
-  loading = true;
-  error = false;
-
-  /* ---------- STATS (DEFAULT = 0) ---------- */
+  /* =======================
+     STATS
+  ======================= */
   stats = [
-    { title: 'Total Students Registered', value: 0 },
-    { title: 'Active Exams', value: 0 },
-    { title: 'Total Submissions', value: 0 },
-    { title: 'Pending Reviews', value: 0 }
+    { title: 'Total Students Registered', value: 1250 },
+    { title: 'Active Exams', value: 8 },
+    { title: 'Total Submissions', value: 4320 },
+    { title: 'Pending Reviews', value: 150 }
   ];
 
-  /* ---------- STUDENT REGISTRATIONS METRIC ---------- */
-  registrationsCount = 0;
-  registrationsGrowth = 0;
+  registrationsGrowth = 15.3;
 
-  /* ---------- RECENT ACTIVITY ---------- */
-  activities: any[] = [];
+  /* =======================
+     QUICK ACCESS (EXACT 4)
+  ======================= */
+  quickAccess = [
+    { id: 1, title: 'Backend Engineer Intern', date: 'Active until: 2023-10-25' },
+    { id: 2, title: 'UI/UX Designer', date: 'Active until: 2023-10-22' },
+    { id: 3, title: 'Data Scientist (Full-Time)', date: 'Active until: 2023-11-05' },
+    { id: 4, title: 'DevOps Engineer', date: 'Active until: 2023-11-10' }
+  ];
 
-  /* ---------- QUICK ACCESS ---------- */
-  quickAccess: any[] = [];
+  /* =======================
+     RECENT ACTIVITY
+  ======================= */
+  activities = [
+    {
+      time: '2023-10-27 10:45 AM',
+      user: 'Jane Doe',
+      action: 'Created a new exam: Frontend Developer'
+    },
+    {
+      time: '2023-10-27 09:30 AM',
+      user: 'John Smith',
+      action: 'Reviewed submissions'
+    },
+    {
+      time: '2023-10-26 06:15 PM',
+      user: 'Admin',
+      action: 'Updated exam settings'
+    }
+  ];
 
-  /* ---------- AREA CHART (Student Registrations) ---------- */
+  /* =======================
+     CHART (MATCH IMAGE)
+  ======================= */
   chartData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     datasets: [
       {
-        data: [120, 190, 160, 210, 140, 260, 200],
+        data: [30, 55, 40, 75, 45, 90, 65],
         fill: true,
-        tension: 0.45,
+        tension: 0.55,
+        borderWidth: 3,
         borderColor: '#2563eb',
-        backgroundColor: 'rgba(37, 99, 235, 0.12)',
+        backgroundColor: (ctx: any) => {
+          const chart = ctx.chart;
+          const { ctx: c, chartArea } = chart;
+          if (!chartArea) return null;
+
+          const gradient = c.createLinearGradient(
+            0,
+            chartArea.top,
+            0,
+            chartArea.bottom
+          );
+          gradient.addColorStop(0, 'rgba(37,99,235,0.25)');
+          gradient.addColorStop(1, 'rgba(37,99,235,0)');
+          return gradient;
+        },
         pointRadius: 0
       }
     ]
@@ -71,9 +102,8 @@ export class AdminDashboardComponent implements OnInit {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: {
-        display: false
-      }
+      legend: { display: false },
+      tooltip: { enabled: false }
     },
     scales: {
       x: { display: false },
@@ -81,53 +111,12 @@ export class AdminDashboardComponent implements OnInit {
     }
   };
 
-  /* ---------- LIFECYCLE ---------- */
-  ngOnInit(): void {
-    this.loadDashboardData();
-  }
-
-  /* ---------- DATA LOADING ---------- */
-  loadDashboardData(): void {
-    this.loading = true;
-    this.error = false;
-
-    this.dashboardService.getStats().subscribe({
-      next: (data) => {
-        this.stats = [
-          { title: 'Total Students Registered', value: data?.totalUsers ?? 0 },
-          { title: 'Active Exams', value: data?.activeExams ?? 0 },
-          { title: 'Total Submissions', value: data?.totalAttempts ?? 0 },
-          { title: 'Pending Reviews', value: data?.pendingReviews ?? 0 }
-        ];
-
-        // Student Registrations Card
-        this.registrationsCount = data?.totalUsers ?? 0;
-        this.registrationsGrowth = data?.registrationsGrowth ?? 15.3;
-      },
-      error: () => {
-        this.error = true;
-      }
-    });
-
-    this.dashboardService.getRecentActivity().subscribe({
-      next: (res) => {
-        this.activities = res ?? [];
-        this.loading = false;
-      },
-      error: () => {
-        this.error = true;
-        this.loading = false;
-      }
-    });
-  }
-
-  /* ---------- ACTIONS ---------- */
+  /* =======================
+     ACTIONS
+  ======================= */
   viewExam(exam: any): void {
     this.router.navigate(['/admin/exams'], {
-      queryParams: {
-        examId: exam.id,
-        source: 'dashboard'
-      }
+      queryParams: { examId: exam.id }
     });
   }
 }
