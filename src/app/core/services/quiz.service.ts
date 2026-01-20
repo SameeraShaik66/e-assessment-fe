@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import { ApiService } from '@shared/services/api.service';
 
 export interface QuizMetadataUI {
+  title: string;
   totalDurationMinutes: number;
   totalQuestions: number;
 }
@@ -46,6 +47,7 @@ export class QuizService {
       .get<any>(`${this.base_Url}/v1/quizzes/${quizId}/metadata`)
       .pipe(
         map((res: any) => ({
+          title: res.title,
           totalDurationMinutes: Math.floor(res.durationSeconds / 60),
           totalQuestions: res.totalQuestions
         }))
