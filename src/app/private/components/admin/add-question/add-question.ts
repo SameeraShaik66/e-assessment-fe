@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,12 +16,14 @@ interface Question {
 }
 @Component({
   selector: 'app-add-question',
+  standalone: true, 
   imports: [ CommonModule, FormsModule, ButtonModule, CardModule, InputTextModule, SelectModule,RadioButtonModule],
   templateUrl: './add-question.html',
   styleUrls: ['./add-question.scss']
 })
-export class AddQuestion {
+export class AddQuestion implements OnInit{
   constructor(private router: Router) {}
+  private STORAGE_KEY = 'exam_sections';
 
   sections = [
   { label: 'Section 1: Basics', value: 'Section 1: Basics', questions: [] as Question[]},
@@ -40,9 +42,14 @@ export class AddQuestion {
   //correctIndex = 0;
   correctIndex: number | null = null;
 
-  
-  trackByIndex(index: number): number {
-    return index;
+  // Load data when component initializes
+  ngOnInit() {
+    const storedSections = localStorage.getItem(this.STORAGE_KEY);
+
+    if (storedSections) {
+      this.sections = JSON.parse(storedSections);
+      this.selectedSection = this.sections.find(s => s.questions.length > 0) || this.sections[0];
+    }
   }
 
   saveQuestion() {
@@ -52,6 +59,7 @@ export class AddQuestion {
 
     // validate question text & options
     if (!this.questionText || this.options.some(o => !o)) {
+      this.optionError = 'Please fill question and all options';
       return;
     }
 
@@ -66,7 +74,8 @@ export class AddQuestion {
       correctAnswer: this.options[this.correctIndex],
       type: 'MCQ'
     });
-
+    // Persist to localStorage after every save
+    this.saveToLocalStorage();
     this.clearForm();
   }
 
@@ -75,6 +84,14 @@ export class AddQuestion {
     this.options = ['', '', '', ''];
     this.correctIndex = null;
     this.optionError = '';
+  }
+   // Centralized localStorage save
+  private saveToLocalStorage() {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.sections));
+  }
+
+  navigateTo(path: string) {
+    this.router.navigate([path]);
   }
     // Navigate to SectionsSetup component
   goToSectionsSetup() {

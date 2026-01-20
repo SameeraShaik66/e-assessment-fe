@@ -7,7 +7,36 @@
   padding: 24px;
   background: #fafbfc;
 }
+/* ===============================
+   STEPPER
+================================ */
+.stepper {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 15px;
+}
 
+.step {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.step.clickable {
+  cursor: pointer;
+}
+
+.step.clickable:hover {
+  background: #f1f5f9;
+  color: #1d4ed8;
+}
+
+.step.active {
+  background: #e0ecff;
+  color: #2563eb;
+}
 /* ===============================
    HEADER
 ================================ */

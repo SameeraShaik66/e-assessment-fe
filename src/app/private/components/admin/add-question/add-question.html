@@ -1,5 +1,31 @@
 <div class="add-question-container">
+ <!-- STEPPER -->
+  <div class="stepper">
 
+    <div class="step clickable"
+         (click)="navigateTo('/private/quiz-create')">
+      Basic Info
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/admin/sections-setup')">
+      Add Sections
+    </div>
+
+    <div class="step active">
+      Add Questions
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/extra-config')">
+      Extra Config Settings
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/review-publish')">
+      Review & Publish
+    </div>
+  </div>
   <!-- HEADER -->
   <div class="header">
     <h2>Add Questions</h2>
@@ -72,7 +98,8 @@
 
     <!-- OPTIONS -->
     <div class="options-grid">
-      <div class="option" *ngFor="let opt of options; let i = index; trackBy: trackByIndex">
+      @for (opt of options; track $index; let i=$index) {
+      <div class="option">
         <!-- Label-->
         <label class="option-label">
           Option {{ 'ABCD'[i] }}
@@ -91,12 +118,14 @@
           placeholder=" Enter Option {{ 'ABCD'[i] }}">
       </div>
       </div>
+    }
     </div>
     <!-- ERROR MESSAGE -->
-    <div *ngIf="optionError" class="error-text">
-      {{ optionError }}  
-    </div>
-
+    @if (optionError) {
+      <div  class="error-text">
+        {{ optionError }}  
+      </div>
+    }
     <!-- SAVE BUTTON -->
     <button
       pButton
