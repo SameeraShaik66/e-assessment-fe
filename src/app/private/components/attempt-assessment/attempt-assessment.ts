@@ -127,11 +127,17 @@ export class AttemptAssessment implements OnInit, AfterViewInit, OnDestroy {
   private _resizeObserver?: ResizeObserver;
 
   // constructor(private http: HttpClient) {}
+  quizId: number = 1;
+
   constructor(private questionApi: QuestionApiService, private router: Router, private route: ActivatedRoute) {}
 
 
 
   ngOnInit() {
+    this.route.params.subscribe(params => {
+      this.quizId = params['id'] ? +params['id'] : 1;
+    });
+
     // set totals from sections
     const sum = this.computeTotalSum();
     this.totalQuestions.set(sum);
@@ -298,10 +304,10 @@ private mapApiQuestionType(type: string): string {
   //   });
   // }
 private loadQuestionsFromApi() {
-  const quizId = 1;
-
-  this.questionApi.getQuiz(quizId).subscribe({
+  this.questionApi.getQuiz(this.quizId).subscribe({
     next: (quiz: any) => {
+      this.examTitle.set(quiz.title || 'Quiz');
+
       const extracted = this.extractQuestionsFromResponse(quiz);
 
       if (!extracted.length) {
