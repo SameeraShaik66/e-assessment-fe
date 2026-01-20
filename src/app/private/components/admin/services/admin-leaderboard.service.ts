@@ -19,19 +19,25 @@ export class AdminLeaderboardService {
   getLeaderboard(
     page: number,
     size: number,
-    examId?: number,
+    exam?: string,
     branch?: string,
+    year?:number,
     search?: string
   ) {
     let params = new HttpParams()
       .set('page', page)
       .set('size', size);
 
-    if (examId !== undefined) params = params.set('examId', examId);
+    if (exam!=null) params = params.set('exam', exam);
     if (branch) params = params.set('branch', branch);
+    if (year!=null) params = params.set('year', year);
     if (search) params = params.set('search', search);
 
-    return this.http.get<any>(this.BASE_URL, { params });
+    const token = localStorage.getItem('accessToken');
+
+    return this.http.get<any>(this.BASE_URL, { params ,headers: {
+      Authorization: `Bearer ${token}`
+    }});
   }
 
   getExamOptions(): Observable<{ id: number; title: string }[]> {

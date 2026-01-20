@@ -1,10 +1,33 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
+import { ApiService } from '@shared/services/api.service';
 
 export interface QuizMetadataUI {
   totalDurationMinutes: number;
   totalQuestions: number;
+}
+
+export interface QuizSearchParams {
+  search?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface QuizSearchResponse {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  timeLimitSeconds: number;
+  questionCount: number;
+  effectiveFrom: string;
+  expiresAt: string;
+}
+
+interface QuizSearchApiResponse {
+  data: QuizSearchResponse[];
 }
 
 @Injectable({
@@ -12,19 +35,37 @@ export interface QuizMetadataUI {
 })
 export class QuizService {
 
-  private readonly BASE_URL =
-    'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io';
+  private readonly base_Url: string;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private apiService: ApiService) {
+    this.base_Url = this.apiService.baseUrl;
+  }
 
   getQuizMetadata(quizId: number): Observable<QuizMetadataUI> {
-    const url = `${this.BASE_URL}/api/v1/quizzes/${quizId}/metadata`;
+    return this.http
+      .get<any>(`${this.base_Url}/v1/quizzes/${quizId}/metadata`)
+      .pipe(
+        map((res: any) => ({
+          totalDurationMinutes: Math.floor(res.durationSeconds / 60),
+          totalQuestions: res.totalQuestions
+        }))
+      );
+  }
 
-    return this.http.get<any>(url).pipe(
-      map(res => ({
-        totalDurationMinutes: Math.floor(res.durationSeconds / 60),
-        totalQuestions: res.totalQuestions
-      }))
-    );
+  searchQuizzes(
+    params?: QuizSearchParams
+  ): Observable<QuizSearchResponse[]> {
+
+    const url = `${this.base_Url}/v1/quizzes/search`;
+
+    let httpParams = new HttpParams();
+    if (params?.search) httpParams = httpParams.set('search', params.search);
+    if (params?.status) httpParams = httpParams.set('status', params.status);
+    if (params?.page !== undefined) httpParams = httpParams.set('page', params.page.toString());
+    if (params?.limit !== undefined) httpParams = httpParams.set('limit', params.limit.toString());
+
+    return this.http
+      .get<QuizSearchApiResponse>(url, { params: httpParams })
+      .pipe(map((res: QuizSearchApiResponse) => res.data));
   }
 }

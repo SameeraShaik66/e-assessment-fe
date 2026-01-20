@@ -1,6 +1,7 @@
 /* ================= PAGE ================= */
 .leaderboard-page {
-  padding: 24px;
+  // padding: 24px;
+  background: #f8fafc;
 }
 
 /* ================= HEADER ================= */
@@ -12,69 +13,68 @@
 
   h2 {
     margin: 0;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
+    color: #111827;
   }
 
   .subtitle {
     font-size: 13px;
-    color: #6b7280;
-  }
-
-  .export-btn {
-    height: 36px;
+    color: #64748b;
+    margin-top: 2px;
   }
 }
 
-/* ================= FILTERS ================= */
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ================= FILTER CARD ================= */
 .filters-card {
   background: #ffffff;
-  border-radius: 14px;
-  padding: 16px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
+/* grid like screenshot */
 .filters-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  position: relative;
+  // grid-template-columns: 1.2fr 2fr 1.2fr 1fr auto;
+  grid-template-columns: 220px 2.5fr 180px 140px;
+  gap: 14px;
+  align-items: end;
 }
 
-/* subtle grouping */
-.filters-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  pointer-events: none;
-}
-
+/* ================= FILTER CONTROLS ================= */
 .filter-control {
   display: flex;
   flex-direction: column;
 }
 
 .filter-control label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #475569;
-  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 4px;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-/* shared input / select */
+/* inputs + selects */
 .filter-control input,
 .filter-control select {
-  height: 42px;
+  height: 40px;
   padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 13px;
+  color: #111827;
   outline: none;
-  transition: all 0.2s ease;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* hover */
@@ -87,12 +87,16 @@
 /* focus */
 .filter-control input:focus,
 .filter-control select:focus {
-  border-color: #6366f1;
+  border-color: #2563eb;
   background: #ffffff;
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
 }
 
-/* search with icon */
+/* ================= SEARCH ================= */
+.filter-control.search {
+  width: 100%;
+}
+
 .filter-control.search .search-box {
   position: relative;
 }
@@ -108,19 +112,28 @@
 
 .filter-control.search input {
   padding-left: 36px;
+  background: #ffffff;
+  width:100%;
+}
+
+/* ================= RESET BUTTON ================= */
+.filter-control.reset {
+  align-self: flex-end;
 }
 
 /* ================= TABLE ================= */
 .table-card {
+  background: #ffffff;
   border-radius: 12px;
+  border: 1px solid #e5e7eb;
 }
 
 /* ================= RANK BADGES ================= */
 .rank-badge {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -129,39 +142,38 @@
   color: #334155;
 }
 
-/* 🥇 Gold */
 .rank-badge.gold {
-  background: linear-gradient(135deg, #fde68a, #facc15);
-  color: #78350f;
+  background: #fef3c7;
+  color: #92400e;
 }
 
-/* 🥈 Silver */
 .rank-badge.silver {
-  background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+  background: #e5e7eb;
   color: #374151;
 }
 
-/* 🥉 Bronze */
 .rank-badge.bronze {
-  background: linear-gradient(135deg, #fed7aa, #fb923c);
-  color: #7c2d12;
+  background: #ffedd5;
+  color: #9a3412;
 }
 
 /* ================= CANDIDATE ================= */
 .candidate {
   .name {
+    font-size: 14px;
     font-weight: 600;
+    color: #111827;
   }
 
   .id {
     font-size: 12px;
-    color: #6b7280;
+    color: #64748b;
   }
 }
 
 /* ================= BRANCH PILL ================= */
 .branch-pill {
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
@@ -187,8 +199,12 @@
 
 /* ================= ACTIONS ================= */
 .actions {
-  color: #9ca3af;
+  color: #94a3b8;
   cursor: pointer;
+}
+
+.actions:hover {
+  color: #2563eb;
 }
 
 /* ================= FOOTER ================= */
@@ -196,7 +212,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
+  padding: 10px 16px;
 }
 
 .footer-info {
@@ -207,12 +223,12 @@
 /* ================= EMPTY STATE ================= */
 .empty-state {
   text-align: center;
-  padding: 24px;
+  padding: 32px;
   color: #9ca3af;
 
   i {
     font-size: 28px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 }
 
@@ -221,43 +237,33 @@
   border: none;
 }
 
-:host ::ng-deep .p-datatable-table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
 :host ::ng-deep .p-datatable-thead > tr > th {
   background: #ffffff;
-  color: #374151;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
+  color: #64748b;
   border-bottom: 1px solid #e5e7eb;
-  padding: 14px 16px;
+  padding: 12px 16px;
 }
 
 :host ::ng-deep .p-datatable-tbody > tr > td {
-  border-bottom: 1px solid #f1f5f9;
   padding: 14px 16px;
   font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 :host ::ng-deep .p-datatable-tbody > tr:hover {
   background: #f9fafb;
 }
 
-:host ::ng-deep .p-datatable-tbody > tr:last-child > td {
-  border-bottom: none;
-}
-
 /* ================= PAGINATOR ================= */
 :host ::ng-deep .p-paginator {
   border: none;
-  padding: 0;
 }
 
-:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
-  border-radius: 8px;
+:host ::ng-deep .p-paginator .p-paginator-page {
+  border-radius: 6px;
   min-width: 32px;
   height: 32px;
 }
@@ -267,19 +273,10 @@
   color: #ffffff;
 }
 
-:host ::ng-deep .p-paginator .p-paginator-page:not(.p-highlight):hover {
-  background: #e5e7eb;
-}
-
-:host ::ng-deep .p-column-title {
-  display: none;
-}
-
-
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .filters-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -291,8 +288,6 @@
   .page-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 }
-
-

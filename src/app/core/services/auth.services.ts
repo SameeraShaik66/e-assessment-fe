@@ -18,7 +18,7 @@ export class AuthService {
   private api = environment.apiBaseUrl;
   constructor(private http: HttpClient, private router: Router) {}
   login(data: { email: string; password: string }) {
-    return this.http.post<any>(`${this.api}/auth/login`, data).pipe(
+    return this.http.post<any>(`${this.api}/api/v1/auth/login`, data).pipe(
       tap((res) => {
         localStorage.setItem('accessToken', res.accessToken);
         localStorage.setItem('refreshToken', res.refreshToken);
@@ -42,7 +42,7 @@ export class AuthService {
   refreshToken() {
     const refreshToken = localStorage.getItem('refreshToken');
     const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
-    return this.http.post<any>(`${this.api}/auth/refresh`, {}, { headers }).pipe(
+    return this.http.post<any>(`${this.api}/api/v1/auth/refresh`, {}, { headers }).pipe(
       tap((res) => {
         localStorage.setItem('accessToken', res.accessToken);
         localStorage.setItem('refreshToken', res.refreshToken);
@@ -64,4 +64,14 @@ export class AuthService {
   getAccessToken() {
     return localStorage.getItem('accessToken');
   }
+  initializeAuth() {
+  const refreshToken = localStorage.getItem('refreshToken');
+
+  if (!refreshToken) {
+    return null;
+  }
+
+  return this.refreshToken();
+}
+
 }

@@ -9,74 +9,88 @@
       </p>
     </div>
 
-    <button
-      pButton
-      icon="pi pi-download"
-      label="Export CSV"
-      class="export-btn"
-      [disabled]="rows().length === 0 || loading()"
-      (click)="exportCsvCurrentPage()">
-    </button>
+    <div class="header-actions">
+      <!-- Reset Filters -->
+      <button
+        pButton
+        icon="pi pi-refresh"
+        label="Reset Filters"
+        class="p-button-outlined reset-btn"
+        [disabled]="loading()"
+        (click)="resetFilters()">
+      </button>
+
+      <!-- Export -->
+      <button
+        pButton
+        icon="pi pi-download"
+        label="Export CSV"
+        class="export-btn"
+        [disabled]="loading() || (!exam() && !branch() && !year() && !search())"
+        (click)="exportCsvCurrentPage()">
+      </button>
+    </div>
   </div>
 
   <!-- ================= FILTERS ================= -->
-  <div class="filters-card">
-    <div class="filters-grid">
+<div class="filters-card">
+  <div class="filters-grid">
 
-      <!-- Exam -->
-      <div class="filter-control">
-        <label>Exam</label>
-        <select
-          [(ngModel)]="exam"
-          (ngModelChange)="setExam($event)">
-          <option [ngValue]="null">All Exams</option>
-          <option *ngFor="let e of exams()" [ngValue]="e.id">
-            {{ e.title }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Search (WIDER) -->
-      <div class="filter-control search search-wide">
-        <label>Search</label>
-        <div class="search-box">
-          <i class="pi pi-search"></i>
-          <input
-            type="text"
-            placeholder="Search by candidate name or ID"
-            [ngModel]="search()"
-            (ngModelChange)="setSearch($event)" />
-        </div>
-      </div>
-
-      <!-- Branch -->
-      <div class="filter-control">
-        <label>Branch</label>
-        <select
-          [(ngModel)]="branch"
-          (ngModelChange)="setBranch($event)">
-          <option [ngValue]="null">All Branches</option>
-          <option *ngFor="let b of branches()" [value]="b">
-            {{ b }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Year -->
-      <div class="filter-control">
-        <label>Year</label>
-        <select
-          [(ngModel)]="year"
-          (ngModelChange)="setYear($event)">
-          <option [ngValue]="null">All Years</option>
-          <option *ngFor="let y of years()" [value]="y">
-            {{ y }}
-          </option>
-        </select>
-      </div>
-
+    <!-- Exam -->
+    <div class="filter-control">
+      <label>Exam</label>
+      <select
+        [(ngModel)]="exam"
+        (ngModelChange)="setExam($event)">
+        <option [ngValue]="null">All Exams</option>
+        <option *ngFor="let e of exams()" [ngValue]="e.id">
+          {{ e.title }}
+        </option>
+      </select>
     </div>
+
+    <!-- Search -->
+    <div class="filter-control search search-wide">
+      <label>Search</label>
+      <div class="search-box">
+        <i class="pi pi-search"></i>
+        <input
+          type="text"
+          placeholder="Search by candidate name or ID"
+          [ngModel]="search()"
+          (ngModelChange)="setSearch($event)" />
+      </div>
+    </div>
+
+    <!-- Branch -->
+    <div class="filter-control">
+      <label>Branch</label>
+      <select
+        [(ngModel)]="branch"
+        (ngModelChange)="setBranch($event)">
+        <option [ngValue]="null">All Branches</option>
+        <option *ngFor="let b of branches()" [value]="b">
+          {{ b }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Year -->
+    <div class="filter-control">
+      <label>Year</label>
+      <select
+        [(ngModel)]="year"
+        (ngModelChange)="setYear($event)">
+        <option [ngValue]="null">All Years</option>
+        <option *ngFor="let y of years()">
+          {{ y }}
+        </option>
+      </select>
+    </div>
+
   </div>
+</div>
+
 
   <!-- ================= TABLE ================= -->
   <div class="card table-card">
@@ -89,6 +103,7 @@
       dataKey="rank"
       responsiveLayout="scroll">
 
+      <!-- HEADER -->
       <ng-template pTemplate="header">
         <tr>
           <th>Rank</th>
@@ -100,10 +115,12 @@
         </tr>
       </ng-template>
 
+      <!-- BODY -->
       <ng-template pTemplate="body" let-r let-i="rowIndex">
         <tr>
           <td>
-            <span class="rank-badge"
+            <span
+              class="rank-badge"
               [ngClass]="{
                 gold: r.rank === 1,
                 silver: r.rank === 2,
@@ -115,13 +132,13 @@
 
           <td>
             <div class="candidate">
-              <div class="name">{{ r.name }}</div>
-              <div class="id">ID: {{ r.userId }}</div>
+              <div class="name">{{ r.studentName }}</div>
+              <div class="id">ID: {{ r.studentId }}</div>
             </div>
           </td>
 
           <td>{{ formatScore(r.score, r.maxScore) }}</td>
-          <td>{{ formatDuration(r.timeTakenSeconds) }}</td>
+          <td>{{ formatDuration(r.timeTaken) }}</td>
 
           <td>
             <span class="branch-pill" [ngClass]="getBranchClass(r.branch)">
@@ -135,13 +152,24 @@
         </tr>
       </ng-template>
 
+      <!-- EMPTY STATE -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="empty-state">
+            <i class="pi pi-inbox"></i>
+            <div>No leaderboard data found</div>
+            <small>Try adjusting filters or resetting them</small>
+          </td>
+        </tr>
+      </ng-template>
+
     </p-table>
 
     <!-- FOOTER -->
     <div class="table-footer">
       <div class="footer-info">
         Showing
-        <strong>{{ getStartRecord() }} to {{ getEndRecord() }}</strong>
+        <strong>{{ getStartRecord() }} – {{ getEndRecord() }}</strong>
         of
         <strong>{{ totalRecords() }}</strong>
         results

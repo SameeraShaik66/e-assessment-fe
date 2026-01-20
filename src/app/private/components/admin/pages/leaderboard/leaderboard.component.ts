@@ -50,7 +50,7 @@ export class LeaderboardComponent implements OnInit {
 
   // filters
   search = signal('');
-  exam = signal<number | null>(null);
+  exam = signal<string | null>(null);
   branch = signal<string | null>(null);
   year = signal<number | null>(null);
   
@@ -79,44 +79,49 @@ loadExams(): void {
   });
 }
 
+ loadLeaderboard(): void {
+  this.loading.set(true);
+
+  const selectedExam = this.exams().find(
+    e => e.id === Number(this.exam())
+  );
+
+  this.leaderboardService
+    .getLeaderboard(
+      this.page(),
+      this.size(),
+      selectedExam?.title,
+      this.branch() ?? undefined,
+      this.year() ?? undefined,
+      this.search() ?? undefined
+    )
+    .subscribe({
+      next: res => {
+
+        this.rows.set(res.data);
+        this.totalRecords.set(res.pagination.totalElements);
+
+        const uniqueBranches = Array.from(
+          new Set(
+            this.rows()
+              .map(r=> r.branch)
+              .filter((b): b is string => !!b)
+          )
+        ) as string[];
+
+        this.branches.set(uniqueBranches);
+        this.loading.set(false);
+      },
+      error: err => {
+        console.error('Leaderboard error', err);
+        this.rows.set([]);
+        this.totalRecords.set(0);
+        this.loading.set(false);
+      }
+    });
+}
 
 
-
-  loadLeaderboard(): void {
-    this.loading.set(true);
-
-    this.leaderboardService
-      .getLeaderboard(
-        this.page(),
-        this.size(),
-        this.exam() || undefined,
-        this.branch() || undefined,
-        this.search() || undefined
-      )
-      .subscribe({
-        next: res => {
-          this.rows.set(res.content || []);
-          this.totalRecords.set(res.totalElements || 0);
-
-          const uniqueBranches = Array.from(
-            new Set(
-              this.rows()
-                .map(r => r.branch)
-                .filter(b => !!b)
-            )
-          ) as string[];
-
-          this.branches.set(uniqueBranches);
-
-          this.loading.set(false);
-        },
-        error: () => {
-          this.rows.set([]);
-          this.totalRecords.set(0);
-          this.loading.set(false);
-        }
-      });
-  }
 
   onPageChange(event: any): void {
     this.page.set(event.page);
@@ -134,8 +139,9 @@ loadExams(): void {
     }, 300);
   }
 
-  setExam(value: number | null): void {
+  setExam(value: string | null): void {
   this.exam.set(value);
+  this.branch.set(null);
   this.page.set(0);
   this.loadLeaderboard();
 }
@@ -149,6 +155,17 @@ loadExams(): void {
 
   setYear(value: number | null): void {
   this.year.set(value);
+  this.page.set(0);
+  this.loadLeaderboard();
+}
+
+resetFilters(): void {
+  this.search.set('');
+  this.exam.set(null);
+  this.branch.set(null);
+  this.year.set(null);
+  this.page.set(0);
+  this.loadLeaderboard();
 }
 
 
@@ -190,11 +207,11 @@ loadExams(): void {
 
     const rows = data.map((r, i) => [
       r.rank ?? (this.page() * this.size() + i + 1),
-      r.name,
-      r.userId,
+      r.studentName,
+      r.studentId,
       r.score ?? '',
       r.maxScore ?? '',
-      r.timeTakenSeconds ?? '',
+      r.timeTaken ?? '',
       r.branch ?? '',
       r.exam ?? ''
     ]);

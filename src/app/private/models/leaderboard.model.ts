@@ -1,15 +1,12 @@
 export interface LeaderboardRow {
   rank: number;
-  name: string;
-  userId: number;
-
+  studentName: string;
+  studentId: string;
   score: number | null;
   maxScore: number | null;
-
-  timeTakenSeconds: number | null;
-
+  timeTaken: number | null;
   branch: string | null;
-  exam: string;
+  exam: string | null;
 
   startedAt: string | null;
   submittedAt: string | null;
