@@ -42,7 +42,9 @@ export const routes: Routes = [
   { path: 'reset-password', component: ResetPassword },
 
   /* -------- PUBLIC ASSESSMENT (NO SIDEBAR) -------- */
+  { path: 'private/start-assessment', component: StartAssessment },
   { path: 'private/start-assessment/:id', component: StartAssessment },
+  { path: 'private/attempt-assessment', component: AttemptAssessment },
   { path: 'private/attempt-assessment/:id', component: AttemptAssessment },
   { path: 'private/end-assessment', component: EndAssessment },
 
