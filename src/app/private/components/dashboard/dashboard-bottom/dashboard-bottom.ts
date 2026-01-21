@@ -26,9 +26,7 @@ export class DashboardBottom {
   );
 
   startExam(exam: any) {
-    this.router.navigate(['/private/start-assessment'], {
-      queryParams: { quizId: exam.id }
-    });
+    this.router.navigate(['/private/start-assessment', exam.id]);
   }
 
   viewDetails(exam: any) {
