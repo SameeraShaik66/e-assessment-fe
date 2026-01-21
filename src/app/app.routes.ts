@@ -21,6 +21,9 @@ import { ExamSettingsComponent } from '@private/components/exam-settings/exam-se
 import { StudentProfileComponent } from '@private/components/student-profile/student-profile';
 import { MyResultsComponent } from '@private/components/my-results/my-results.component';
 import { HelpSupportComponent } from '@private/components/help-support/help-support';
+import { QuizCreateComponent } from '@private/components/quiz-create/quiz-create.component';
+import { ExamConfigurationComponent } from '@private/components/exam-configuration/exam-configuration.component';
+import { PublishExamComponent } from '@private/components/publish-exam/publish-exam.component';
 
 /* GUARDS */
 import { adminGuard } from './shared/guards/admin.guard';
@@ -39,8 +42,8 @@ export const routes: Routes = [
   { path: 'reset-password', component: ResetPassword },
 
   /* -------- PUBLIC ASSESSMENT (NO SIDEBAR) -------- */
-  { path: 'private/start-assessment', component: StartAssessment },
-  { path: 'private/attempt-assessment', component: AttemptAssessment },
+  { path: 'private/start-assessment/:id', component: StartAssessment },
+  { path: 'private/attempt-assessment/:id', component: AttemptAssessment },
   { path: 'private/end-assessment', component: EndAssessment },
 
   /* -------- ADMIN ROUTES -------- */
@@ -67,11 +70,11 @@ export const routes: Routes = [
         component: AllExams
       },
       {
-        path: 'start-assessment',
+        path: 'start-assessment/:id',
         component: StartAssessment
       },
       {
-        path: 'attempt-assessment',
+        path: 'attempt-assessment/:id',
         component: AttemptAssessment
       },
       {
@@ -93,6 +96,14 @@ export const routes: Routes = [
       {
         path: 'publish',
         component: PublishExamComponent
+      },
+      {
+        path: 'profile',
+        component: StudentProfileComponent
+      },
+      {
+        path: 'help-support',
+        component: HelpSupportComponent
       },
       {
         path: 'dashboard',
