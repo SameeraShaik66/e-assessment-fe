@@ -4,7 +4,7 @@
 :host {
   display: flex;
   width: 100%;
-  height: calc(100vh - 64px);
+  height: auto;
 }
 
 .app-sidebar {
@@ -57,9 +57,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow-y: auto;
-  min-height: 0; 
+  overflow: visible;
 }
+
 .menu::-webkit-scrollbar { width: 0; }
 .menu-item {
   padding: 8px;
@@ -106,7 +106,6 @@
 .main-content {
   flex: 1;
   padding: 20px;
-  overflow-y: auto;
+  overflow: visible;
   background: #f8fafc;
-  box-sizing: border-box;
 }

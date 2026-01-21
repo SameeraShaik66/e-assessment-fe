@@ -1,0 +1,216 @@
+/* ===============================
+   CONTAINER
+================================ */
+.add-question-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+  background: #fafbfc;
+}
+/* ===============================
+   STEPPER
+================================ */
+.stepper {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.step {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.step.clickable {
+  cursor: pointer;
+}
+
+.step.clickable:hover {
+  background: #f1f5f9;
+  color: #1d4ed8;
+}
+
+.step.active {
+  background: #e0ecff;
+  color: #2563eb;
+}
+/* ===============================
+   HEADER
+================================ */
+.header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.header p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280;
+  padding-bottom: 10px;
+}
+
+/* ===============================
+   LABELS
+================================ */
+.block-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+/* ===============================
+   PRIME CARD
+================================ */
+.p-card {
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   SECTION SELECT
+================================ */
+ 
+.section-row {
+  display: flex;
+  align-items: center;
+ 
+  gap: 12px;
+  width: 100%; 
+  
+}
+
+.select-wrapper {
+  
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+ 
+}
+
+/* Make PrimeNG Select fill the width */
+.full-width-select {
+  width: 100%;
+}
+
+.full-width-select .p-select {
+  width: 100%;
+  height: 44px;
+}
+
+/* ===============================
+   BULK UPLOAD BUTTON
+================================ */
+.bulk-btn {
+  height: 44px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151 ;
+}
+
+ 
+ 
+/* ===============================
+   PILLS
+================================ */
+.mcq-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+ 
+ 
+
+/* ===============================
+   QUESTION DETAILS
+================================ */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.clear-link {
+  cursor: pointer;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===============================
+   TEXTAREA
+================================ */
+.question-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* ===============================
+   OPTIONS GRID
+================================ */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  
+  gap: 6px;
+}
+.option-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  padding-left: 30px;
+}
+.option-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.error-text {
+  margin-top: 8px;
+  color: #a70c0c;
+  font-size: 13px;
+  font-weight: 500;
+}
+.option-input-row input {
+  flex: 1;
+}
+/* ===============================
+   FOOTER
+================================ */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+/* ===============================
+   PRIMARY BUTTONS
+================================ */
+
+.save-btn{
+  background: #2563eb;
+  margin-top: 24px;
+}
+.next-btn {
+  background: #2563eb;
+}

@@ -1,3 +1,31 @@
+/* allow flex children to shrink properly */
+.form-group {
+  min-width: 0;
+}
+
+/* prevent inputs from overflowing their container */
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ensure long email text doesn't break layout */
+input[type="email"],
+input[type="text"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* stack fields on small screens */
+@media (max-width: 700px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+
 .page {
   margin-top: 5px;   /* header height */
   padding: 24px 32px;

@@ -57,6 +57,9 @@
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+
+  min-width: 0;       /* allow shrink */
+  overflow: hidden;  /* stop overflow */
 }
 
 .metric-label {
@@ -64,6 +67,10 @@
   font-weight: 600;
   color: #6b7280;
   margin-bottom: 6px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .metric-value {
@@ -71,7 +78,12 @@
   font-weight: 700;
   color: #0f172a;
   margin: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+
 
 /* RULES */
 .rules-heading {
@@ -148,7 +160,13 @@
 @media (max-width: 768px) {
   .metrics-row {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .metric-card {
+    width: 100%;
+    max-width: 100%;
   }
 
   .footer-row {
@@ -161,3 +179,4 @@
     width: 100%;
   }
 }
+
