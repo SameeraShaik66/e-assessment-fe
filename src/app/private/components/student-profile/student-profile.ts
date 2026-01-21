@@ -22,7 +22,7 @@ export class StudentProfileComponent implements OnInit {
   resumeLastUpdated = signal<string>('');
   isEditMode = signal<boolean>(false);
 
-  colleges = [
+  colleges = signal<string[]>([
     'Massachusetts Institute of Technology',
     'Harvard University',
     'Stanford University',
@@ -31,9 +31,9 @@ export class StudentProfileComponent implements OnInit {
     'Princeton University',
     'Yale University',
     'Columbia University'
-  ];
+  ]);
 
-  branches = [
+  branches = signal<string[]>([
     'Computer Science',
     'Electrical Engineering',
     'Mechanical Engineering',
@@ -44,7 +44,7 @@ export class StudentProfileComponent implements OnInit {
     'Data Science',
     'Information Technology',
     'Software Engineering'
-  ];
+  ]);
 
   constructor(private fb: FormBuilder, private profileService: ProfileService, private auth: AuthService) {}
 
@@ -54,7 +54,7 @@ export class StudentProfileComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       mobileNumber: ['', [Validators.required]],
       college: ['', [Validators.required]],
-      branch: ['', [Validators.required]]
+      collegeBranch: ['', [Validators.required]]
     });
 
     // Fetch profile data on init
@@ -64,10 +64,18 @@ export class StudentProfileComponent implements OnInit {
   loadProfile(): void {
     this.profileService.getProfile().subscribe({
       next: (profile: StudentProfile) => {
+        // Add collegeName to colleges array if not present
+        if (profile.collegeName && !this.colleges().includes(profile.collegeName)) {
+          this.colleges.set([...this.colleges(), profile.collegeName]);
+        }
+        // Add branchName to branches array if not present
+        if (profile.branchName && !this.branches().includes(profile.branchName)) {
+          this.branches.set([...this.branches(), profile.branchName]);
+        }
         this.profileForm.patchValue({
           mobileNumber: profile.mobileNumber,
           college: profile.collegeName,
-          branch: profile.branchName
+          collegeBranch: profile.branchName
         });
         this.resumeLastUpdated.set(`Last updated: ${new Date(profile.resumeUpdatedAt).toLocaleDateString()}`);
       },
@@ -151,16 +159,22 @@ export class StudentProfileComponent implements OnInit {
 
   onSubmit(): void {
     if (this.profileForm.valid) {
-      const profileData: Partial<StudentProfile> = {
+      // Map form data to API expected format
+      const apiData: any = {
         mobileNumber: this.profileForm.value.mobileNumber,
         collegeName: this.profileForm.value.college,
-        branchName: this.profileForm.value.branch
+        collegeBranch: this.profileForm.value.collegeBranch,
+        resumeUrl: this.resumeFileName() || ''
       };
 
-      this.profileService.updateProfile(profileData).subscribe({
+      console.log('Sending profile data:', apiData);
+
+      this.profileService.updateProfile(apiData).subscribe({
         next: (updatedProfile: StudentProfile) => {
           this.isEditMode.set(false);
           this.resumeLastUpdated.set(`Last updated: ${new Date(updatedProfile.resumeUpdatedAt).toLocaleDateString()}`);
+          // Reload profile data to reflect changes
+          this.loadProfile();
           alert('Profile updated successfully!');
         },
         error: (error: any) => {

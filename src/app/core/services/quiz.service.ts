@@ -19,14 +19,14 @@ export class QuizService {
   constructor(private http: HttpClient) {}
  
   getQuizMetadata(quizId: number): Observable<QuizMetadataUI> {
-    const url = `${this.BASE_URL}/api/v1/quizzes/${quizId}/metadata`;
- 
-    return this.http.get<any>(url).pipe(
-      map(res => ({
-        title: res.title, // mapped from API
-        totalDurationMinutes: Math.floor(res.durationSeconds / 60),
-        totalQuestions: res.totalQuestions
-      }))
-    );
+    return this.http
+      .get<any>(`${this.base_Url}/v1/quizzes/${quizId}/metadata`)
+      .pipe(
+        map((res: any) => ({
+          title: res.title,
+          totalDurationMinutes: Math.floor(res.durationSeconds / 60),
+          totalQuestions: res.totalQuestions
+        }))
+      );
   }
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuizService } from '../../../core/services/quiz.service';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-start-assessment',
@@ -9,35 +10,25 @@ import { QuizService } from '../../../core/services/quiz.service';
 })
 export class StartAssessment implements OnInit {
 
-  examTitle = '';
+  quizTitle = '';
   totalDurationMinutes = 0;
   totalQuestions = 0;
   isAgreed = false;
+  quizId: number = 1;
 
-  private quizId!: number;
-
-  constructor(
-    private quizService: QuizService,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {}
+  constructor(private quizService: QuizService, private router: Router, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    const quizIdParam = this.route.snapshot.queryParamMap.get('quizId');
-
-    if (!quizIdParam) {
-      console.error('Quiz ID missing in route');
-      return;
-    }
-
-    this.quizId = Number(quizIdParam);
-    this.loadMetadata();
+    this.route.params.subscribe(params => {
+      this.quizId = params['id'] ? +params['id'] : 1;
+      this.loadMetadata();
+    });
   }
 
   loadMetadata(): void {
     this.quizService.getQuizMetadata(this.quizId).subscribe({
       next: (data) => {
-        this.examTitle = data.title;
+        this.quizTitle = data.title;
         this.totalDurationMinutes = data.totalDurationMinutes;
         this.totalQuestions = data.totalQuestions;
       },
@@ -52,8 +43,7 @@ export class StartAssessment implements OnInit {
   }
 
   onStartExam(): void {
-    this.router.navigate(['/private/attempt-assessment'], {
-      queryParams: { quizId: this.quizId }
-    });
+    console.log('Start Exam clicked');
+     this.router.navigate(['/private/attempt-assessment', this.quizId]);
   }
 }

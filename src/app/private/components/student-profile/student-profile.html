@@ -1,5 +1,4 @@
 <div class="page student-profile-page">
-  <!-- Page Header -->
   <header class="page-header">
     <div>
       <h1>Student Profile</h1>
@@ -9,7 +8,6 @@
       <button type="button" class="edit-btn" (click)="toggleEditMode()">Edit Profile</button>
     }
   </header>
-
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
     <!-- Profile Picture Section -->
     <section class="profile-section">
@@ -50,8 +48,6 @@
         />
       </div>
     </section>
-
-    <!-- Personal Information Section -->
     <section class="profile-section">
       <h2 class="section-title">Personal Information</h2>
       
@@ -111,8 +107,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Academic Details Section -->
     <section class="profile-section">
       <h2 class="section-title">Academic Details</h2>
       
@@ -130,7 +124,7 @@
             [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select college / university</option>
-            @for (college of colleges; track college) {
+            @for (college of colleges(); track college) {
               <option [value]="college">{{ college }}</option>
             }
           </select>
@@ -149,12 +143,12 @@
           </svg>
           <select
             id="branch"
-            formControlName="branch"
+            formControlName="collegeBranch"
             class="form-input"
             [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select branch / major</option>
-            @for (branch of branches; track branch) {
+            @for (branch of branches(); track branch) {
               <option [value]="branch">{{ branch }}</option>
             }
           </select>
@@ -207,8 +201,6 @@
         />
       </div>
     </section>
-
-    <!-- Submit Button -->
     @if (isEditMode()) {
       <div class="form-actions">
         <button type="submit" class="submit-btn">Save Changes</button>
