@@ -1,13 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-interface Exam {
-  title: string;
-  
-  date?: string;
-  time?: string;
-  completedDate?: string;
-}
+import { DashboardService } from '../../../services/dashboard.service';
 
 @Component({
   selector: 'app-dashboard-bottom',
@@ -15,33 +9,37 @@ interface Exam {
   imports: [CommonModule],
   templateUrl: './dashboard-bottom.html',
   styleUrls: ['./dashboard-bottom.scss']
-}) 
+})
 export class DashboardBottom {
+
+  private dashboardService = inject(DashboardService);
+  private dashboard = this.dashboardService.dashboardSignal;
+
   constructor(private router: Router) {}
-  upcomingExams: Exam[] = [
-    { title: 'Frontend Developer Assessment',date: 'Today', time: '4:00 PM' },
-    { title: 'Data Structures & Algorithms Challenge', date: 'Tomorrow', time: '11:00 AM' },
-    { title: 'UX/UI Design Principles Test', date: '25 Dec 2023', time: '2:00 PM' }
-  ];
 
-  recentExams: Exam[] = [
-    { title: 'Backend Engineering Quiz', completedDate: '18 Dec 2023' },
-    { title: 'Java Programming Fundamentals',completedDate: '15 Dec 2023' }
-  ];
+  upcomingExams = computed(
+    () => this.dashboard()?.upcomingQuizzes ?? []
+  );
 
-  startExam(exam: Exam) {
-    console.log("Starting exam:", exam);
-    this.router.navigate(['/exam/start', exam.title]);
+  recentExams = computed(
+    () => this.dashboard()?.recentAttempts ?? []
+  );
+
+  startExam(exam: any) {
+    this.router.navigate(['/private/start-assessment'], {
+      queryParams: { quizId: exam.id }
+    });
   }
 
-  viewDetails(exam: Exam) {
-    console.log("Viewing details for:", exam);
-    this.router.navigate(['/exam/details', exam.title]);
+  viewDetails(exam: any) {
+    this.router.navigate(['/private/exams'], {
+      queryParams: { quizId: exam.id }
+    });
   }
 
-  viewResults(exam: Exam) {
-    console.log("Viewing results:", exam);
-    this.router.navigate(['/exam/results', exam.title]);
+  viewResults(exam: any) {
+    this.router.navigate(['/private/my-results'], {
+      queryParams: { attemptId: exam.attemptId }
+    });
   }
 }
-

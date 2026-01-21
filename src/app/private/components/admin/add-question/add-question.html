@@ -1,0 +1,161 @@
+<div class="add-question-container">
+ <!-- STEPPER -->
+  <div class="stepper">
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/quiz-create')">
+      Basic Info
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/admin/sections-setup')">
+      Add Sections
+    </div>
+
+    <div class="step active">
+      Add Questions
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/extra-config')">
+      Extra Config Settings
+    </div>
+
+    <div class="step clickable"
+         (click)="navigateTo('/private/review-publish')">
+      Review & Publish
+    </div>
+  </div>
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Add Questions</h2>
+    <p>Add questions to your sections. Use the form below or import in bulk.</p>
+  </div>
+
+  <!-- ===============================
+       CARD 1: SELECT SECTION
+  ================================ -->
+  <p-card>
+    <label class="block-label">SELECT SECTION TO ADD QUESTIONS</label>
+
+    <div class="section-row">
+
+      <!-- Select Section -->
+      <div class="select-wrapper">
+        <p-select 
+        [options]="sections" 
+        [(ngModel)]="selectedSection" 
+        optionLabel="label"
+        placeholder="Select a Section"
+        class="full-width-select">
+        <!-- Selected value -->
+       <ng-template pTemplate="selectedItem">
+        {{ selectedSection.label }} ({{ selectedSection.questions.length }} questions added)
+       </ng-template>
+        <!-- Dropdown items -->
+        <ng-template let-item pTemplate="item">
+        {{ item.label }} ({{ item.questions.length }} questions added)
+       </ng-template>
+      </p-select>
+     </div>
+
+      <!-- Bulk Upload -->
+      <button
+        pButton
+        icon="pi pi-upload"
+        label="Bulk Upload"
+        class="bulk-btn"
+        [outlined]="true">
+      </button>
+    </div>
+  </p-card>
+
+
+
+  <!-- ===============================
+       CARD 2: QUESTION DETAILS
+  ================================ -->
+  <p-card>
+    <div class="details-header">
+      <div>
+        <strong>Question Details </strong>
+        <span class="mcq-pill">MCQ</span>
+      </div>
+
+      <span class="clear-link" (click)="clearForm()">
+        <i class="pi pi-trash"></i>
+        Clear</span>
+    </div>
+
+    <label class="block-label">Question Text</label>
+
+    <textarea
+      [(ngModel)]="questionText"
+      rows="4"
+      class="question-textarea"
+      placeholder="Type your question here...">
+    </textarea>
+
+    <!-- OPTIONS -->
+    <div class="options-grid">
+      @for (opt of options; track $index; let i=$index) {
+      <div class="option">
+        <!-- Label-->
+        <label class="option-label">
+          Option {{ 'ABCD'[i] }}
+        </label>
+        <!--Radio+Input-->
+        <div class="option-input-row">
+        <p-radioButton
+          name="correct"
+          [value]="i"
+          [(ngModel)]="correctIndex">
+        </p-radioButton>
+
+        <input
+          pInputText
+          [(ngModel)]="options[i]"
+          placeholder=" Enter Option {{ 'ABCD'[i] }}">
+      </div>
+      </div>
+    }
+    </div>
+    <!-- ERROR MESSAGE -->
+    @if (optionError) {
+      <div  class="error-text">
+        {{ optionError }}  
+      </div>
+    }
+    <!-- SAVE BUTTON -->
+    <button
+      pButton
+      icon="pi pi-plus"
+      label="Save & Add Another Question"
+      class="save-btn"
+      (click)="saveQuestion()">
+    </button>
+  </p-card>
+
+  <!-- ===============================
+       FOOTER
+  ================================ -->
+  <div class="footer">
+    <button
+      pButton
+      icon="pi pi-arrow-left"
+      label="Previous"
+      class="p-button-outlined"
+      (click)="goToSectionsSetup()">
+    </button>
+
+    <button
+      pButton
+      label="Next: Extra Config Settings"
+      icon="pi pi-arrow-right"
+      iconPos="right"
+      class="next-btn"
+      (click)="goToExamConfiguration()">
+    </button>
+  </div>
+
+</div>

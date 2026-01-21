@@ -65,7 +65,7 @@ export class SectionsSetup implements OnInit{
   }
 
   goAddQuestion() {
-    this.router.navigate(['/']);
+    this.router.navigate(['/admin/add-question']);
   }
   saveDraft() {
     localStorage.setItem('sections-draft', JSON.stringify(this.sections));
