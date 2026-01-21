@@ -1,25 +1,49 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
+import { DashboardService } from '../../../services/dashboard.service';
 import { CardModule } from 'primeng/card';
-import { ProgressBarModule } from 'primeng/progressbar';
-import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-top',
   standalone: true,
-  imports: [CardModule, ProgressBarModule],
+  imports: [CardModule],
   templateUrl: './dashboard-top.html',
   styleUrls: ['./dashboard-top.scss'],
 })
-export class DashboardTop {
-  userName = 'Ananya';
-  totalAttempts = 12;
-  bestPerformance= 95;
-  profilePercent = 75;
+export class DashboardTop implements OnInit {
 
-  constructor(private router: Router) {}
+  private dashboardService = inject(DashboardService);
+  private dashboard = this.dashboardService.dashboardSignal;
 
-  goProfile() {
-    this.router.navigate(['/profile']);
+  // USER NAME (FROM LOCAL STORAGE)
+  userName = '';
+
+  ngOnInit(): void {
+    this.loadUserFromLocalStorage();
   }
- }
 
+  private loadUserFromLocalStorage(): void {
+    try {
+      const userRaw = localStorage.getItem('user');
+      if (!userRaw) {
+        this.userName = 'User';
+        return;
+      }
+
+      const user = JSON.parse(userRaw);
+
+      // match backend auth response structure
+      this.userName = user.fullname || user.fullName || 'User';
+    } catch (err) {
+      console.error('Failed to read user from localStorage', err);
+      this.userName = 'User';
+    }
+  }
+
+  totalAttempts = computed(
+    () => this.dashboard()?.stats.totalAttempts ?? 0
+  );
+
+  bestPerformance = computed(
+    () => this.dashboard()?.stats.bestPerformance ?? '0%'
+  );
+}

@@ -1,5 +1,19 @@
 .page-content {
   margin-left: 0;
-  padding:20px 40px;
+  padding: 20px 40px;
   background: #f8f9fb;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .page-content {
+    padding: 20px 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 16px;
+  }
 }
