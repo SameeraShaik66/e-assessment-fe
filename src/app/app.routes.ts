@@ -58,13 +58,46 @@ export const routes: Routes = [
     component: SidebarComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: Dashboard },
-      { path: 'exams', component: AllExams },
-      { path: 'my-results', component: MyResultsComponent },
-      { path: 'profile', component: StudentProfileComponent },
-      { path: 'help-support', component: HelpSupportComponent },
-      { path: 'exam-settings', component: ExamSettingsComponent }
+      { 
+        path: 'my-results',
+        component: MyResultsComponent 
+      },
+      {
+        path: 'exams',
+        component: AllExams
+      },
+      {
+        path: 'start-assessment',
+        component: StartAssessment
+      },
+      {
+        path: 'attempt-assessment',
+        component: AttemptAssessment
+      },
+      {
+        path: 'end-assessment',
+        component: EndAssessment
+      },
+      {
+        path: 'exam-settings',
+        component: ExamSettingsComponent
+      },
+      {
+        path: 'quiz-create',
+        component: QuizCreateComponent
+      },
+      {
+        path: 'exam-configuration',
+        component: ExamConfigurationComponent
+      },
+      {
+        path: 'publish',
+        component: PublishExamComponent
+      },
+      {
+        path: 'dashboard',
+        component: Dashboard
+      }
     ]
   },
 

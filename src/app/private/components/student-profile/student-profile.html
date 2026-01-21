@@ -2,9 +2,12 @@
   <!-- Page Header -->
   <header class="page-header">
     <div>
-      <h1>Edit Profile</h1>
-      <p class="subtitle">Update your personal information and documents to keep your profile current.</p>
+      <h1>Student Profile</h1>
+      <p class="subtitle">View and update your personal information and documents.</p>
     </div>
+    @if (!isEditMode()) {
+      <button type="button" class="edit-btn" (click)="toggleEditMode()">Edit Profile</button>
+    }
   </header>
 
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
@@ -65,6 +68,7 @@
             formControlName="fullName"
             placeholder="Enter your full name"
             class="form-input"
+            [disabled]="!isEditMode()"
           />
         </div>
       </div>
@@ -82,6 +86,7 @@
             formControlName="email"
             placeholder="Enter your email"
             class="form-input"
+            [disabled]="!isEditMode()"
           />
           @if (profileForm.get('email')?.value && profileForm.get('email')?.valid) {
             <span class="verified-badge">Verified</span>
@@ -101,6 +106,7 @@
             formControlName="mobileNumber"
             placeholder="Enter your mobile number"
             class="form-input"
+            [disabled]="!isEditMode()"
           />
         </div>
       </div>
@@ -121,6 +127,7 @@
             id="college"
             formControlName="college"
             class="form-input"
+            [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select college / university</option>
             @for (college of colleges; track college) {
@@ -144,6 +151,7 @@
             id="branch"
             formControlName="branch"
             class="form-input"
+            [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select branch / major</option>
             @for (branch of branches; track branch) {
@@ -201,9 +209,11 @@
     </section>
 
     <!-- Submit Button -->
-    <div class="form-actions">
-      <button type="submit" class="submit-btn">Save Changes</button>
-    </div>
+    @if (isEditMode()) {
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">Save Changes</button>
+      </div>
+    }
   </form>
 </div>
 
