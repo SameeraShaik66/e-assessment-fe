@@ -24,6 +24,12 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/exams/exams.component')
             .then(m => m.AdminExamsComponent)
       },
+      {
+  path: 'profile',
+  loadComponent: () =>
+    import('./pages/profile/profile.component')
+      .then(m => m.AdminProfileComponent)
+},
 
       {
         path: 'settings',
@@ -46,4 +52,10 @@ export const ADMIN_ROUTES: Routes = [
           import('./sections-setup/sections-setup')
             .then(m => m.SectionsSetup)
       },
+     {
+    path: 'add-question',
+        loadComponent: () =>
+          import('./add-question/add-question')
+            .then(m => m.AddQuestion)
+   }
 ];

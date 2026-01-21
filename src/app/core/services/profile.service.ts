@@ -20,12 +20,13 @@ export class ProfileService {
   constructor(private http: HttpClient) {}
 
   getProfile(): Observable<StudentProfile> {
-    const url = `${this.BASE_URL}v1/quiz/profile`;
+    const url = `${this.BASE_URL}v1/users/profile`;
     return this.http.get<StudentProfile>(url);
   }
 
   updateProfile(profileData: Partial<StudentProfile>): Observable<StudentProfile> {
-    const url = `${this.BASE_URL}v1/quiz/profile`;
+    const url = `${this.BASE_URL}v1/users/profile`;
     return this.http.put<StudentProfile>(url, profileData);
   }
 }
+

@@ -8,6 +8,7 @@ import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
 import { SelectModule } from 'primeng/select';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { QuizService, QuizSearchResponse } from '../../../core/services/quiz.service';
 
 type ExamStatus = 'live' | 'upcoming' | 'closed';
@@ -31,7 +32,7 @@ interface ExamCard {
 
 @Component({
   selector: 'app-all-exams',
-  imports: [RouterModule, FormsModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, TagModule, SelectModule],
+  imports: [RouterModule, FormsModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, TagModule, SelectModule, PaginatorModule],
   templateUrl: './all-exams.html',
   styleUrl: './all-exams.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,14 +45,14 @@ export class AllExams implements OnInit {
   protected readonly loading = signal(false);
 
   // filters
-  protected readonly searchTerm = signal('');
   protected readonly statusFilter = signal<StatusFilter>('all');
   protected readonly sort = signal<SortOption>('newest');
+  protected readonly search = signal('');
 
   // pagination
-  protected readonly page = signal(1);
-  protected readonly pageSize = signal(10);
-  protected readonly pageSizeOptions = [10, 25, 50];
+  protected readonly first = signal(0);
+  protected readonly rows = signal(10);
+  protected readonly pageSizeOptions = [10, 20, 30];
 
   protected readonly statusOptions = [
     { key: 'all', label: 'All' },
@@ -68,19 +69,14 @@ export class AllExams implements OnInit {
 
   // filtered + sorted
   protected readonly filteredExams = computed(() => {
-    const term = this.searchTerm().trim().toLowerCase();
     const status = this.statusFilter();
     const sortOption = this.sort();
+    const searchTerm = this.search().toLowerCase();
 
     const filtered = this.exams().filter(exam => {
       const matchesStatus = status === 'all' || exam.status === status;
-      const matchesTerm =
-        !term ||
-        exam.title.toLowerCase().includes(term) ||
-        exam.company.toLowerCase().includes(term) ||
-        exam.roleType.toLowerCase().includes(term);
-
-      return matchesStatus && matchesTerm;
+      const matchesSearch = !searchTerm || exam.title.toLowerCase().includes(searchTerm);
+      return matchesStatus && matchesSearch;
     });
 
     return [...filtered].sort((a, b) => {
@@ -92,14 +88,11 @@ export class AllExams implements OnInit {
 
   // pagination
   protected readonly pagedExams = computed(() => {
-    const start = (this.page() - 1) * this.pageSize();
-    return this.filteredExams().slice(start, start + this.pageSize());
+    const start = this.first();
+    return this.filteredExams().slice(start, start + this.rows());
   });
 
   protected readonly totalCount = computed(() => this.filteredExams().length);
-  protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.totalCount() / this.pageSize()))
-  );
 
   ngOnInit(): void {
     this.loadExams();
@@ -135,7 +128,11 @@ export class AllExams implements OnInit {
     if (now < effectiveFrom) {
       status = 'upcoming';
       startsAt = `Starts ${effectiveFrom.toLocaleDateString()}`;
-      ctaLabel = 'Attempt (Upcoming)';
+      const day = effectiveFrom.getDate().toString().padStart(2, '0');
+      const month = (effectiveFrom.getMonth() + 1).toString().padStart(2, '0');
+      const year = effectiveFrom.getFullYear();
+      const formattedDate = `${day}/${month}/${year}`;
+      ctaLabel = `Attempt (Starts:${formattedDate})`;
       ctaDisabled = true;
     } else if (now <= expiresAt) {
       status = 'live';
@@ -162,37 +159,29 @@ export class AllExams implements OnInit {
     };
   }
 
-  // handlers
-  protected onSearch(event: Event): void {
-    this.searchTerm.set((event.target as HTMLInputElement).value ?? '');
-    this.page.set(1);
-  }
-
   protected setStatusFilter(value: StatusFilter): void {
     this.statusFilter.set(value);
-    this.page.set(1);
+    this.first.set(0);
   }
 
   protected setSort(value: SortOption): void {
     this.sort.set(value);
-    this.page.set(1);
+    this.first.set(0);
+  }
+
+  protected setSearch(value: string): void {
+    this.search.set(value);
+    this.first.set(0);
   }
 
   protected onPageSizeChange(value: number): void {
-    this.pageSize.set(Number(value));
-    this.page.set(1);
+    this.rows.set(Number(value));
+    this.first.set(0);
   }
 
-  protected goToPage(p: number): void {
-    this.page.set(Math.min(Math.max(p, 1), this.pageCount()));
-  }
-
-  protected pageNumbers(): number[] {
-    return Array.from({ length: this.pageCount() }, (_, i) => i + 1);
-  }
-
-  protected endIndex(): number {
-    return Math.min(this.page() * this.pageSize(), this.totalCount());
+  protected onPageChange(event: PaginatorState): void {
+    this.first.set(event.first ?? 0);
+    this.rows.set(event.rows ?? 10);
   }
 
   protected statusLabel(status: ExamStatus): string {
