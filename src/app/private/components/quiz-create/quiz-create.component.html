@@ -1,71 +1,58 @@
 <div class="create-exam-container">
 
-  <!-- LEFT SIDE -->
-  <div class="wizard-box">
-
-    <!-- WIZARD HEADER -->
-    <div class="wizard-header">
-
-      <div class="wizard-icon">
-        <span class="pi pi-file"></span>
-      </div>
-
-      <div class="wizard-text">
-        <h3 class="wizard-title">Create Exam</h3>
-        <span class="wizard-sub">Wizard</span>
-      </div>
-
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- WIZARD STEPS -->
-  <ul class="wizard-steps">
-
-  <li class="active">
-    <span class="step-icon pi pi-file-edit"></span>
-    Basic Info
-  </li>
-
-  <li>
-    <span class="step-icon pi pi-clone"></span>
-    Add Sections
-  </li>
-
-  <li>
-    <span class="step-icon pi pi-question-circle"></span>
-    Add Questions
-  </li>
-
-  <li>
-    <span class="step-icon pi pi-cog"></span>
-    Extra Config Settings
-  </li>
-
-  <li>
-    <span class="step-icon pi pi-check-circle"></span>
-    Review & Publish
-  </li>
-
-</ul>
-  </div>
-
-
-  <!-- RIGHT SIDE -->
   <div class="exam-content">
 
     <div class="page-header">
       <h1 class="page-title">Create a New Exam</h1>
-      <p class="page-step">Step 1 — Basic Information</p>
+      <p class="page-step">
+        Provide basic information required to create an exam.
+      </p>
     </div>
 
+    <!-- HORIZONTAL STEPPER -->
+    <div class="stepper">
 
-    <!-- MAIN EXAM CARD -->
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/quiz-create')"
+        (click)="navigateTo('/private/quiz-create')">
+        Basic Info
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/add-sections')"
+        (click)="navigateTo('/private/add-sections')">
+        Add Sections
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/add-questions')"
+        (click)="navigateTo('/private/add-questions')">
+        Add Questions
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/exam-configuration')"
+        (click)="navigateTo('/private/exam-configuration')">
+        Extra Config Settings
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/publish')"
+        (click)="navigateTo('/private/publish')">
+        Publish
+      </div>
+
+    </div>
+
     <div class="exam-box">
 
       <h2 class="section-header">Exam Details</h2>
       <div class="divider"></div>
-
 
       <!-- Exam Title -->
       <div class="form-group">
@@ -78,7 +65,6 @@
           [ngModel]="examTitle()"
           (ngModelChange)="examTitle.set($event)" />
       </div>
-
 
       <!-- Exam Description -->
       <div class="form-group">
@@ -93,7 +79,6 @@
           (ngModelChange)="examDescription.set($event)">
         </textarea>
       </div>
-
 
       <!-- CATEGORY / DIFFICULTY / GRADING -->
       <div class="grid-3">
@@ -140,8 +125,6 @@
 
       </div>
 
-
-      <!-- CONFIGURATION -->
       <h2 class="section-header">Exam Configuration</h2>
       <div class="divider"></div>
 
@@ -164,7 +147,6 @@
           <small class="hint">Example: 90 Minutes</small>
         </div>
 
-
         <div class="form-group">
           <label>Total Marks <span class="req">*</span></label>
 
@@ -184,8 +166,6 @@
 
       </div>
 
-
-      <!-- DATES -->
       <div class="grid-2">
 
         <div class="form-group">
@@ -202,9 +182,10 @@
             </p-datePicker>
           </div>
 
-          <small class="hint">When candidates can start taking this exam.</small>
+          <small class="hint">
+            When candidates can start taking this exam.
+          </small>
         </div>
-
 
         <div class="form-group">
           <label>Expires At</label>
@@ -220,16 +201,15 @@
             </p-datePicker>
           </div>
 
-          <small class="hint">Deadline for starting the exam.</small>
+          <small class="hint">
+            Deadline for starting the exam.
+          </small>
         </div>
 
       </div>
 
-
       <div class="divider"></div>
 
-
-      <!-- ACTION BUTTONS -->
       <div class="action-bar">
         <p-button label="Cancel" severity="secondary"></p-button>
 

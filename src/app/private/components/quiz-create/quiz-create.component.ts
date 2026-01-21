@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
@@ -10,6 +11,8 @@ import { Button } from 'primeng/button';
 
 import { QuizService } from '../../services/quiz.service';
 import { QuizCreateRequest } from '../../models/quiz.model';
+
+const STORAGE_KEY = 'create-exam';
 
 @Component({
   selector: 'app-quiz-create',
@@ -28,6 +31,26 @@ import { QuizCreateRequest } from '../../models/quiz.model';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class QuizCreateComponent {
+
+  constructor(
+    private quizService: QuizService,
+    private router: Router
+  ) {
+    this.restoreFromLocalStorage();
+    this.syncToLocalStorage();
+  }
+
+
+  currentRoute = signal(this.router.url);
+
+  navigateTo(path: string): void {
+    this.router.navigateByUrl(path);
+  }
+
+  isActive(path: string): boolean {
+    return this.currentRoute().includes(path);
+  }
+
 
   examTitle = signal<string>('');
   examDescription = signal<string>('');
@@ -61,38 +84,66 @@ export class QuizCreateComponent {
   ];
 
 
-  constructor(private quizService: QuizService) {}
+  private saveToLocalStorage(data: QuizCreateRequest): void {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  private restoreFromLocalStorage(): void {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return;
+
+    const data: Partial<QuizCreateRequest> = JSON.parse(stored);
+
+    this.examTitle.set(data.title ?? '');
+    this.examDescription.set(data.description ?? '');
+
+    this.category.set(data.category ?? null);
+    this.difficulty.set(data.difficulty ?? 'intermediate');
+    this.gradingMode.set(data.gradingMode ?? 'auto');
+
+    this.duration.set(data.duration ?? null);
+    this.totalMarks.set(data.totalMarks ?? null);
+
+    this.effectiveFrom.set(
+      data.effectiveFrom ? new Date(data.effectiveFrom) : null
+    );
+    this.expiresAt.set(
+      data.expiresAt ? new Date(data.expiresAt) : null
+    );
+  }
+
+
+  private syncToLocalStorage(): void {
+    effect(() => {
+      const payload = this.buildRequest();
+      this.saveToLocalStorage(payload);
+    });
+  }
+
 
   private buildRequest(): QuizCreateRequest {
-
     return {
       title: this.examTitle(),
       description: this.examDescription(),
-
       category: this.category(),
       difficulty: this.difficulty(),
       gradingMode: this.gradingMode(),
-
       duration: this.duration(),
       totalMarks: this.totalMarks(),
-
       effectiveFrom: this.effectiveFrom(),
       expiresAt: this.expiresAt(),
-
       status: 'Draft'
     };
   }
 
-  saveDraft() {
-    const payload = this.buildRequest();
-    console.log('Saving Draft...', payload);
 
+  saveDraft(): void {
+    const payload = this.buildRequest();
+    this.saveToLocalStorage(payload);
     this.quizService.saveDraft(payload);
   }
 
-  goToSections() {
-    console.log('➡ Navigate to Step 2 — Add Sections');
-
+  goToSections(): void {
+    this.router.navigate(['/private/add-sections']);
   }
-
 }
