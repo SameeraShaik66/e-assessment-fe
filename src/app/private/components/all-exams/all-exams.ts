@@ -104,8 +104,8 @@ export class AllExams implements OnInit {
       .searchQuizzes()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: data => {
-          this.exams.set(data.map(q => this.mapQuizToExamCard(q)));
+        next: (data: QuizSearchResponse[]) => {
+          this.exams.set(data.map((q: QuizSearchResponse) => this.mapQuizToExamCard(q)));
           this.loading.set(false);
         },
         error: () => {
