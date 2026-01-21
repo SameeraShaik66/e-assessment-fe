@@ -9,7 +9,6 @@
       </div>
     </div>
     <p-table
-      #dt2
       [value]="pagedExams()"
       [loading]="loading()"
       [paginator]="false"
@@ -27,7 +26,7 @@
           <th>
             <p-iconfield>
               <p-inputicon class="pi pi-search" />
-              <input pInputText type="text" (input)="dt2.filterGlobal($event.target.value, 'contains')" placeholder="Search exam" />
+              <input pInputText type="text" [value]="search()" (input)="setSearch($event.target.value)" placeholder="Search exam" />
             </p-iconfield>
           </th>
           <th></th>
