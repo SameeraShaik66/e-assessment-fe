@@ -43,11 +43,18 @@ export const routes: Routes = [
   { path: 'reset-password', component: ResetPassword },
 
   /* -------- PUBLIC ASSESSMENT (NO SIDEBAR) -------- */
-  { path: 'private/start-assessment', component: StartAssessment },
-  { path: 'private/start-assessment/:id', component: StartAssessment },
-  { path: 'private/attempt-assessment', component: AttemptAssessment },
-  { path: 'private/attempt-assessment/:id', component: AttemptAssessment },
-  { path: 'private/end-assessment', component: EndAssessment },
+{
+  path: 'private',
+  children: [
+    { path: 'start-assessment', component: StartAssessment },
+    { path: 'start-assessment/:id', component: StartAssessment },
+
+    { path: 'attempt-assessment', component: AttemptAssessment },
+    { path: 'attempt-assessment/:id', component: AttemptAssessment },
+
+    { path: 'end-assessment', component: EndAssessment }
+  ]
+},
 
   /* -------- ADMIN ROUTES -------- */
   {
@@ -72,18 +79,7 @@ export const routes: Routes = [
         path: 'exams',
         component: AllExams
       },
-      {
-        path: 'start-assessment/:id',
-        component: StartAssessment
-      },
-      {
-        path: 'attempt-assessment/:id',
-        component: AttemptAssessment
-      },
-      {
-        path: 'end-assessment',
-        component: EndAssessment
-      },
+     
       {
         path: 'exam-settings',
         component: ExamSettingsComponent
