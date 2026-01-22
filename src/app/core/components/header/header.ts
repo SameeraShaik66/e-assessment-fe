@@ -1,55 +1,77 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { BadgeModule } from 'primeng/badge';
-import { AvatarModule } from 'primeng/avatar';
-import { InputTextModule } from 'primeng/inputtext';
-import { Ripple } from 'primeng/ripple';
-import { MenuItem } from 'primeng/api';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
+
 import { Menubar } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
-import { Router } from '@angular/router';
-import { inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { MenuItem } from 'primeng/api';
+
+import { AuthService } from '../../services/auth.services';
 
 @Component({
   selector: 'app-header',
-  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, ButtonModule,RouterModule],
+  standalone: true,
+  imports: [
+    CommonModule,
+    Menubar,
+    ButtonModule,
+    RouterModule
+  ],
   templateUrl: './header.html',
-  styleUrl: './header.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './header.scss'
 })
 export class Header {
-  private readonly router = inject(Router);
 
-  protected readonly items = signal<MenuItem[]>([
-    {
-      label: 'Home',
-      icon: 'pi pi-home',
-      command: () => this.router.navigate(['/'])
-    },
-    {
-      label: 'Assessments',
-      icon: 'pi pi-clipboard',
-      badge: '3',
-      items: [
-        {
-          label: 'Start Assessment',
-          icon: 'pi pi-play',
-          command: () => this.router.navigate(['/private/start-assessment'])
-        },
-        {
-          label: 'Attempt Assessment',
-          icon: 'pi pi-pencil',
-          command: () => this.router.navigate(['/private/attempt-assessment'])
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'End Assessment',
-          icon: 'pi pi-check',
-          command: () => this.router.navigate(['/private/end-assessment'])
-        },
-      ],
-    },
-  ]);
+  isLoggedIn = false;
+  items: MenuItem[] = [];
+
+  constructor(
+    private auth: AuthService,
+    private router: Router
+  ) {
+    this.auth.authState$().subscribe(isAuth => {
+      this.isLoggedIn = isAuth;
+      this.buildMenu();
+    });
+
+    this.buildMenu(); // initial render
+  }
+
+  private buildMenu() {
+    this.items = [
+      {
+        label: 'Home',
+        icon: 'pi pi-home',
+        command: () => this.router.navigate(['/home'])
+      },
+      this.isLoggedIn
+        ? {
+            label: 'Assessments',
+            icon: 'pi pi-clipboard',
+            items: [
+              {
+                label: 'Start Assessment',
+                command: () => this.router.navigate(['/private/start-assessment'])
+              },
+              {
+                label: 'Attempt Assessment',
+                command: () => this.router.navigate(['/private/attempt-assessment'])
+              },
+              {
+                label: 'End Assessment',
+                command: () => this.router.navigate(['/private/end-assessment'])
+              }
+            ]
+          }
+        : {
+            label: 'Assessments',
+            icon: 'pi pi-clipboard',
+            command: () => this.router.navigate(['/login'])
+          }
+    ];
+  }
+
+  logout() {
+    this.auth.logout().subscribe();
+  }
 }

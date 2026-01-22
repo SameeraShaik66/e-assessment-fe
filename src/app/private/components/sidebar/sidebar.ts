@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.services'; 
 
 @Component({
   selector: 'app-sidebar',
@@ -8,11 +9,16 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
   templateUrl: './sidebar.html',
   styleUrls: ['./sidebar.scss']
 })
-export class SidebarComponent {
-  constructor(private router: Router) {}
-    logout() {
-           localStorage.removeItem('authToken');  
-           localStorage.removeItem('user');      
-          this.router.navigate(['/']);    
-    }        
+export class SidebarComponent implements OnInit {
+  constructor(private router: Router, private auth: AuthService) {}
+
+  ngOnInit() {
+    if (!this.auth.isAuthenticated()) {
+      this.router.navigate(['/login']);
+    }
   }
+
+  logout() {
+  this.auth.logout().subscribe();
+}
+}

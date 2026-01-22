@@ -1,20 +1,35 @@
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { AuthService, RegisterPayload } from '../../../services/auth.services';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './signup.html',
   styleUrls: ['./signup.scss'],
 })
 export class Signup {
+
+  fullName = '';
+  email = '';
+  mobileNumber = '';
+  collegeName = '';
+  collegeBranch = '';
+  password = '';
+
   showPassword = false;
 
   profileFile: File | null = null;
   resumeFile: File | null = null;
 
-  constructor(private router: Router) {}
+  constructor(
+    private auth: AuthService,
+    private router: Router
+  ) {}
 
   togglePassword() {
     this.showPassword = !this.showPassword;
@@ -22,20 +37,44 @@ export class Signup {
 
   onProfileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
+    if (input.files?.length) {
       this.profileFile = input.files[0];
     }
   }
 
   onResumeSelected(event: Event) {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
+    if (input.files?.length) {
       this.resumeFile = input.files[0];
     }
   }
 
   createAccount() {
-    this.router.navigate(['/login']);
+    if (!this.fullName || !this.email || !this.password || !this.mobileNumber) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    const payload: RegisterPayload = {
+      fullName: this.fullName,
+      email: this.email,
+      password: this.password,
+      mobileNumber: this.mobileNumber,
+      collegeName: this.collegeName || null,
+      collegeBranch: this.collegeBranch || null,
+      profilePictureUrl: null,
+      resumeUrl: null
+    };
+
+    this.auth.register(payload).subscribe({
+      next: () => {
+        alert('Registration successful. Please login.');
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        alert(err?.error?.message || 'Registration failed');
+      }
+    });
   }
 
   goToLogin() {

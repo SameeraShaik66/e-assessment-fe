@@ -1,11 +1,18 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { STATIC_ACCESS_TOKEN } from '../constants/auth.constants';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.services';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const authService = inject(AuthService);
+  const token = authService.getAccessToken();
+
+  if (!token || req.url.includes('/auth/')) {
+    return next(req);
+  }
 
   const authReq = req.clone({
     setHeaders: {
-      Authorization: `Bearer ${STATIC_ACCESS_TOKEN}`
+      Authorization: `Bearer ${token}`
     }
   });
 
