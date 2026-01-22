@@ -1,7 +1,7 @@
 <div class="auth-page">
   <div class="auth-container">
 
-    <!-- LEFT SIDE -->
+    <!-- LEFT -->
     <div class="auth-left">
       <img src="/images/signup.png" alt="Students" />
       <h2>Your Future Starts Here.</h2>
@@ -11,65 +11,42 @@
       </p>
     </div>
 
-    <!-- RIGHT SIDE -->
+    <!-- RIGHT -->
     <div class="auth-right">
       <h1>Create Student Account</h1>
 
-      <!-- FULL NAME -->
       <label>Full Name</label>
-      <input
-        type="text"
-        placeholder="Enter your full name"
-        [(ngModel)]="fullName"
-        name="fullName"
-      />
+      <input type="text" [(ngModel)]="fullName" placeholder="Enter your full name" />
 
-      <!-- EMAIL + MOBILE -->
       <div class="form-row">
         <div>
           <label>Email Address</label>
-          <input
-            type="email"
-            placeholder="you@example.com"
-            [(ngModel)]="email"
-            name="email"
-          />
+          <input type="email" [(ngModel)]="email" placeholder="you@example.com" />
         </div>
 
         <div>
           <label>Mobile Number</label>
-          <input
-            type="tel"
-            placeholder="Enter your mobile number"
-            [(ngModel)]="mobileNumber"
-            name="mobileNumber"
-          />
+          <input type="tel" [(ngModel)]="mobileNumber" placeholder="Enter your mobile number" />
         </div>
       </div>
 
-      <!-- COLLEGE NAME -->
       <label>College Name</label>
-      <input
-        type="text"
-        placeholder="Enter your college name"
-        [(ngModel)]="collegeName"
-        name="collegeName"
-      />
+      <input type="text" [(ngModel)]="collegeName" placeholder="Enter your college name" />
 
-      <!-- BRANCH + PASSWORD -->
       <div class="form-row">
 
         <!-- BRANCH -->
         <div>
           <label>Branch / Department</label>
-          <select [(ngModel)]="collegeBranch" name="collegeBranch">
-            <option value="">Select Branch</option>
-            <option>Computer Science</option>
-            <option>Electronics</option>
-            <option>Mechanical</option>
-            <option>Electrical</option>
-            <option>Civil</option>
-            <option>Information Technology</option>
+          <select [(ngModel)]="collegeBranch">
+            <option value="">Select branch</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ECE">Electronics computer engineering</option>
+            <option value="IT">Information Technology</option>
+            <option value="CE">Civil engineering</option>
+            <option value="EEE">Electrical Electronics engineering</option>
+
+            <option value="ME">Mechanical engineering</option>
           </select>
         </div>
 
@@ -80,64 +57,54 @@
             [type]="showPassword ? 'text' : 'password'"
             [(ngModel)]="password"
             placeholder="Enter a strong password"
-            [(ngModel)]="password"
-            name="password"
           />
           <img
             class="eye-icon"
             [src]="showPassword ? '/images/eye-open.png' : '/images/eye-closed.png'"
-            alt="toggle"
             (click)="togglePassword()"
           />
         </div>
       </div>
 
-      <!-- FILE UPLOADS -->
+      <!-- UPLOADS -->
       <div class="upload-row">
 
-        <!-- Profile Picture -->
+        <!-- PROFILE -->
         <div class="profile-upload" (click)="profileInput.click()">
           <span>Profile Picture <b>(Optional)</b></span>
-
           <div class="profile-circle">
-            <img src="/images/add-photo.png" alt="camera" />
+            <img src="/images/add-photo.png" />
           </div>
-
           <input
             #profileInput
             type="file"
-            accept="image/*"
             hidden
+            accept="image/*"
             (change)="onProfileSelected($event)"
           />
         </div>
 
-        <!-- Resume Upload -->
+        <!-- RESUME -->
         <div (click)="resumeInput.click()">
           <span>Upload Resume <b>(Optional)</b></span>
-
           <div class="resume-upload">
-            <img src="/images/upload.png" alt="upload" />
+            <img src="/images/upload.png" />
             <p>Drag & drop or <span>browse files</span></p>
             <small>PDF, DOCX up to 5MB</small>
           </div>
-
           <input
             #resumeInput
             type="file"
-            accept=".pdf,.doc,.docx"
             hidden
+            accept=".pdf,.doc,.docx"
             (change)="onResumeSelected($event)"
           />
         </div>
-
       </div>
 
-      <!-- BUTTON + LOGIN -->
+      <!-- ACTIONS -->
       <div class="login-btn-container">
-        <button class="primary-btn" (click)="createAccount()">
-          Create Account
-        </button>
+        <button class="primary-btn" (click)="createAccount()">Create Account</button>
 
         <p class="bottom-text">
           Already registered?
@@ -146,6 +113,5 @@
       </div>
 
     </div>
-
   </div>
 </div>
