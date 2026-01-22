@@ -15,7 +15,7 @@ export interface StudentProfile {
 })
 export class ProfileService {
 
-  private readonly BASE_URL = "http://localhost:8080/api/";
+  private readonly BASE_URL = "https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/";
 
   constructor(private http: HttpClient) {}
 

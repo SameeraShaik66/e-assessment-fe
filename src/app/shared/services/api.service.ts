@@ -8,7 +8,7 @@ import { Injectable, inject } from '@angular/core';
 export class ApiService {
 
   private http = inject(HttpClient);
-  public baseUrl = "http://localhost:8080/api"
+  public baseUrl = "https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1"
 
   get<T>(url: string) {
     return this.http.get<T>(`${this.baseUrl}${url}`);

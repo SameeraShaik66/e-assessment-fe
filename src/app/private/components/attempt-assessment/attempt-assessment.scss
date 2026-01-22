@@ -618,3 +618,100 @@ html, body, app-root {
   height: 100%;
 }
 
+.numeric-area input {
+  width: 220px;
+  height: 42px;
+
+  font-size: 16px;
+  text-align: center;
+
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1; /* soft gray */
+  outline: none;
+}
+
+/* Focus state */
+.numeric-area input:focus {
+  border-color: #2563eb; /* blue */
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Remove number arrows */
+.numeric-area input::-webkit-inner-spin-button,
+.numeric-area input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.numeric-area input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.tf-options {
+  display: flex;
+  gap: 2rem;
+}
+
+.tf-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.section-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 👈 pushes arrow to right */
+  padding: 14px 16px;
+  margin-bottom: 10px;           /* 👈 spacing between sections */
+  cursor: pointer;
+ 
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+}
+ 
+/* LEFT CONTENT */
+.section-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+ 
+/* TITLE */
+.section-name {
+  font-size: 16px;
+  margin: 0;
+}
+ 
+/* META */
+.section-meta {
+  font-size: 13px;
+  color: #6b7280; /* muted gray */
+  margin: 0;
+}
+ 
+/* RIGHT ICON */
+.section-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 24px;
+}
+ 
+/* ACTIVE STATE */
+.section-item.active {
+  background-color: #e3f2fd;
+  border-left-color: #1976d2;
+}
+ 
+/* ACTIVE TEXT */
+.section-item.active .section-name {
+  font-weight: 600;
+}
+ 
+/* NO HOVER EFFECT */
+.section-item:not(.active):hover {
+  background-color: transparent;
+}
+ 

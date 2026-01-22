@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import {
+  RouterOutlet,
+  Router,
+  NavigationEnd,
+  ActivatedRoute
+} from '@angular/router';
 import { Header } from '@core/components/header/header';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
@@ -23,7 +28,8 @@ export class AppComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private auth: AuthService
+    private auth: AuthService,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -38,8 +44,16 @@ export class AppComponent implements OnInit {
     /* ✅ 2. Existing header visibility logic */
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
-        this.showHeader = !event.urlAfterRedirects.startsWith('/admin');
+      .subscribe(() => {
+        let route = this.activatedRoute.firstChild;
+ 
+        // Traverse to deepest child route
+        while (route?.firstChild) {
+          route = route.firstChild;
+        }
+ 
+        const hideHeader = route?.snapshot.data?.['hideHeader'] ?? false;
+        this.showHeader = !hideHeader;
       });
   }
 }

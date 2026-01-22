@@ -27,27 +27,7 @@ export class Header {
       icon: 'pi pi-home',
       command: () => this.router.navigate(['/'])
     },
-    {
-      label: 'Assessments',
-      icon: 'pi pi-clipboard',
-      items: [
-        {
-          label: 'Start Assessment',
-          command: () =>
-            this.router.navigate(['/private/start-assessment'])
-        },
-        {
-          label: 'Attempt Assessment',
-          command: () =>
-            this.router.navigate(['/private/attempt-assessment'])
-        },
-        {
-          label: 'End Assessment',
-          command: () =>
-            this.router.navigate(['/private/end-assessment'])
-        }
-      ]
-    }
+    
   ];
 
   constructor(private auth: AuthService, private router: Router) {

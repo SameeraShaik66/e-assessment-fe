@@ -2,7 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
  
+
+
+
 export interface QuizMetadataUI {
+  durationSeconds: number;
   title: string;
   totalDurationMinutes: number;
   totalQuestions: number;
@@ -26,16 +30,19 @@ export interface QuizSearchResponse {
   expiresAt: string;
 }
  interface QuizSearchApiResponse {
+  durationSeconds: any;
+  title: any;
+  totalQuestions: any;
   data: QuizSearchResponse[];
 }
 @Injectable({
   providedIn: 'root'
 })
 export class QuizService {
- 
-  private readonly BASE_URL =
-    'http://localhost:8080/api/v1';
- 
+
+private readonly BASE_URL =
+    'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1';
+
   constructor(private http: HttpClient) {}
  
   getQuizMetadata(quizId: number): Observable<QuizMetadataUI> {
@@ -43,12 +50,14 @@ export class QuizService {
       .get<any>(`${this.BASE_URL}/quizzes/${quizId}/metadata`)
       .pipe(
         map((res: any) => ({
+          durationSeconds: res.durationSeconds,
           title: res.title,
           totalDurationMinutes: Math.floor(res.durationSeconds / 60),
           totalQuestions: res.totalQuestions
         }))
       );
   }
+
 
   searchQuizzes(
     params?: QuizSearchParams
@@ -64,6 +73,9 @@ export class QuizService {
 
     return this.http
       .get<QuizSearchApiResponse>(url, { params: httpParams })
-      .pipe(map((res: QuizSearchApiResponse) => res.data));
+      .pipe(
+        map(res => res.data)
+      );
+
   }
 }
