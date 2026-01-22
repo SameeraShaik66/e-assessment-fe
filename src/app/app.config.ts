@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor])),            // ✅ REQUIRED
+    provideHttpClient(withInterceptors([authInterceptor])), 
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
