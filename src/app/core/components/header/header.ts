@@ -30,7 +30,7 @@ export class Header {
     
   ];
 
-  constructor(private auth: AuthService, private router: Router) {
+  
 
     constructor(private auth: AuthService, private router: Router) {
 
