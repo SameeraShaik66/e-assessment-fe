@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Router, RouterModule } from '@angular/router';
 
 import { Menubar } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
@@ -12,57 +11,64 @@ import { AuthService } from '../../services/auth.services';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, Menubar, ButtonModule],
+  imports: [
+    CommonModule,
+    Menubar,
+    ButtonModule,
+    RouterModule
+  ],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
 export class Header {
 
-  showHeader = true;
   isLoggedIn = false;
+  items: MenuItem[] = [];
 
-  items: MenuItem[] = [
-    {
-      label: 'Home',
-      icon: 'pi pi-home',
-      command: () => this.router.navigate(['/'])
-    },
-    {
-      label: 'Assessments',
-      icon: 'pi pi-clipboard',
-      items: [
-        {
-          label: 'Start Assessment',
-          command: () =>
-            this.router.navigate(['/private/start-assessment'])
-        },
-        {
-          label: 'Attempt Assessment',
-          command: () =>
-            this.router.navigate(['/private/attempt-assessment'])
-        },
-        {
-          label: 'End Assessment',
-          command: () =>
-            this.router.navigate(['/private/end-assessment'])
-        }
-      ]
-    }
-  ];
+  constructor(
+    private auth: AuthService,
+    private router: Router
+  ) {
+    this.auth.authState$().subscribe(isAuth => {
+      this.isLoggedIn = isAuth;
+      this.buildMenu();
+    });
 
-  constructor(private auth: AuthService, private router: Router) {
+    this.buildMenu(); // initial render
+  }
 
-    // Header visibility logic
-    this.showHeader = !this.router.url.startsWith('/admin');
-
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
-        this.showHeader = !event.urlAfterRedirects.startsWith('/admin');
-      });
-
-    // Auth state update
-    this.isLoggedIn = this.auth.isAuthenticated();
+  private buildMenu() {
+    this.items = [
+      {
+        label: 'Home',
+        icon: 'pi pi-home',
+        command: () => this.router.navigate(['/home'])
+      },
+      this.isLoggedIn
+        ? {
+            label: 'Assessments',
+            icon: 'pi pi-clipboard',
+            items: [
+              {
+                label: 'Start Assessment',
+                command: () => this.router.navigate(['/private/start-assessment'])
+              },
+              {
+                label: 'Attempt Assessment',
+                command: () => this.router.navigate(['/private/attempt-assessment'])
+              },
+              {
+                label: 'End Assessment',
+                command: () => this.router.navigate(['/private/end-assessment'])
+              }
+            ]
+          }
+        : {
+            label: 'Assessments',
+            icon: 'pi pi-clipboard',
+            command: () => this.router.navigate(['/login'])
+          }
+    ];
   }
 
   logout() {
