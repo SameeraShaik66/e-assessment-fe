@@ -32,14 +32,22 @@ export class Header {
 
   constructor(private auth: AuthService, private router: Router) {
 
-    // Header visibility logic
-    this.showHeader = !this.router.url.startsWith('/admin');
+    constructor(private auth: AuthService, private router: Router) {
 
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
-        this.showHeader = !event.urlAfterRedirects.startsWith('/admin');
-      });
+    // Header visibility logic
+    //this.showHeader = !this.router.url.startsWith('/admin');
+
+   this.router.events
+  .pipe(filter(event => event instanceof NavigationEnd))
+  .subscribe((event: NavigationEnd) => {
+    const url = event.urlAfterRedirects;
+
+    this.showHeader =
+      !url.startsWith('/admin') &&
+      !url.startsWith('/private/start-assessment') &&
+      !url.startsWith('/private/attempt-assessment') &&
+      !url.startsWith('/private/end-assessment');
+  });
 
     // Auth state update
     this.isLoggedIn = this.auth.isAuthenticated();
