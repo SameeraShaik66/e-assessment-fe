@@ -43,7 +43,9 @@ export const routes: Routes = [
 
   /* -------- PUBLIC ASSESSMENT (NO SIDEBAR) -------- */
   { path: 'private/start-assessment', component: StartAssessment },
+  { path: 'private/start-assessment/:id', component: StartAssessment },
   { path: 'private/attempt-assessment', component: AttemptAssessment },
+  { path: 'private/attempt-assessment/:id', component: AttemptAssessment },
   { path: 'private/end-assessment', component: EndAssessment },
 
   /* -------- ADMIN ROUTES -------- */
@@ -70,11 +72,11 @@ export const routes: Routes = [
         component: AllExams
       },
       {
-        path: 'start-assessment',
+        path: 'start-assessment/:id',
         component: StartAssessment
       },
       {
-        path: 'attempt-assessment',
+        path: 'attempt-assessment/:id',
         component: AttemptAssessment
       },
       {
@@ -96,6 +98,14 @@ export const routes: Routes = [
       {
         path: 'publish',
         component: PublishExamComponent
+      },
+      {
+        path: 'profile',
+        component: StudentProfileComponent
+      },
+      {
+        path: 'help-support',
+        component: HelpSupportComponent
       },
       {
         path: 'dashboard',

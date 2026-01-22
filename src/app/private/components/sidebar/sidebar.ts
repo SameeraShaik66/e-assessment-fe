@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/services/auth.services';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
@@ -10,11 +10,26 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
   templateUrl: './sidebar.html',
   styleUrls: ['./sidebar.scss']
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
+  userName: string = '';
+  userEmail: string = '';
+
   constructor(private auth: AuthService) {}
-    logout() {
-           localStorage.removeItem('authToken');  
-           localStorage.removeItem('user');      
-          this.auth.logout().subscribe();  
-    }        
+
+  ngOnInit(): void {
+    const user = this.auth.getLoggedInUserDetails();
+    if (user) {
+      this.userName = user.fullname || 'User';
+      this.userEmail = user.email;
+    } else {
+      this.userName = 'User';
+      this.userEmail = 'user@example.com';
+    }
   }
+
+  logout() {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    this.auth.logout().subscribe();
+  }
+}
