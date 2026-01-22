@@ -1,5 +1,6 @@
 <div class="auth-wrapper">
   <div class="auth-left">
+    <div class="logo">CareerNext</div>
     <div class="image-box">
       <img src="/images/login.png" alt="Login" />
       <div>
@@ -26,25 +27,23 @@
       <label>Password</label>
       <a class="forgot" routerLink="/forgot-password">Forgot Password?</a>
     </div>
-    <div class="password-wrapper">
-     <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Enter password" />
-      <img
-        class="eye-icon"
-        [src]="
-          showPassword
-            ? '/images/eye-open.png'
-            : '/images/eye-closed.png'
-        "
-        alt="Toggle password"
-        (click)="togglePassword()"
-      />
-    </div>
-   <button class="primary-btn"
-        [disabled]="loading"
-        (click)="doLogin()">
+
+   <div class="password-wrapper">
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Enter your password"
+    [(ngModel)]="password"
+  />
+  <img
+    class="eye-icon"
+    [src]="showPassword ? '/images/eye-open.png' : '/images/eye-closed.png'"
+    alt="Toggle password"
+    (click)="togglePassword()"
+  />
+</div>
+   <button class="primary-btn" (click)="loginUser()" [disabled]="loading">
   {{ loading ? 'Logging in...' : 'Login' }}
 </button>
-
 
     <p class="bottom-text">
       Don’t have an account?
