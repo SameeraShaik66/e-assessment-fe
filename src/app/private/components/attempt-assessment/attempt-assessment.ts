@@ -6,10 +6,8 @@ import { CardModule } from 'primeng/card';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { FormsModule } from '@angular/forms';
 // import { QuestionPalette } from '../question-palette/question-palette';
-import { QuestionApiService } from '../../../core/services/auth.services';
-
-
-
+import { QuestionApiService } from '../../../core/services/question-api.service';
+import { Router, ActivatedRoute } from '@angular/router';
 type Status = 'white' | 'red' | 'green' | 'yellow';
 
 interface Question {
@@ -129,10 +127,17 @@ export class AttemptAssessment implements OnInit, AfterViewInit, OnDestroy {
   private _resizeObserver?: ResizeObserver;
 
   // constructor(private http: HttpClient) {}
-  constructor(private questionApi: QuestionApiService) {}
+  quizId: number = 1;
+
+  constructor(private questionApi: QuestionApiService, private router: Router, private route: ActivatedRoute) {}
+
 
 
   ngOnInit() {
+    this.route.params.subscribe(params => {
+      this.quizId = params['id'] ? +params['id'] : 1;
+    });
+
     // set totals from sections
     const sum = this.computeTotalSum();
     this.totalQuestions.set(sum);
@@ -299,10 +304,10 @@ private mapApiQuestionType(type: string): string {
   //   });
   // }
 private loadQuestionsFromApi() {
-  const quizId = 1;
-
-  this.questionApi.getQuiz(quizId).subscribe({
+  this.questionApi.getQuiz(this.quizId).subscribe({
     next: (quiz: any) => {
+      this.examTitle.set(quiz.title || 'Quiz');
+
       const extracted = this.extractQuestionsFromResponse(quiz);
 
       if (!extracted.length) {
@@ -633,7 +638,7 @@ private updateSidebarPalettePosition() {
 
     // TODO: place actual submission logic here (API call etc.)
     this.showConfirmModal.set(false);
-
+      this.router.navigate(['/private/end-assessment']);
     // Optionally you might navigate away or show a toast
   }
 

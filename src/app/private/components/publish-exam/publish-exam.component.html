@@ -1,0 +1,100 @@
+<div class="review-page">
+
+  <h1>Publish</h1>
+  <p class="subtitle">
+    Please double-check all exam configurations. Once published, the exam will be live for candidates.
+  </p>
+
+  <div class="stepper">
+    <div class="step clickable" (click)="navigateTo('/private/quiz-create')">
+      Basic Info
+    </div>
+
+    <div class="step clickable" (click)="navigateTo('/private/add-sections')">
+      Add Sections
+    </div>
+
+    <div class="step clickable" (click)="navigateTo('/private/add-questions')">
+      Add Questions
+    </div>
+
+    <div class="step clickable" (click)="navigateTo('/private/exam-configuration')">
+      Extra Config Settings
+    </div>
+
+    <div class="step active">
+      Publish
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="card-header">
+      <h3>Exam Summary</h3>
+      <button class="edit-link" (click)="onEditDetails()">✏️ Edit Details</button>
+    </div>
+
+    <div class="card-body">
+
+      <!-- LEFT -->
+      <div class="left">
+        <div class="row">
+          <span class="label">EXAM TITLE</span>
+          <span class="value">Frontend Developer Assessment</span>
+        </div>
+
+        <div class="row">
+          <span class="label">ROLE / POSITION</span>
+          <span class="value">👤 Frontend Developer</span>
+        </div>
+
+        <div class="row">
+          <span class="label">DURATION</span>
+          <span class="value">⏱ 90 Minutes</span>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+
+        <div class="composition-block">
+          <span class="label">TOTAL COMPOSITION</span>
+
+          <div class="composition">
+            <div class="metric">
+              <span class="number">25</span>
+              <span class="text">Questions</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="metric">
+              <span class="number">100</span>
+              <span class="text">Marks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule">
+          <span class="label">SCHEDULE</span>
+          <p><strong>Starts:</strong> Oct 26, 2024, 10:00 AM</p>
+          <p><strong>Ends:</strong> Oct 26, 2024, 11:30 AM</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button class="link-btn" (click)="goPrevious()">
+      ← Previous: Extra Config Settings
+    </button>
+
+    <div class="actions">
+      <button class="draft-btn">Save Draft</button>
+      <button class="publish-btn" (click)="onPublish()">🚀 Publish Exam</button>
+    </div>
+  </div>
+
+</div>

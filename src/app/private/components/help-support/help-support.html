@@ -1,3 +1,87 @@
-<div class="page profile-page">
-  <h2>This help-support page works!</h2>
+<div class="page">
+  <h1 class="title">Help & Support</h1>
+  <p class="subtitle">
+    Have a question or need assistance? We are here to help you.
+  </p>
+
+  <div class="card">
+    <h3 class="card-title">Submit a Request</h3>
+
+    <!-- GLOBAL MESSAGE: ONLY FOR BACKEND SUCCESS / ERROR -->
+    @if (showGlobalMessage) {
+      <p-message
+        [severity]="messageSeverity"
+        [icon]="messageSeverity === 'success' ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+        class="mb-3"
+      >
+        {{ messageText }}
+      </p-message>
+    }
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="fullName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="email" disabled />
+      </div>
+    </div>
+
+    <!-- SUBJECT -->
+    <div class="form-group">
+      <label>Subject</label>
+      <input
+        type="text"
+        placeholder="Brief summary of your issue"
+        [(ngModel)]="subject"
+        maxlength="50"
+      />
+
+      <!-- FIELD LEVEL ERROR -->
+      @if (showFieldErrors && !subject) {
+        <p-message
+          severity="error"
+          variant="simple"
+          size="small"
+        >
+          Subject is required
+        </p-message>
+      }
+
+      <small class="char-count">{{ subject.length }}/50</small>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="form-group">
+      <label>Description / Feedback</label>
+      <textarea
+        rows="5"
+        placeholder="Please describe your issue or feedback in detail..."
+        [(ngModel)]="description"
+        maxlength="500"
+      ></textarea>
+
+      <!-- FIELD LEVEL ERROR -->
+      @if (showFieldErrors && !description) {
+        <p-message
+          severity="error"
+          variant="simple"
+          size="small"
+        >
+          Description is required
+        </p-message>
+      }
+
+      <small class="char-count">{{ description.length }}/500</small>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="submitRequest()">
+        Submit Request
+      </button>
+    </div>
+  </div>
 </div>

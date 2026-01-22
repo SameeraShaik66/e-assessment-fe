@@ -1,139 +1,89 @@
 .dashboard-wrapper {
-  display: flex;
-  gap: 32px;
-  max-width: 1250px;
+  max-width: 1200px;
   margin: 0 auto;
-  align-items: flex-start;
 }
 
 .dashboard-left {
-  flex: 2;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
+/* Welcome */
 .welcome-section h2 {
   font-size: 26px;
   font-weight: 700;
   color: #1f2937;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .dashboard-subtitle {
   font-size: 15px;
   color: #6b7280;
-  line-height: 1.4;
-  margin-bottom: 16px;
 }
 
+/* Score Summary */
 .score-summary-heading {
+  margin-top: 10px;
   font-size: 20px;
   font-weight: 600;
-  color: #111827;
-  margin-bottom: 8px;
 }
 
 .score-summary-cards {
   display: flex;
-  gap: 13px;
+  gap: 16px;
+  margin-top: 0%;
+  flex-wrap: wrap; /* allow wrapping */
 }
 
+/* Summary Card */
 .summary-card {
-  width: 180px;       // slightly smaller for reference look
-  height: 100px;
+  width: 220px;
+  height: 110px;
   border-radius: 12px;
   padding: 16px;
   background: white;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  min-width: 0;    /* ✅ allow flex child to shrink */
+  overflow: hidden; /* ✅ prevent content overflow */
 }
 
+/* Card text */
 .card-title {
   font-size: 14px;
-  font-weight: 600;
-  color: #4b5563;
+  color: #6b7280;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .card-number {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
-  color: #111827;
-  margin-top: 4px;
-}
-
-.dashboard-right {
-  flex: 1;
-  display: flex;
-  justify-content: flex-start; /* start aligned with left column */
-}
-
-.profile-card-wrapper {
- 
-   /* aligns with Score Summary heading */
-  position: fixed;
-  top: 200px; /* adjust based on your header space */
-         /* same horizontal padding as page-content */
-  width: 320px;       /* keep card width */
-  z-index: 99;
-}
-
-.profile-card {
-  width: 320px;              // slightly wider
-  border-radius: 12px;
-  padding: 16px;
-  background: white;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.profile-top {
-  display: flex;
-  color: #333;
-  font-weight: 600;
-  justify-content: space-between;
-  align-items: center;
-  white-space: nowrap;       // title + % in one line
-}
-
-.profile-percent {
-  font-weight: 700;
-  color: #3b82f6;
-}
-
-.p-progressbar {
-  height: 6px;
-  border-radius: 10px;
   margin-top: 6px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.profile-text {
-  font-size: 14px;
-  color: #6b7280;
-  line-height: 1.35;
-  margin-top: 5px;
+/* Mobile */
+@media (max-width: 768px) {
+
+  .welcome-section h2 {
+    font-size: 22px;
+  }
+
+  .score-summary-cards {
+    flex-direction: column;
+  }
+
+  .summary-card {
+    width: 100%;
+  }
 }
-
-.update-profile-btn {
-  width: 100%;
-  padding: 6px 0;
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
-  background: white;
-  cursor: pointer;
-  color: #4b5563;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.update-profile-btn:hover {
-  background: #f5f5f5;
-}
-
-
-

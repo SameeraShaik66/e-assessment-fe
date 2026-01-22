@@ -1,0 +1,97 @@
+<!-- Page Title -->
+<div class="exam-page-title">
+  <h2>Exam Management</h2>
+  <p>View, create, and manage all recruitment exams.</p>
+</div>
+
+<!-- Search + Filters -->
+<div class="page-header">
+
+  <div class="filters">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        type="text"
+        placeholder="Search by exam name..."
+        [(ngModel)]="searchText" />
+    </span>
+
+    <div class="status-tabs">
+      <button
+        *ngFor="let status of statusTabs"
+        class="status-tab"
+        [class.active]="selectedStatus === status.value"
+        (click)="selectStatus(status.value)">
+        {{ status.label }}
+      </button>
+    </div>
+  </div>
+
+  <button
+    pButton
+    label="Add Exam"
+    icon="pi pi-plus"
+    class="p-button-sm">
+  </button>
+
+</div>
+
+<!-- Table -->
+<div class="table-card">
+
+  <p-table
+    [value]="exams | examFilter:searchText:selectedStatus"
+    [paginator]="true"
+    [rows]="5"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Exam Title</th>
+        <th>Status</th>
+        <th>Type</th>
+        <th>Start Date</th>
+        <th>Candidates</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-exam>
+      <tr>
+        <td>{{ exam.title }}</td>
+
+        <td>
+          <p-tag
+            [value]="exam.statusLabel"
+            [severity]="exam.statusSeverity">
+          </p-tag>
+        </td>
+
+        <td>{{ exam.type }}</td>
+        <td>{{ exam.startDate }}</td>
+        <td>{{ exam.candidates }}</td>
+
+        <td class="actions-cell">
+
+          <p-menu
+            #menu
+            [popup]="true"
+            [model]="actionMenuItems"
+            appendTo="body">
+          </p-menu>
+
+          <button
+            pButton
+            icon="pi pi-ellipsis-v"
+            class="p-button-text p-button-sm"
+            (click)="openMenu(menu, $event, exam)">
+          </button>
+
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>

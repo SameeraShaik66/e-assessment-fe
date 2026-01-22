@@ -1,114 +1,99 @@
-<section class="exams-page">
-  <header class="page-header">
-    <div>
-      <h1>All Exams</h1>
-      <p class="subtitle">Browse and attempt exams available for you.</p>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="ghost-btn">
-        <span class="pi pi-question-circle" aria-hidden="true"></span>
-        Help & Support
-      </button>
-      <button type="button" class="primary-btn">
-        <span class="pi pi-plus" aria-hidden="true"></span>
-        New Assessment
-      </button>
-    </div>
-  </header>
-
-  <div class="filters">
-    <div class="search">
-      <span class="pi pi-search" aria-hidden="true"></span>
-      <input
-        type="search"
-        placeholder="Search exams or companies"
-        [value]="searchTerm()"
-        (input)="onSearch($event)"
-      />
-    </div>
-
-    <div class="filter-actions">
-      <label class="filter">
-        <span class="label">Sort by:</span>
-        <select [value]="sort()" (change)="setSort($any($event.target).value)">
-          @for (option of sortOptions; track option.key) {
-            <option [value]="option.key">
-              {{ option.label }}
-            </option>
-          }
-        </select>
-      </label>
-
-      <label class="filter">
-        <span class="label">Status:</span>
-        <select [value]="statusFilter()" (change)="setStatusFilter($any($event.target).value)">
-          @for (option of statusOptions; track option.key) {
-            <option [value]="option.key">
-              {{ option.label }}
-            </option>
-          }
-        </select>
-      </label>
-    </div>
-  </div>
-
-  <div class="exam-grid" role="list">
-    @if (filteredExams().length === 0) {
-      <div class="empty-state">
-        <span class="pi pi-search" aria-hidden="true"></span>
-        <div>
-          <p class="empty-title">No exams match your filters</p>
-          <p class="empty-subtitle">Try clearing the search or adjusting the status.</p>
-        </div>
+<div class="page-content">
+  <!-- src/app/private/components/all-exams/all-exams.html -->
+  <div class="p-4 flex flex-column gap-4">
+    <!-- Header -->
+    <div class="flex align-items-center justify-content-between">
+      <div>
+        <h1 class="font-bold attempt-title">All Exams</h1>
+        <p class="text-surface-700">
+          Browse and attempt exams available for you.
+        </p>
       </div>
-    } @else {
-      @for (exam of filteredExams(); track exam.id) {
-        <article class="exam-card" role="listitem">
-          <div class="card-main">
-            <div class="title-row">
-              <div class="title-block">
-                <h2>
-                  {{ exam.title }}
-                  <span class="badge"
-                        [class.live]="exam.status === 'live'"
-                        [class.upcoming]="exam.status === 'upcoming'"
-                        [class.closed]="exam.status === 'closed'">
-                    {{ statusLabel(exam.status) }}
-                  </span>
-                </h2>
-                <p class="company">{{ exam.company }} · {{ exam.roleType }}</p>
-                <div class="meta">
-                  <span>
-                    <span class="pi pi-clock" aria-hidden="true"></span>
-                    {{ exam.durationMins }} Mins
-                  </span>
-                  <span>
-                    <span class="pi pi-list" aria-hidden="true"></span>
-                    {{ exam.questions }} Questions
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+    </div>
 
-          <div class="card-actions">
-            @if (exam.startsAt) {
-              <span class="hint">{{ exam.startsAt }}</span>
-            }
+    <p-table
+      #dt1
+      [value]="pagedExams()"
+      [loading]="loading()"
+      [paginator]="false"
+      [tableStyle]="{ 'min-width': '75rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th style="width:25%">Name</th>
+          <th style="width:18%">Company</th>
+          <th style="width:10%">Duration</th>
+          <th style="width:10%">Questions</th>
+          <th style="width:15%">Status</th>
+          <th style="width:15%">Action</th>
+        </tr>
+        <tr>
+          <th>
+            <p-iconfield>
+              <p-inputicon class="pi pi-search" />
+              <input pInputText type="text" (input)="setSearch($event.target.value)" placeholder="Search exam" />
+            </p-iconfield>
+          </th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="statusFilter"
+              optionLabel="label"
+              optionValue="key"
+              placeholder="Filter by Status"
+              (onChange)="setStatusFilter($event.value)"
+              class="w-full"
+              styleClass="p-select-sm"
+            />
+          </th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-exam>
+        <tr>
+          <td>
+            {{ exam.title }}
+          </td>
+          <td>
+            {{ exam.company }}
+          </td>
+          <td>
+            {{ exam.durationMins }} Mins
+          </td>
+          <td>
+            {{ exam.questions }}
+          </td>
+          <td>
+            <p-tag [value]="statusLabel(exam.status)" [severity]="getSeverity(exam.status)" />
+          </td>
+          <td>
             <button
-              type="button"
-              class="cta"
-              [class.is-live]="exam.status === 'live'"
-              [class.is-ghost]="exam.status !== 'live'"
+              class="p-button"
+              [class.p-button-text]="exam.status !== 'live'"
               [disabled]="exam.ctaDisabled"
+              [routerLink]="exam.status === 'live' ? ['/private/start-assessment', exam.id] : null"
             >
               {{ exam.ctaLabel }}
             </button>
-          </div>
-        </article>
-      }
-    }
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6">No exams found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <p-paginator
+      [first]="first()"
+      [rows]="rows()"
+      [totalRecords]="totalCount()"
+      [rowsPerPageOptions]="pageSizeOptions"
+      (onPageChange)="onPageChange($event)"
+    ></p-paginator>
   </div>
-</section>
-
-
+</div>

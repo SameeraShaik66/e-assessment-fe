@@ -1,57 +1,46 @@
-<div class="card" style="position: relative; z-index: 1000;">
-  <p-menubar [model]="items">
-    <ng-template #start>
-      <img
-        src="images/e-logo.png"
-        alt="AVK Logo"
-        style="height: 60px; width: 150px;"
-      />
-    </ng-template>
+<header *ngIf="showHeader">
+  <div class="header-card">
+    <p-menubar [model]="items">
+      
+      <ng-template #start>
+        <img
+          src="images/e-logo.png"
+          alt="AVK Logo"
+          class="header-logo"
+        />
+      </ng-template>
 
-    <!-- CUSTOM ITEM TEMPLATE (NO BADGE) -->
-    <ng-template #item let-item let-root="root">
-      <a pRipple class="flex align-items-center p-menubar-item-link">
-        <span class="font-medium">{{ item.label }}</span>
-
-        <!-- Dropdown arrow -->
-        <i
-          *ngIf="item.items"
-          [class]="root ? 'pi pi-angle-down ml-2' : 'pi pi-angle-right ml-auto'">
-        </i>
-      </a>
-    </ng-template>
-
-    <!-- RIGHT SIDE ACTIONS -->
-    <ng-template #end>
-      <div class="header-actions">
-
-        <!-- LOGGED OUT -->
-        <p-button
-          *ngIf="!isLoggedIn"
-          label="Login"
-          variant="outlined"
-          routerLink="/login">
-        </p-button>
-
-        <!-- LOGGED IN -->
-        <ng-container *ngIf="isLoggedIn">
+      <ng-template #end>
+        <div class="header-actions">
           <p-button
-            label="Profile"
-            icon="pi pi-user"
+            *ngIf="!isLoggedIn"
+            pRipple
+            label="Login"
             variant="outlined"
-            routerLink="/private/profile">
+            routerLink="/login">
           </p-button>
 
-          <p-button
-            label="Logout"
-            icon="pi pi-sign-out"
-            severity="danger"
-            variant="outlined"
-            (click)="logout()">
-          </p-button>
-        </ng-container>
+          <ng-container *ngIf="isLoggedIn">
+            <p-button
+              pRipple
+              label="Profile"
+              icon="pi pi-user"
+              variant="outlined"
+              routerLink="/profile">
+            </p-button>
 
-      </div>
-    </ng-template>
-  </p-menubar>
-</div>
+            <p-button
+              pRipple
+              label="Logout"
+              icon="pi pi-sign-out"
+              severity="danger"
+              variant="outlined"
+              (click)="logout()">
+            </p-button>
+          </ng-container>
+        </div>
+      </ng-template>
+
+    </p-menubar>
+  </div>
+</header>

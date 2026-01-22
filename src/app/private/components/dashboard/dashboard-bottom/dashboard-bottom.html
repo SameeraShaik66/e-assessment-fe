@@ -1,29 +1,60 @@
 <div class="dashboard-container">
+  <div class="left-panel">
 
-    <!-- LEFT PANEL: Upcoming & Recent Exams -->
-    <div class="left-panel">
+    <!-- ================= Upcoming Exams ================= -->
+    <h3 class="section-title">Upcoming Exams</h3>
 
-      <!-- Upcoming Exams -->
-      <h3 class="section-title">Upcoming Exams</h3>
-      <div class="exam-card" *ngFor="let exam of upcomingExams">
-        <div class="exam-info">
-          <h4>{{ exam.title }}</h4>
-          <p>{{ exam.date }}, {{ exam.time }}</p>
+    @if (upcomingExams().length > 0) {
+
+      @for (exam of upcomingExams(); track exam.id) {
+        <div class="exam-card">
+          <div class="exam-info">
+            <h4>{{ exam.title }}</h4>
+            <p>{{ exam.effectiveFrom | date:'medium' }}</p>
+          </div>
+
+          <button class="primary-btn" (click)="startExam(exam)">
+            Start Exam
+          </button>
         </div>
-        <!-- Show Start Exam only if today -->
-        <button class="primary-btn" *ngIf="exam.date === 'Today'" (click)="startExam(exam)">Start Exam</button>
-        <!-- Show View Details for remaining exams -->
-        <button class="view-details-btn" *ngIf="exam.date !== 'Today'" (click)="viewDetails(exam)">View Details</button>
-      </div>
-      <!-- Recently Attempted Exams -->
-      <h3 class="section-title">Recently Attempted Exams</h3>
-      <div class="exam-card" *ngFor="let exam of recentExams">
-        <div class="exam-info">
-          <h4>{{ exam.title }}</h4>
-          <p>Completed: {{ exam.completedDate }}</p>
+      }
+
+    } @else {
+      <p class="empty-text">No upcoming exams</p>
+    }
+
+
+    <!-- ================= Recently Attempted Exams ================= -->
+    <h3 class="section-title">Recently Attempted Exams</h3>
+
+    @if (recentExams().length > 0) {
+
+      @for (exam of recentExams(); track exam.attemptId) {
+        <div class="exam-card">
+          <div class="exam-info">
+            <h4>{{ exam.examName }}</h4>
+
+            <!-- Completed -->
+            @if (exam.dateSubmitted) {
+              <p>
+                Completed: {{ exam.dateSubmitted | date:'mediumDate' }}
+              </p>
+            }
+            <!-- Ongoing / In Review -->
+            @else {
+              <p>Status: {{ exam.status }}</p>
+            }
+          </div>
+
+          <button class="view-results-btn" (click)="viewResults(exam)">
+            View Results
+          </button>
         </div>
-        <button class="view-results-btn" (click)="viewResults(exam)">View Results</button>
-      </div>
-    </div>
+      }
+
+    } @else {
+      <p class="empty-text">No recent attempts</p>
+    }
+
+  </div>
 </div>
- 

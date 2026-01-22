@@ -1,0 +1,77 @@
+<div class="dashboard-layout">
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <p-card *ngFor="let stat of stats" class="stat-card">
+      <div class="stat-content">
+        <div class="stat-title">{{ stat.title }}</div>
+        <div class="stat-value">{{ stat.value | number }}</div>
+      </div>
+    </p-card>
+  </div>
+
+  <!-- CHART + QUICK ACCESS -->
+  <div class="dashboard-middle">
+
+    <!-- STUDENT REGISTRATIONS -->
+    <p-card class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">Student Registrations</div>
+        <div class="chart-subtext">
+          Last 30 Days <span class="positive">↑ {{ registrationsGrowth }}%</span>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <p-chart
+          type="line"
+          [data]="chartData"
+          [options]="chartOptions">
+        </p-chart>
+      </div>
+    </p-card>
+
+    <!-- QUICK ACCESS -->
+    <p-card class="quick-card">
+      <h3>Quick Access: Leaderboards</h3>
+
+      <div class="quick-item" *ngFor="let exam of quickAccess">
+        <div>
+          <div class="exam-name">{{ exam.title }}</div>
+          <div class="exam-meta">{{ exam.date }}</div>
+        </div>
+
+        <button
+          pButton
+          label="View"
+          class="p-button-sm p-button-outlined view-btn">
+        </button>
+      </div>
+    </p-card>
+
+  </div>
+
+  <!-- RECENT ACTIVITY -->
+  <div class="activity-section">
+    <h3>Recent Activity</h3>
+
+    <p-table [value]="activities">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>TIMESTAMP</th>
+          <th>USER</th>
+          <th>ACTION</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.time }}</td>
+          <td>{{ row.user }}</td>
+          <td>{{ row.action }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+</div>

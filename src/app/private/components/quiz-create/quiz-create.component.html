@@ -1,0 +1,225 @@
+<div class="create-exam-container">
+
+  <div class="exam-content">
+
+    <div class="page-header">
+      <h1 class="page-title">Create a New Exam</h1>
+      <p class="page-step">
+        Provide basic information required to create an exam.
+      </p>
+    </div>
+
+    <!-- HORIZONTAL STEPPER -->
+    <div class="stepper">
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/quiz-create')"
+        (click)="navigateTo('/private/quiz-create')">
+        Basic Info
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/add-sections')"
+        (click)="navigateTo('/private/add-sections')">
+        Add Sections
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/add-questions')"
+        (click)="navigateTo('/private/add-questions')">
+        Add Questions
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/exam-configuration')"
+        (click)="navigateTo('/private/exam-configuration')">
+        Extra Config Settings
+      </div>
+
+      <div
+        class="step clickable"
+        [class.active]="isActive('/private/publish')"
+        (click)="navigateTo('/private/publish')">
+        Publish
+      </div>
+
+    </div>
+
+    <div class="exam-box">
+
+      <h2 class="section-header">Exam Details</h2>
+      <div class="divider"></div>
+
+      <!-- Exam Title -->
+      <div class="form-group">
+        <label>Exam Title <span class="req">*</span></label>
+
+        <input
+          pInputText
+          class="filled-field"
+          placeholder="e.g., Frontend Developer Internship Assessment"
+          [ngModel]="examTitle()"
+          (ngModelChange)="examTitle.set($event)" />
+      </div>
+
+      <!-- Exam Description -->
+      <div class="form-group">
+        <label>Exam Description</label>
+
+        <textarea
+          pTextarea
+          rows="4"
+          class="filled-field"
+          placeholder="Describe the purpose of the exam, topics covered, and instructions for candidates."
+          [ngModel]="examDescription()"
+          (ngModelChange)="examDescription.set($event)">
+        </textarea>
+      </div>
+
+      <!-- CATEGORY / DIFFICULTY / GRADING -->
+      <div class="grid-3">
+
+        <div class="form-group">
+          <label>Category</label>
+
+          <p-select
+            class="filled-field"
+            [options]="categories"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select category"
+            [ngModel]="category()"
+            (ngModelChange)="category.set($event)">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label>Difficulty Level</label>
+
+          <p-select
+            class="filled-field"
+            [options]="difficultyLevels"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="difficulty()"
+            (ngModelChange)="difficulty.set($event)">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label>Grading Mode</label>
+
+          <p-select
+            class="filled-field"
+            [options]="gradingModes"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="gradingMode()"
+            (ngModelChange)="gradingMode.set($event)">
+          </p-select>
+        </div>
+
+      </div>
+
+      <h2 class="section-header">Exam Configuration</h2>
+      <div class="divider"></div>
+
+      <div class="grid-2">
+
+        <div class="form-group">
+          <label>Duration <span class="req">*</span></label>
+
+          <div class="inline-box">
+            <input
+              pInputText
+              class="config-input"
+              placeholder="e.g., 90"
+              [ngModel]="duration()"
+              (ngModelChange)="duration.set($event)" />
+
+            <span class="suffix-text">Minutes</span>
+          </div>
+
+          <small class="hint">Example: 90 Minutes</small>
+        </div>
+
+        <div class="form-group">
+          <label>Total Marks <span class="req">*</span></label>
+
+          <div class="inline-box">
+            <input
+              pInputText
+              class="config-input"
+              placeholder="e.g., 100"
+              [ngModel]="totalMarks()"
+              (ngModelChange)="totalMarks.set($event)" />
+
+            <span class="suffix-text">Points</span>
+          </div>
+
+          <small class="hint">Example: 100 Points</small>
+        </div>
+
+      </div>
+
+      <div class="grid-2">
+
+        <div class="form-group">
+          <label>Effective From</label>
+
+          <div class="inline-box">
+            <p-datePicker
+              class="config-input"
+              [showTime]="true"
+              showIcon="true"
+              placeholder="mm/dd/yyyy, --:-- --"
+              [ngModel]="effectiveFrom()"
+              (ngModelChange)="effectiveFrom.set($event)">
+            </p-datePicker>
+          </div>
+
+          <small class="hint">
+            When candidates can start taking this exam.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Expires At</label>
+
+          <div class="inline-box">
+            <p-datePicker
+              class="config-input"
+              [showTime]="true"
+              showIcon="true"
+              placeholder="mm/dd/yyyy, --:-- --"
+              [ngModel]="expiresAt()"
+              (ngModelChange)="expiresAt.set($event)">
+            </p-datePicker>
+          </div>
+
+          <small class="hint">
+            Deadline for starting the exam.
+          </small>
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="action-bar">
+        <p-button label="Cancel" severity="secondary"></p-button>
+
+        <p-button
+          label="Next: Add Sections"
+          (onClick)="goToSections()">
+        </p-button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

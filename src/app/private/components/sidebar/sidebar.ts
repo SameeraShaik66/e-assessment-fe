@@ -5,20 +5,30 @@ import { AuthService } from '../../../core/services/auth.services';
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet,CommonModule],
   templateUrl: './sidebar.html',
   styleUrls: ['./sidebar.scss']
 })
 export class SidebarComponent implements OnInit {
-  constructor(private router: Router, private auth: AuthService) {}
+  userName: string = '';
+  userEmail: string = '';
 
-  ngOnInit() {
-    if (!this.auth.isAuthenticated()) {
-      this.router.navigate(['/login']);
+  constructor(private auth: AuthService) {}
+
+  ngOnInit(): void {
+    const user = this.auth.getLoggedInUserDetails();
+    if (user) {
+      this.userName = user.fullname || 'User';
+      this.userEmail = user.email;
+    } else {
+      this.userName = 'User';
+      this.userEmail = 'user@example.com';
     }
   }
 
   logout() {
-  this.auth.logout().subscribe();
-}
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    this.auth.logout().subscribe();
+  }
 }

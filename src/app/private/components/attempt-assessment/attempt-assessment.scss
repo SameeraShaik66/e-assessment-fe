@@ -19,7 +19,6 @@ $topbar-height: 64px;
   background-color: $surface-ground;
   display: flex;
   flex-direction: column;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   color: $text-primary;
 }
 
@@ -40,11 +39,11 @@ $topbar-height: 64px;
 
 
 .top-bar-left { display:flex; gap:12px; align-items:center; }
-.assessment-title { margin:0; font-size: 15px; font-weight: 700; color: $text-primary; }
+.assessment-title { margin:0; font-size: 18px; font-weight: 700; color: $text-primary; }
 .top-bar-right { display:flex; gap:12px; align-items:center; }
 
-.status-badge { background:#e6f4ea; color: $success-color; padding:6px 10px; border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
-.timer-display { background:#fff7e6; color: $warning-color; padding:6px 10px; border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.status-badge { background:#e6f4ea; color: $success-color; padding:10px 10px; font-size:medium; border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.timer-display { background:#fff7e6; color: $warning-color; padding:10px 10px;font-size:medium;border-radius: 8px; font-weight:700; display:flex; align-items:center; gap:8px; }
 .maximise-btn { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:transparent; border:1px solid transparent; padding:4px; }
 .maximise-btn:hover { background: rgba(11,114,227,0.04); border-color: rgba(11,114,227,0.06); }
 
@@ -82,7 +81,7 @@ $topbar-height: 64px;
 
 .custom-gap-btn {
   display: flex;
-  gap: 12px; // controls space between text & icon
+  gap: 12px;// controls space between text & icon
 }
 
 /* INNER sticky wrapper so the visible sticky behavior remains */
@@ -118,7 +117,7 @@ $topbar-height: 64px;
 }
 
 .sidebar-header { padding: 8px 10px; background: $muted-bg; border-radius: 8px; border:1px solid $border-color; margin-bottom: 10px; }
-.sidebar-header h4 { margin:0; font-size: 12px; color: $text-secondary; font-weight:700; text-transform:uppercase; }
+.sidebar-header h4 { margin:0; font-size: 16px; color: $text-secondary; font-weight:700; text-transform:uppercase; }
 
 .active-section-card {
   display:flex;
@@ -131,8 +130,10 @@ $topbar-height: 64px;
   margin-bottom: 6px;
 }
 .asc-icon { width:40px; height:40px; border-radius:50%; background: #f3f9ff; color: $primary-600; display:flex; align-items:center; justify-content:center; font-size:18px; }
-.asc-title { font-weight:700; color: $primary-600; }
+.asc-title {font-size: 17px; font-weight:700; color: $primary-600; }
 .asc-sub { font-size: 12px; color: $text-secondary; margin-top:4px; }
+
+.section-label{ font-size: 20px; font-weight:400; color:$primary-color; }
 
 .sections-list { display:flex; flex-direction:column; gap:8px; padding-right:4px; }
 .section-item { display:flex; align-items:center; gap:12px; padding:8px; border-radius:8px; cursor:pointer; border: 1px solid transparent; background: transparent; }
@@ -149,8 +150,8 @@ $topbar-height: 64px;
   padding-bottom: 12px;
 }
 
-.palette-header h4 { margin:0; font-weight:700; font-size: 14px; color:$text-primary; }
-.palette-meta { margin:4px 0 0 0; font-size:12px; color:$text-secondary; }
+.palette-header h4 { margin:0; font-weight:700; font-size: 17px; color:$text-primary; }
+.palette-meta { margin:4px 0 0 0; font-size:14px; color:$text-secondary; }
 
 .palette-grid {
   display:grid;
@@ -216,7 +217,7 @@ $topbar-height: 64px;
 
 /* Make question area dynamic & remove internal scrollbar.
  */
-.content-grid { display:flex; width:100%; gap:24px; }
+.content-grid { display:flex; width:100%; font-size:20px; gap:24px; }
 .question-section {
   flex:1;
   display:flex;
@@ -283,8 +284,8 @@ $topbar-height: 64px;
 }
 
 /* question content, options, code block */
-.question-text { margin:0 0 12px 0; font-size:16px; color:$text-primary; }
-.code-block.light { background:#eef7ff; padding:12px; border-radius:8px; border:1px solid rgba($primary-color,0.06); margin-bottom:12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; }
+.question-text { margin:0 0 12px 0; font-size:20px; color:$text-primary; }
+.code-block.light { background:#eef7ff; padding:12px; border-radius:8px; border:1px solid rgba($primary-color,0.06); margin-bottom:12px;  }
 .options-list { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
 .option-item { display:flex; align-items:flex-start; gap:12px; padding:14px; border-radius:10px; background:#fff; border:1px solid $border-color; cursor:pointer; }
 .option-item:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(11,114,227,0.04); }
@@ -301,7 +302,6 @@ $topbar-height: 64px;
   padding: 14px;
   border-radius: 10px;
   border: 1px solid $border-color;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   font-size: 15px;
   color: $text-primary;
   background: #fff;
@@ -423,7 +423,7 @@ button.submit-section {
   height: 48px;
   border-radius: 10px;
   padding: 0 16px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* Primary submit exam (blue filled) */
@@ -439,7 +439,7 @@ button.submit-exam {
   height: 48px;
   border-radius: 10px;
   padding: 0 18px;
-  font-size: 15px;
+  font-size: 16px;
 }
 /* ✅ Sidebar submit buttons – safe sizing */
 .palette-actions .p-button {
@@ -464,7 +464,7 @@ button.submit-exam {
   height: 52px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 18px;
   padding: 0 16px;
 }
 
@@ -478,7 +478,7 @@ button.submit-exam {
   height: 52px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 18px;
   padding: 0 18px;
 }
 
@@ -492,16 +492,28 @@ button.submit-exam {
   height: 52px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 18px;
   padding: 0 16px;
 }
 
-
+.question-actions .p-button-warning .mark-review-btn,
+.question-actions button[title="mark-btn"] {
+  background: #fff7e0 !important;
+  border-color: #ffebc2 !important;
+  color: #b45309 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  min-width: 150px;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 18px;
+  padding: 0 14px;
+}
 .palette-actions .p-button {
   min-width: 140px;
   height: 48px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 18px;
   padding: 0 14px;
 }
 

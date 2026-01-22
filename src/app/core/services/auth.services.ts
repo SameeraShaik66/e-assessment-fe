@@ -1,9 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, tap } from 'rxjs';
-import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
-
+import { tap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 export interface RegisterPayload {
   fullName: string;
   email: string;
@@ -14,94 +13,65 @@ export interface RegisterPayload {
   profilePictureUrl?: string | null;
   resumeUrl?: string | null;
 }
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-
   private api = environment.apiBaseUrl;
-
-  private loggedIn$ = new BehaviorSubject<boolean>(false);
-  private user$ = new BehaviorSubject<any>(null);
-
-  constructor(private http: HttpClient, private router: Router) {
-    this.restoreSession();
-  }
-
-  /* ========= LOGIN ========= */
+  constructor(private http: HttpClient, private router: Router) {}
   login(data: { email: string; password: string }) {
-    return this.http.post<any>(`${this.api}/auth/login`, data).pipe(
-      tap(res => this.handleAuthSuccess(res))
+    return this.http.post<any>(`${this.api}/api/v1/auth/login`, data).pipe(
+      tap((res) => {
+        localStorage.setItem('accessToken', res.accessToken);
+        localStorage.setItem('refreshToken', res.refreshToken);
+        localStorage.setItem('user', JSON.stringify(res.user));
+      })
     );
   }
-
-  /* ========= SIGNUP ========= */
-  register(payload: RegisterPayload) {
-    return this.http.post(`${this.api}/auth/register`, payload);
+  register(data: RegisterPayload) {
+    return this.http.post<any>(`${this.api}/auth/register`, data);
   }
-
-  /* ========= LOGOUT ========= */
   logout() {
     const refreshToken = localStorage.getItem('refreshToken');
     const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
-
     return this.http.post(`${this.api}/auth/logout`, {}, { headers }).pipe(
-      tap(() => this.forceLogout())
+      tap(() => {
+        this.clearAuth();
+        this.router.navigate(['/login']);
+      })
     );
   }
-
-  /* ========= SESSION ========= */
-  private handleAuthSuccess(res: any) {
-    localStorage.setItem('accessToken', res.accessToken);
-    localStorage.setItem('refreshToken', res.refreshToken);
-    localStorage.setItem('user', JSON.stringify(res.user));
-
-    this.loggedIn$.next(true);
-    this.user$.next(res.user);
+  refreshToken() {
+    const refreshToken = localStorage.getItem('refreshToken');
+    const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
+    return this.http.post<any>(`${this.api}/api/v1/auth/refresh`, {}, { headers }).pipe(
+      tap((res) => {
+        localStorage.setItem('accessToken', res.accessToken);
+        localStorage.setItem('refreshToken', res.refreshToken);
+      })
+    );
   }
-
-  private restoreSession() {
-    const token = localStorage.getItem('accessToken');
+  clearAuth() {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('user');
+  }
+  isAuthenticated(): boolean {
+    return !!localStorage.getItem('accessToken');
+  }
+  getLoggedInUserDetails() {
     const user = localStorage.getItem('user');
-
-    if (!token || !user || this.isTokenExpired(token)) {
-      this.forceLogout(false);
-      return;
-    }
-
-    this.loggedIn$.next(true);
-    this.user$.next(JSON.parse(user));
+    return user ? JSON.parse(user) : null;
   }
-
-  private isTokenExpired(token: string): boolean {
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return Date.now() > payload.exp * 1000;
-    } catch {
-      return true;
-    }
-  }
-
-  forceLogout(redirect = true) {
-    localStorage.clear();
-    this.loggedIn$.next(false);
-    this.user$.next(null);
-    if (redirect) this.router.navigate(['/home']);
-  }
-
-  /* ========= HELPERS ========= */
-  isAuthenticated() {
-    return this.loggedIn$.value;
-  }
-
-  authState$() {
-    return this.loggedIn$.asObservable();
-  }
-
-  getUser$() {
-    return this.user$.asObservable();
-  }
-
   getAccessToken() {
     return localStorage.getItem('accessToken');
   }
+  initializeAuth() {
+  const refreshToken = localStorage.getItem('refreshToken');
+
+  if (!refreshToken) {
+    return null;
+  }
+
+  return this.refreshToken();
+}
+
 }

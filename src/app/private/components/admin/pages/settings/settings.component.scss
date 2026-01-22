@@ -1,0 +1,21 @@
+.page-title {
+  margin-bottom: 20px;
+}
+
+.settings-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 500px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toggle {
+  align-items: flex-start;
+}

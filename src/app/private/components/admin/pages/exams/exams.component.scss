@@ -1,0 +1,139 @@
+.exam-page-title {
+  margin-bottom: 20px;
+}
+
+.exam-page-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.exam-page-title p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.status-tab {
+  border: none;
+  background: #f1f5f9;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #475569;
+}
+
+.status-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.table-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.p-input-icon-left {
+  position: relative;
+}
+
+.p-input-icon-left .pi {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.p-input-icon-left .p-inputtext {
+  padding-left: 35px;
+}.exam-page-title {
+  margin-bottom: 20px;
+}
+
+.exam-page-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.exam-page-title p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.status-tab {
+  border: none;
+  background: #f1f5f9;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #475569;
+}
+
+.status-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.table-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.p-input-icon-left {
+  position: relative;
+}
+
+.p-input-icon-left .pi {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.p-input-icon-left .p-inputtext {
+  padding-left: 35px;
+}
