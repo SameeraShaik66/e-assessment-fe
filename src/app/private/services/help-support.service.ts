@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
 })
 export class HelpSupportService {
 
-  private readonly API_URL = `${environment.apiBaseUrl}/user-feedback`;
+  private readonly API_URL = `https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1/user-feedback`;
 
   constructor(private http: HttpClient) {}
 

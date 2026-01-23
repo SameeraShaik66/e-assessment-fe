@@ -27,12 +27,12 @@ export class AuthService {
     );
   }
   register(data: RegisterPayload) {
-    return this.http.post<any>(`${this.api}/auth/register`, data);
+    return this.http.post<any>(`${this.api}/api/v1/auth/register`, data);
   }
   logout() {
     const refreshToken = localStorage.getItem('refreshToken');
     const headers = new HttpHeaders({ 'Refresh-Token': refreshToken || '' });
-    return this.http.post(`${this.api}/auth/logout`, {}, { headers }).pipe(
+    return this.http.post(`${this.api}/api/v1/auth/logout`, {}, { headers }).pipe(
       tap(() => {
         this.clearAuth();
         this.router.navigate(['/login']);

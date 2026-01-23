@@ -31,7 +31,7 @@ export interface DashboardResponse {
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
 
-  private readonly API_URL = `${environment.apiBaseUrl}/dashboard/user`;
+  private readonly API_URL = `${environment.apiBaseUrl}/api/v1/dashboard/user`;
 
   private readonly _dashboard = signal<DashboardResponse | null>(null);
   readonly dashboardSignal = this._dashboard.asReadonly();

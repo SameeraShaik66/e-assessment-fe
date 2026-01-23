@@ -2,7 +2,7 @@
   <div class="assessment-card">
 
     <header class="header">
-      <h1 class="title">{{ examTitle }}</h1>
+      <h1 class="title">{{ quizTitle }}</h1>
       <p class="subtitle">
         Please read the following instructions carefully before you begin.
       </p>
@@ -12,7 +12,7 @@
       <div class="metric-card">
         <p class="metric-label">Total Duration</p>
         <p class="metric-value">
-          {{ totalDurationMinutes }} Minutes
+          {{ totalDurationMinutes}} Minutes
         </p>
       </div>
 
@@ -92,13 +92,20 @@
       </div>
 
       <button
-        class="start-btn"
-        [class.enabled]="isAgreed"
-        [disabled]="!isAgreed"
-        (click)="onStartExam()"
-      >
-        Start Exam
-      </button>
+  class="start-btn"
+  [class.enabled]="isAgreed"
+  [disabled]="!isAgreed || isLoading"
+  (click)="onStartExam()"
+>
+  <ng-container *ngIf="!isLoading; else loadingTpl">
+    Start Exam
+  </ng-container>
+  <ng-template #loadingTpl>
+    <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem"></i>
+    Starting...
+  </ng-template>
+</button>
+
     </footer>
 
   </div>

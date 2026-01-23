@@ -25,17 +25,33 @@ export class Header {
   isLoggedIn = false;
   items: MenuItem[] = [];
 
-  constructor(
-    private auth: AuthService,
-    private router: Router
-  ) {
-    this.auth.authState$().subscribe(isAuth => {
-      this.isLoggedIn = isAuth;
-      this.buildMenu();
-    });
+  items: MenuItem[] = [
+    {
+      label: 'Home',
+      icon: 'pi pi-home',
+      command: () => this.router.navigate(['/'])
+    },
+    
+  ];
 
-    this.buildMenu(); // initial render
-  }
+  
+
+    constructor(private auth: AuthService, private router: Router) {
+
+    // Header visibility logic
+    //this.showHeader = !this.router.url.startsWith('/admin');
+
+   this.router.events
+  .pipe(filter(event => event instanceof NavigationEnd))
+  .subscribe((event: NavigationEnd) => {
+    const url = event.urlAfterRedirects;
+
+    this.showHeader =
+      !url.startsWith('/admin') &&
+      !url.startsWith('/private/start-assessment') &&
+      !url.startsWith('/private/attempt-assessment') &&
+      !url.startsWith('/private/end-assessment');
+  });
 
   private buildMenu() {
     this.items = [
