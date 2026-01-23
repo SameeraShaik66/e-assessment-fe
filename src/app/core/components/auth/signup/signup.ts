@@ -1,33 +1,35 @@
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
 import { AuthService, RegisterPayload } from '../../../services/auth.services';
-import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [RouterModule, FormsModule, CommonModule],
+  imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './signup.html',
   styleUrls: ['./signup.scss'],
 })
 export class Signup {
 
-  showPassword = false;
-  loading = false;
-
   fullName = '';
   email = '';
-  password = '';
   mobileNumber = '';
   collegeName = '';
   collegeBranch = '';
+  password = '';
+
+  showPassword = false;
 
   profileFile: File | null = null;
   resumeFile: File | null = null;
 
-  constructor(private router: Router, private auth: AuthService) {}
+  constructor(
+    private auth: AuthService,
+    private router: Router
+  ) {}
 
   togglePassword() {
     this.showPassword = !this.showPassword;
@@ -46,28 +48,31 @@ export class Signup {
       this.resumeFile = input.files[0];
     }
   }
+
   createAccount() {
-    this.loading = true;
+    if (!this.fullName || !this.email || !this.password || !this.mobileNumber) {
+      alert('Please fill all required fields');
+      return;
+    }
 
     const payload: RegisterPayload = {
       fullName: this.fullName,
       email: this.email,
       password: this.password,
       mobileNumber: this.mobileNumber,
-      collegeName: this.collegeName,
-      collegeBranch: this.collegeBranch,
+      collegeName: this.collegeName || null,
+      collegeBranch: this.collegeBranch || null,
       profilePictureUrl: null,
       resumeUrl: null
     };
 
     this.auth.register(payload).subscribe({
-      next: (res: any) => {
-        alert('Account created successfully!');
+      next: () => {
+        alert('Registration successful. Please login.');
         this.router.navigate(['/login']);
       },
-      error: (err: HttpErrorResponse) => {
-        this.loading = false;
-        alert(err.error?.message || 'Signup failed!');
+      error: (err) => {
+        alert(err?.error?.message || 'Registration failed');
       }
     });
   }
