@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
-import { InputNumber } from 'primeng/inputnumber';
 import { Select } from 'primeng/select';
 import { DatePicker } from 'primeng/datepicker';
 import { Button } from 'primeng/button';
@@ -21,7 +20,6 @@ const STORAGE_KEY = 'create-exam';
     FormsModule,
     InputText,
     Textarea,
-    InputNumber,
     Select,
     DatePicker,
     Button

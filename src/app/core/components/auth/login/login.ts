@@ -32,4 +32,7 @@ doLogin() {
         }
       });
   }
+  loginUser() {
+    this.doLogin();
+  }
 }

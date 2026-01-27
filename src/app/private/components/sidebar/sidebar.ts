@@ -10,11 +10,19 @@ import { AuthService } from '../../../core/services/auth.services';
   styleUrls: ['./sidebar.scss']
 })
 export class SidebarComponent implements OnInit {
+  userName: string = '';
+  userEmail: string = '';
   constructor(private router: Router, private auth: AuthService) {}
 
   ngOnInit() {
     if (!this.auth.isAuthenticated()) {
       this.router.navigate(['/login']);
+    }
+
+    const user = this.auth.getLoggedInUserDetails();
+    if (user) {
+      this.userName = user.fullName || user.name || '';
+      this.userEmail = user.email || '';
     }
   }
 

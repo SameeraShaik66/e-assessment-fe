@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 import { Menubar } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
@@ -18,40 +19,28 @@ import { AuthService } from '../../services/auth.services';
     RouterModule
   ],
   templateUrl: './header.html',
-  styleUrl: './header.scss'
+  styleUrls: ['./header.scss']
 })
 export class Header {
 
   isLoggedIn = false;
+  showHeader = true;
   items: MenuItem[] = [];
 
-  items: MenuItem[] = [
-    {
-      label: 'Home',
-      icon: 'pi pi-home',
-      command: () => this.router.navigate(['/'])
-    },
-    
-  ];
+  constructor(private auth: AuthService, private router: Router) {
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        const url = event.urlAfterRedirects;
+        this.showHeader =
+          !url.startsWith('/admin') &&
+          !url.startsWith('/private/start-assessment') &&
+          !url.startsWith('/private/attempt-assessment') &&
+          !url.startsWith('/private/end-assessment');
+      });
 
-  
-
-    constructor(private auth: AuthService, private router: Router) {
-
-    // Header visibility logic
-    //this.showHeader = !this.router.url.startsWith('/admin');
-
-   this.router.events
-  .pipe(filter(event => event instanceof NavigationEnd))
-  .subscribe((event: NavigationEnd) => {
-    const url = event.urlAfterRedirects;
-
-    this.showHeader =
-      !url.startsWith('/admin') &&
-      !url.startsWith('/private/start-assessment') &&
-      !url.startsWith('/private/attempt-assessment') &&
-      !url.startsWith('/private/end-assessment');
-  });
+    this.buildMenu();
+  }
 
   private buildMenu() {
     this.items = [
