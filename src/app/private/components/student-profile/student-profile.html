@@ -9,6 +9,16 @@
     }
   </header>
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <!-- GLOBAL MESSAGE: ONLY FOR BACKEND SUCCESS / ERROR -->
+    @if (showGlobalMessage) {
+      <p-message
+        [severity]="messageSeverity"
+        [icon]="messageSeverity === 'success' ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+        class="mb-3"
+      >
+        {{ messageText }}
+      </p-message>
+    }
     <!-- Profile Picture Section -->
     <section class="profile-section">
       <h2 class="section-title">Profile Picture</h2>
@@ -33,9 +43,9 @@
           </button>
         </div>
         <div class="profile-actions">
-          <button type="button" class="upload-btn" (click)="triggerProfileUpload()">Upload New</button>
+          <button type="button" class="upload-btn" (click)="triggerProfileUpload()" [disabled]="!isEditMode()">Upload New</button>
           @if (profileImageUrl()) {
-            <button type="button" class="remove-btn" (click)="removeProfileImage()">Remove</button>
+            <button type="button" class="remove-btn" (click)="removeProfileImage()" [disabled]="!isEditMode()">Remove</button>
           }
         </div>
         <p class="file-guidelines">Allowed JPG, GIF or PNG. Max size of 800K.</p>
@@ -64,7 +74,7 @@
             formControlName="fullName"
             placeholder="Enter your full name"
             class="form-input"
-            [disabled]="!isEditMode()"
+            [disabled]="true"
           />
         </div>
       </div>
@@ -82,7 +92,6 @@
             formControlName="email"
             placeholder="Enter your email"
             class="form-input"
-            [disabled]="!isEditMode()"
           />
           @if (profileForm.get('email')?.value && profileForm.get('email')?.valid) {
             <span class="verified-badge">Verified</span>
@@ -102,9 +111,17 @@
             formControlName="mobileNumber"
             placeholder="Enter your mobile number"
             class="form-input"
-            [disabled]="!isEditMode()"
           />
         </div>
+        @if (profileForm.get('mobileNumber')?.invalid && profileForm.get('mobileNumber')?.touched) {
+          <div class="error-message">
+            @if (profileForm.get('mobileNumber')?.hasError('required')) {
+              Mobile number is required.
+            } @else if (profileForm.get('mobileNumber')?.hasError('pattern')) {
+              Invalid mobile number. Please enter a 10-digit number.
+            }
+          </div>
+        }
       </div>
     </section>
     <section class="profile-section">
@@ -121,7 +138,6 @@
             id="college"
             formControlName="college"
             class="form-input"
-            [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select college / university</option>
             @for (college of colleges(); track college) {
@@ -145,7 +161,6 @@
             id="branch"
             formControlName="collegeBranch"
             class="form-input"
-            [disabled]="!isEditMode()"
           >
             <option value="" disabled>Select branch / major</option>
             @for (branch of branches(); track branch) {
@@ -168,7 +183,7 @@
         }
       </div>
       
-      <div class="resume-upload-area" (click)="triggerResumeUpload()">
+      <div class="resume-upload-area" (click)="isEditMode() && triggerResumeUpload()">
         @if (resumeFileName()) {
           <div class="resume-file-info">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -208,4 +223,3 @@
     }
   </form>
 </div>
-

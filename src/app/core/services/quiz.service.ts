@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
- 
-
+import { ApiService } from '@shared/services/api.service';
 
 
 export interface QuizMetadataUI {
@@ -28,6 +27,7 @@ export interface QuizSearchResponse {
   questionCount: number;
   effectiveFrom: string;
   expiresAt: string;
+  isAttempted: boolean;
 }
  interface QuizSearchApiResponse {
   durationSeconds: any;
@@ -40,14 +40,11 @@ export interface QuizSearchResponse {
 })
 export class QuizService {
 
-private readonly BASE_URL =
-    'https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1';
-
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private apiService: ApiService) {}
  
   getQuizMetadata(quizId: number): Observable<QuizMetadataUI> {
-    return this.http
-      .get<any>(`${this.BASE_URL}/quizzes/${quizId}/metadata`)
+    return this.apiService
+      .get<any>(`/api/v1/quizzes/${quizId}/metadata`)
       .pipe(
         map((res: any) => ({
           durationSeconds: res.durationSeconds,
@@ -63,16 +60,16 @@ private readonly BASE_URL =
     params?: QuizSearchParams
   ): Observable<QuizSearchResponse[]> {
 
-    const url = `${this.BASE_URL}/quizzes/search`;
-
     let httpParams = new HttpParams();
     if (params?.search) httpParams = httpParams.set('search', params.search);
     if (params?.status) httpParams = httpParams.set('status', params.status);
     if (params?.page !== undefined) httpParams = httpParams.set('page', params.page.toString());
     if (params?.limit !== undefined) httpParams = httpParams.set('limit', params.limit.toString());
 
-    return this.http
-      .get<QuizSearchApiResponse>(url, { params: httpParams })
+    const url = httpParams.keys().length > 0 ? `/api/v1/quizzes/search?${httpParams.toString()}` : `/api/v1/quizzes/search`;
+
+    return this.apiService
+      .get<QuizSearchApiResponse>(url)
       .pipe(
         map(res => res.data)
       );

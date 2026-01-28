@@ -29,13 +29,21 @@
     </p>
 
     <label>One-Time Password</label>
-    <input type="text" placeholder="Enter Code" maxlength="6" />
+   <input
+  type="text"
+  placeholder="Enter 6-digit OTP"
+  maxlength="6"
+  [(ngModel)]="otp"
+/>
 
-    <a class="resend">Resend OTP</a>
+<button
+  class="primary-btn"
+  (click)="verifyOtp()"
+  [disabled]="loading"
+>
+  {{ loading ? 'Verifying...' : 'Verify OTP' }}
+</button>
 
-    <button class="primary-btn" (click)="verifyOtp()">
-      Verify OTP
-    </button>
 
     <a class="back" routerLink="/forgot-password">
       ← Go Back to Email Entry

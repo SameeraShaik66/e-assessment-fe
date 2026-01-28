@@ -1,404 +1,290 @@
-<div #assessmentRoot class="assessment-wrapper surface-ground">
-<div class="assessment-top-bar">
-<div class="top-bar-left">
-<span class="assessment-icon">
-<i class="pi pi-book"></i>
-</span>
-<h2 class="assessment-title">{{ examTitle() }}</h2>
+<!-- AUTO SUBMIT LOADER (TIME UP) -->
+<div class="exam-loader-overlay" *ngIf="isAutoSubmitting()">
+  <div class="exam-loader"></div>
+  <p>Submitting exam…</p>
 </div>
-<div class="top-bar-right flex align-items-center gap-3">
- 
-<div class="timer-display" title="Time left">
-<i class="pi pi-clock"></i>
-       Time Left: <strong>{{ timeLeft() }}</strong>
-</div>
-<button
-       title="Maximise"
-       pButton
-       [icon]="isMaximized() ? 'pi pi-window-minimize' : 'pi pi-window-maximize'"
-       class="p-button-rounded p-button-text maximise-btn"
-       (click)="toggleMaximize()"
-></button>
-</div>
-</div>
-<div class="assessment-container" [class.maximized]="isMaximized()">
-<div class="side-panel">
-<div #sectionsSidebar class="sections-sidebar">
-<!-- INNER sticky wrapper: keeps the sidebar stuck under topbar while outer is the containing block -->
-<div class="sections-sidebar-inner">
-<div class="sidebar-content">
-<div class="sections-palette-scroll" aria-hidden="false">
-<div class="sidebar-header">
-<h4>SECTIONS</h4>
-</div>
-<!-- <div
-  class="active-section-card"
-  *ngIf="currentSection() as sec"
-  (click)="switchSection(sec.id)"
->
- 
-<div class="asc-left">
-<div class="asc-icon">
-<i class="pi pi-check"></i>
-</div>
-</div>
-<div class="asc-center">
-<div class="asc-title">
-                   {{ currentSection()?.title ?? 'Section' }}
-</div>
-<div class="asc-sub">
-                   {{ currentSection()?.answered ?? 0 }} / {{
-                   currentSection()?.totalQuestions ?? totalQuestions() }}
-                   Answered
-</div>
- </div>
-<div class="asc-right">
-<i class="pi pi-chevron-right"></i>
-</div> -->
-<!-- </div> -->
- 
-<!-- <div class="sections-list" role="list">
-<ng-container *ngFor="let section of sections()">
-<div
-  (click)="switchSection(section.id)"
-  [ngClass]="{
-    'active': activeSectionId() === section.id,
-    'current-hidden': section.id === activeSectionId()
-  }"
-  class="section-item"
->
- 
-<div class="section-icon">
-<i class="pi pi-circle-fill"></i>
-</div>
-<div class="section-info">
-<h3 class="section-name">{{ section.title }}</h3>
-<p class="section-meta">
-                       {{ section.answered }} Answered
-</p>
-</div>
-<div class="section-arrow">
-<i
-                       *ngIf="section.totalQuestions === 0"
-                       class="pi pi-lock lock-icon"
-                       title="Locked"
-></i>
-<i
-                       *ngIf="section.answered !== 0"
-                       class="pi pi-chevron-right"
-></i>
-</div>
-</div> -->
-<div class="sections-list" role="list">
-  <ng-container *ngFor="let section of sections()">
-    <div
-      class="section-item"
-      (click)="switchSection(section.id)"
-      [class.active]="activeSectionId() === section.id"
-    >
-     
- 
-      <div class="section-info">
-        <h3 class="section-name">{{ section.title }}</h3>
-        <p class="section-meta">
-          {{ section.answered }} Answered
-        </p>
-      </div>
- 
-      <div class="section-arrow">
-        <i
-          *ngIf="section.totalQuestions === 0"
-          class="pi pi-lock lock-icon"
-          title="Locked"
-        ></i>
- 
-        <i
-          *ngIf="activeSectionId() === section.id"
-          class="pi pi-chevron-right"
-        ></i>
-      </div>
-    </div>
-  </ng-container>
-</div>
- 
- 
- 
-<div class="sidebar-palette" aria-hidden="false">
-<div class="palette-header">
-<h4>
-                   {{ currentSection()?.title ?? 'Section' }} - Question Palette
-</h4>
-<p class="palette-meta">
-                   {{ currentSection()?.answered ?? 0 }} / {{
-                   currentSection()?.totalQuestions ?? totalQuestions() }}
-                   Answered
-</p>
-</div>
-<div
-                 class="palette-grid"
-                 #paletteGrid
-                 role="list"
-                 aria-label="Question palette"
->
-<button
-                   *ngFor="let q of getQuestionNumbers()"
-                   type="button"
-                   class="palette-btn"
-                   [ngClass]="[ getQuestionStatus(q), (currentQuestionNumber() === q) ? 'current' : '' ]"
-                   (click)="goToQuestion(q)"
-                   title="Question {{ q }}"
-                   [attr.aria-current]="currentQuestionNumber() === q ? 'true' : null"
->
-                   {{ q }}
-</button>
-</div>
-</div>
-</div>
-<div #sidebarPaletteActions class="palette-actions sidebar-footer">
- 
-<button
-               pButton
-               title="submit-exam"
-               label="Submit Exam"
-               class="p-button-primary submit-exam"
-               (click)="onSubmitExam()"
-></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="main-content">
-<div class="content-grid">
-<div class="question-section" #questionSection>
-<div class="section-info-bar">
-<div class="info-breadcrumb">
-<div
-               class="section-label"
-               *ngIf="currentSection(); else noSection"
->
-               Section {{ currentSection()?.id }}: {{ currentSection()?.title}}
-</div>
-<ng-template #noSection>
-<div class="section-label">Section</div>
-</ng-template>
-<h2 class="question-title">
-               Question {{ currentQuestionNumber() }} of {{
-               currentSection()?.totalQuestions ?? totalQuestions() }}
-</h2>
-<div class="question-meta" *ngIf="getCurrentQuestion() as q">
-  {{ q.type }} | {{ q.marks }} Mark
-</div>
- 
-</div>
-</div>
-<!-- Question Card -->
-<p-card class="question-card">
-<div class="question-content">
-<ng-container *ngIf="currentSection() && getCurrentQuestion() as q; else noQuestion">
 
-  <p class="question-text">{{ q.text }}</p>
- 
-  <div *ngIf="q.code" class="code-block light">
-    <pre>{{ q.code }}</pre>
-  </div>
-</ng-container>
- 
-<ng-template #noQuestion>
-  <p>No question loaded</p>
-</ng-template>
- 
-</div>
-<!-- ESSAY -->
-<div *ngIf="isEssayQuestion()" class="essay-area">
-<label class="essay-label">Write your answer</label>
-<textarea
-                 class="essay-textarea"
-                 [ngModel]="selectedEssayText()"
-                 (ngModelChange)="selectedEssayText.set($event)"
-                 rows="10"
-                 maxlength="5000"
-                 placeholder="Type your essay here..."
-></textarea>
-<div class="essay-controls">
-<span class="char-count">
-                   {{ selectedEssayText().length }} / 5000
-</span>
-</div>
-</div>
-<ng-container *ngIf="getCurrentQuestion() as q">
- 
-  <!-- MCQ -->
-  <div *ngIf="q.type.startsWith('MCQ')" class="options-list">
-    <div *ngFor="let option of q.options; let i = index" class="option-item">
- 
-      <!-- MCQ SINGLE -->
-      <p-radioButton
-        *ngIf="q.type === 'MCQ_SINGLE'"
-        name="answer"
-        [value]="option.id"
-        [ngModel]="selectedOptionId()"
-        (ngModelChange)="selectedOptionId.set($event)"
-        [inputId]="'option-' + i"
-      ></p-radioButton>
- 
-      <!-- MCQ MULTI -->
-      <input
-        *ngIf="q.type === 'MCQ_MULTI'"
-        type="checkbox"
-        [checked]="selectedOptionIds().includes(option.id)"
-        (change)="onToggleMultiOption(option.id)"
-      />
- 
-      <label>{{ option.text }}</label>
+<div #assessmentRoot class="assessment-wrapper surface-ground">
+  <div class="assessment-top-bar">
+    <div class="top-bar-left">
+      <span class="assessment-icon">
+        <i class="pi pi-book"></i>
+      </span>
+      <h2 class="assessment-title">{{ examTitle() }}</h2>
+    </div>
+
+    <div class="top-bar-right flex align-items-center gap-3">
+
+      <!-- ⏱ Timer only shows AFTER real value loads -->
+      <div *ngIf="timerReady()" class="timer-display" [class.timer-critical]="isTimeCritical()" title="Time left">
+        <i class="pi pi-clock"></i>
+        Time Left: <strong>{{ timeLeft() }}</strong>
+      </div>
+
+      <button title="Maximise" pButton [icon]="isMaximized() ? 'pi pi-window-minimize' : 'pi pi-window-maximize'"
+        class="p-button-rounded p-button-text maximise-btn" (click)="toggleMaximize()"></button>
+
     </div>
   </div>
- 
- <!-- TRUE / FALSE -->
-<div *ngIf="q.type === 'TRUE_FALSE'" class="options-list tf-options">
-  <label class="tf-option">
-    <p-radioButton
-      name="trueFalse"
-      value="true"
-      [ngModel]="selectedEssayText()"
-      (ngModelChange)="selectedEssayText.set($event)"
-    ></p-radioButton>
-    <span>True</span>
-  </label>
- 
-  <label class="tf-option">
-    <p-radioButton
-      name="trueFalse"
-      value="false"
-      [ngModel]="selectedEssayText()"
-      (ngModelChange)="selectedEssayText.set($event)"
-    ></p-radioButton>
-    <span>False</span>
-  </label>
-</div>
- 
- 
-  <!-- NUMERIC -->
-  <div *ngIf="q.type === 'NUMERIC'" class="numeric-area">
-    <input
-      type="number"
-      [ngModel]="numericAnswer()"
-      (ngModelChange)="numericAnswer.set($event)"
-    />
+
+  <!-- ⚠ Warning ALSO waits for timer to be ready -->
+  <div *ngIf="timerReady() && isTimeCritical()" class="time-warning">
+    <i class="pi pi-exclamation-triangle"></i>
+    Less than 3 minutes remaining. Review quickly before submitting.
   </div>
- 
-</ng-container>
- 
-</p-card>
-<!-- QUESTION-LEVEL ACTIONS: -->
-<div
-           #questionActions
-           class="question-actions"
-           role="group"
-           aria-label="Question actions"
->
-<div class="footer-left flex gap-3">
-<button
-  pButton
-  title="prev-btn"
-  label="Previous"
-  icon="pi pi-arrow-left"
-  class="custom-gap-btn p-button-secondary"
-  (click)="onPreviousQuestion()"
- [disabled]="
+
+  <div class="assessment-container" [class.maximized]="isMaximized()">
+    <div class="side-panel">
+      <div #sectionsSidebar class="sections-sidebar">
+        <!-- INNER sticky wrapper: keeps the sidebar stuck under topbar while outer is the containing block -->
+        <div class="sections-sidebar-inner">
+          <div class="sidebar-content">
+            <div class="sections-palette-scroll" aria-hidden="false">
+              <div class="sidebar-header">
+                <h4>SECTIONS</h4>
+              </div>
+              <div class="sections-list" role="list">
+                <ng-container *ngFor="let section of sections()">
+                  <div class="section-item" (click)="switchSection(section.id)"
+                    [class.active]="activeSectionId() === section.id">
+
+
+                    <div class="section-info">
+                      <h3 class="section-name">{{ section.title }}</h3>
+                      <div class="section-meta">
+                        {{ section.answered }} / {{ section.totalQuestions }} Answered
+                      </div>
+
+                    </div>
+
+                    <div class="section-arrow">
+                      <i *ngIf="section.totalQuestions === 0" class="pi pi-lock lock-icon" title="Locked"></i>
+
+                      <i *ngIf="activeSectionId() === section.id" class="pi pi-chevron-right"></i>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+
+
+
+              <div class="sidebar-palette" aria-hidden="false">
+                <div class="palette-header">
+                  <h4>
+                    {{ currentSection()?.title ?? 'Section' }}
+                  </h4>
+                  <p class="palette-meta">
+                    {{ currentSection()?.answered ?? 0 }} / {{
+                    currentSection()?.totalQuestions ?? totalQuestions() }}
+                    Answered
+                  </p>
+                </div>
+                <div class="palette-grid" #paletteGrid role="list" aria-label="Question palette">
+                  <button *ngFor="let q of getQuestionNumbers()" type="button" class="palette-btn"
+                    [ngClass]="[ getQuestionStatus(q), (currentQuestionNumber() === q) ? 'current' : '' ]"
+                    (click)="goToQuestion(q)" title="Question {{ q }}"
+                    [attr.aria-current]="currentQuestionNumber() === q ? 'true' : null">
+                    {{ q }}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div #sidebarPaletteActions class="palette-actions sidebar-footer">
+
+              <button pButton title="submit-exam" label="Submit Exam" class="p-button-primary submit-exam"
+                (click)="onSubmitExam()"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-content">
+      <div class="content-grid">
+        <div class="question-section" #questionSection>
+          <div class="section-info-bar">
+            <div class="info-breadcrumb">
+
+              <ng-template #noSection>
+                <div class="section-label">Section</div>
+              </ng-template>
+              <h2 class="question-title">
+                Question {{ currentQuestionNumber() }}
+              </h2>
+              <div class="question-meta" *ngIf="getCurrentQuestion() as q">
+                {{ q.marks }} Mark
+              </div>
+
+            </div>
+          </div>
+          <!-- Question Card -->
+          <p-card class="question-card">
+            <div class="question-content">
+              <ng-container *ngIf="currentSection() && getCurrentQuestion() as q; else noQuestion">
+
+                <p class="question-text">{{ q.text }}</p>
+
+                <div *ngIf="q.code" class="code-block light">
+                  <pre>{{ q.code }}</pre>
+                </div>
+              </ng-container>
+
+              <ng-template #noQuestion>
+                <p>No question loaded</p>
+              </ng-template>
+
+            </div>
+            <!-- ESSAY -->
+            <div *ngIf="isEssayQuestion()" class="essay-area">
+              <label class="essay-label">Write your answer</label>
+              <textarea class="essay-textarea" [ngModel]="selectedEssayText()"
+                (ngModelChange)="selectedEssayText.set($event)" rows="10" maxlength="5000"
+                placeholder="Type your essay here..."></textarea>
+              <div class="essay-controls">
+                <span class="char-count">
+                  {{ selectedEssayText().length }} / 5000
+                </span>
+              </div>
+            </div>
+            <ng-container *ngIf="getCurrentQuestion() as q">
+
+              <!-- MCQ -->
+              <div *ngIf="q.type.startsWith('MCQ')" class="options-list">
+                <div *ngFor="let option of q.options; let i = index" class="option-item">
+
+                  <!-- MCQ SINGLE -->
+                  <p-radioButton *ngIf="q.type === 'MCQ_SINGLE'" name="answer" [value]="option.id"
+                    [ngModel]="selectedOptionId()" (ngModelChange)="selectedOptionId.set($event)"
+                    [inputId]="'option-' + i"></p-radioButton>
+
+                  <!-- MCQ MULTI -->
+                  <input *ngIf="q.type === 'MCQ_MULTI'" type="checkbox"
+                    [checked]="selectedOptionIds().includes(option.id)" (change)="onToggleMultiOption(option.id)" />
+
+                  <label>{{ option.text }}</label>
+                </div>
+              </div>
+
+              <!-- TRUE / FALSE -->
+              <div *ngIf="q.type === 'TRUE_FALSE'" class="options-list tf-options">
+                <label class="tf-option">
+                  <p-radioButton name="trueFalse" value="true" [ngModel]="selectedEssayText()"
+                    (ngModelChange)="selectedEssayText.set($event)"></p-radioButton>
+                  <span>True</span>
+                </label>
+
+                <label class="tf-option">
+                  <p-radioButton name="trueFalse" value="false" [ngModel]="selectedEssayText()"
+                    (ngModelChange)="selectedEssayText.set($event)"></p-radioButton>
+                  <span>False</span>
+                </label>
+              </div>
+
+
+              <!-- NUMERIC -->
+              <div *ngIf="q.type === 'NUMERIC'" class="numeric-area">
+                <input type="number" [ngModel]="numericAnswer()" (ngModelChange)="numericAnswer.set($event)" />
+              </div>
+
+            </ng-container>
+
+          </p-card>
+          <!-- QUESTION-LEVEL ACTIONS: -->
+          <div #questionActions class="question-actions" role="group" aria-label="Question actions">
+            <div class="footer-left flex gap-3">
+              <button pButton title="" label="Previous" icon="pi pi-arrow-left"
+                class="custom-gap-btn p-button-secondary" (click)="onPreviousQuestion()" [disabled]="
   currentQuestionIndex() === 0 &&
   sections().length > 0 &&
   activeSectionId() === sections()[0].id
-"
- 
-></button>
- 
-<button
-  pButton
-  title="save-btn"
-  label="Save & Next"
-  icon="pi pi-arrow-right"
-  class="custom-gap-btn p-button-primary"
-  iconPos="right"
-  (click)="onNextQuestion()"
- 
- 
- 
-></button>
- 
+"></button>
+
+              <button pButton title="" label="Save & Next" icon="pi pi-arrow-right"
+                class="custom-gap-btn p-button-primary" iconPos="right" (click)="onNextQuestion()"></button>
+
+            </div>
+            <div class="footer-right flex gap-3">
+              <button pButton title="" label="Clear Selection" icon="pi pi-times"
+                class="custom-gap-btn p-button-secondary" (click)="onClearSelection()"></button>
+              <button pButton title="" label="Mark for Review" icon="pi pi-flag"
+                class="custom-gap-btn p-button-warning mark-review-btn" (click)="onMarkForReview()"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Confirmation Modal  -->
+  <div *ngIf="showConfirmModal()" class="confirm-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="confirmTitle">
+    <div class="confirm-dialog" role="document" (keydown.escape)="!isSubmitting() && cancelSubmission()">
+      <div class="confirm-icon">?</div>
+      <h3 id="confirmTitle" class="confirm-title">Confirm Submission</h3>
+      <p class="confirm-sub">
+        Are you sure you want to submit the exam? This action cannot be undone.
+      </p>
+      <div class="confirm-summary">
+        <div class="summary-card">
+          <div class="summary-number attempted">{{ attemptedCount() }}</div>
+          <div class="summary-label">Attempted</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number marked">{{ markedCount() }}</div>
+          <div class="summary-label">Marked for Review</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number not-attempted">
+            {{ notAttemptedCount() }}
+          </div>
+          <div class="summary-label">Not Attempted</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number time">{{ timeLeft() }}</div>
+          <div class="summary-label">Time Left</div>
+        </div>
+
+
+      </div>
+      <div class="confirm-actions">
+        <button pButton class="p-button-outlined" (click)="cancelSubmission()" [disabled]="isSubmitting()">
+          Go Back to Exam
+        </button>
+        <button pButton class="p-button-primary" (click)="confirmSubmission()" [disabled]="isSubmitting()">
+          <ng-container *ngIf="!isSubmitting(); else loadingTemplate">
+            Confirm Submission
+          </ng-container>
+          <ng-template #loadingTemplate>
+            <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem"></i>
+            Submitting...
+          </ng-template>
+        </button>
+      </div>
+    </div>
+    <div class="confirm-overlay-backdrop" (click)="isSubmitting() ? null : cancelSubmission()"></div>
+  </div>
 </div>
-<div class="footer-right flex gap-3">
-<button
-               pButton
-               title="clear-btn"
-               label="Clear Selection"
-               icon="pi pi-times"
-               class="custom-gap-btn p-button-secondary"
-               (click)="onClearSelection()"
-></button>
-<button
-               pButton
-               title="mark-btn"
-               label="Mark for Review"
-               icon="pi pi-flag"
-               class="custom-gap-btn p-button-warning mark-review-btn"
-               (click)="onMarkForReview()"
-></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Confirmation Modal  -->
-<div
-   *ngIf="showConfirmModal()"
-   class="confirm-overlay"
-   role="dialog"
-   aria-modal="true"
-   aria-labelledby="confirmTitle"
->
-<div
-     class="confirm-dialog"
-     role="document"
-     (keydown.escape)="!isSubmitting() && cancelSubmission()"
->
-<div class="confirm-icon">?</div>
-<h3 id="confirmTitle" class="confirm-title">Confirm Submission</h3>
-<p class="confirm-sub">
-       Are you sure you want to submit the exam? This action cannot be undone.
-</p>
-<div class="confirm-summary">
-<div class="summary-card">
-<div class="summary-number attempted">{{ attemptedCount() }}</div>
-<div class="summary-label">Attempted</div>
-</div>
-<div class="summary-card">
-<div class="summary-number marked">{{ markedCount() }}</div>
-<div class="summary-label">Marked for Review</div>
-</div>
-<div class="summary-card">
-<div class="summary-number not-attempted">
-           {{ notAttemptedCount() }}
-</div>
-<div class="summary-label">Not Attempted</div>
-</div>
-</div>
-<div class="confirm-actions">
-<button pButton class="p-button-outlined" (click)="cancelSubmission()" [disabled]="isSubmitting()">
-         Go Back to Exam
-</button>
-<button pButton class="p-button-primary" (click)="confirmSubmission()" [disabled]="isSubmitting()">
-  <ng-container *ngIf="!isSubmitting(); else loadingTemplate">
-    Confirm Submission
-  </ng-container>
-  <ng-template #loadingTemplate>
-    <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem"></i>
-    Submitting...
-  </ng-template>
-</button>
-</div>
-</div>
-<div class="confirm-overlay-backdrop" (click)="isSubmitting() ? null : cancelSubmission()"></div>
-</div>
-</div>
+
+<p-dialog [visible]="showFinishNotice()" (onHide)="showFinishNotice.set(false)" [modal]="true" [closable]="false"
+  [draggable]="false" [resizable]="false" styleClass="exam-finish-dialog">
+  <div class="finish-wrapper">
+
+    <i class="pi pi-check-circle finish-icon"></i>
+
+    <h3 class="finish-title">You’ve reached the end of the exam</h3>
+
+    <p class="finish-text">
+      You can review or change your answers using the question palette.<br>
+      When ready, click on <strong>Submit Exam</strong> button to finish.
+    </p>
+
+    <div class="finish-buttons">
+      <button pButton label="Review Answers" class="p-button-outlined" (click)="onReviewAnswers()"></button>
+
+      <button pButton label="Submit Exam" icon="pi pi-arrow-right" iconPos="right" class="p-button-primary"
+        (click)="goToSubmitSection()"></button>
+    </div>
+
+  </div>
+</p-dialog>

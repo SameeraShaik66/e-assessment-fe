@@ -1,87 +1,120 @@
 <div class="page-content">
   <div class="p-4 flex flex-column gap-4">
-    <div class="flex align-items-center justify-content-between">
-      <div>
-        <h1 class="font-bold attempt-title">Attempt History</h1>
-        <p class="text-surface-700">
-          Here is a detailed list of all the exams you have attempted.
-        </p>
-      </div>
-    </div>
-    <p-table
-      [value]="pagedExams()"
-      [loading]="loading()"
-      [paginator]="false"
-      [tableStyle]="{ 'min-width': '75rem' }"
-    >
-      <ng-template #header>
-        <tr>
-          <th style="width:25%">Name</th>
-          <th style="width:20%">Date Attempted</th>
-          <th style="width:15%">Score</th>
-          <th style="width:25%">Status</th>
-          <th style="width:15%">Action</th>
-        </tr>
-        <tr>
-          <th>
-            <p-iconfield>
-              <p-inputicon class="pi pi-search" />
-              <input pInputText type="text" [value]="search()" (input)="setSearch($event.target.value)" placeholder="Search exam" />
-            </p-iconfield>
-          </th>
-          <th></th>
-          <th></th>
-          <th>
-            <p-select
-              [options]="statuses"
-              [(ngModel)]="statusFilter"
-              optionLabel="label"
-              optionValue="value"
-              placeholder="Filter by Status"
-              (onChange)="setStatusFilter($event.value)"
-              class="w-full"
-              styleClass="p-select-sm"
-            />
-          </th>
-          <th></th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-exam>
-        <tr>
-          <td>
-            {{ exam.name }}
-          </td>
-          <td>
-            {{ exam.dateAttempted ? (exam.dateAttempted | date:'dd/MM/yyyy') : "-" }}
-          </td>
-          <td>
-            <span *ngIf="exam.score !== null && exam.score !== undefined; else dash">{{ exam.score }}</span>
-            <ng-template #dash>-</ng-template>
-          </td>
-          <td>
-            <p-tag [value]="exam.status" [severity]="getSeverity(exam.status)" />
-          </td>
-          <td>
-            <button *ngIf="exam.status === 'In Review'; else viewBtn" class="p-button p-button-text" (click)="showDetails(exam)">Details</button>
-            <ng-template #viewBtn>
-              <button class="p-button" (click)="viewResults(exam)">View Results</button>
-            </ng-template>
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="5">No exams found.</td>
-        </tr>
-      </ng-template>
-    </p-table>
 
+    <div>
+      <h1 class="font-bold attempt-title">Attempt History</h1>
+      <p class="text-surface-700">
+        Here is a detailed list of all the exams you have attempted.
+      </p>
+    </div>
+
+    <!-- FILTERS CARD -->
+    <p-card class="filters-card">
+      <div class="flex justify-between items-center gap-8">
+        <!-- Search -->
+        <div>
+          <label class="block text-sm font-medium mb-2"><strong>Exam</strong></label>
+          <p-iconfield>
+            <p-inputicon class="pi pi-search"></p-inputicon>
+            <input
+              pInputText
+              type="text"
+              placeholder="Search exam"
+              (input)="setSearch($event.target.value)"
+              style="width: 370px;"
+
+            />
+          </p-iconfield>
+        </div>
+
+        <!-- Status Dropdown -->
+        <div style="margin-left: 600px;">
+          <label class="block text-sm font-medium mb-2"><strong>Status</strong></label>
+          <p-select
+            [options]="statuses"
+            [(ngModel)]="statusFilter"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Status"
+            (ngModelChange)="setStatusFilter($event)"
+            style="width: 200px;">
+          </p-select>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- RESULTS TABLE -->
+    
+
+      
+
+      
+
+  <p-table
+  [value]="pagedExams()"
+  [loading]="loading()"
+  [paginator]="false"
+  sortMode="single"
+  (pSort)="onSort($event)"
+  [tableStyle]="{ 'min-width': '75rem' }">
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width:40%">Name</th>
+
+      <!-- Date Attempted: NOT SORTABLE -->
+      <th style="width:20%">
+        Date Attempted
+      </th>
+
+      <!-- Score Sort -->
+      <th style="width:20%" pSortableColumn="score">
+        Score
+        <p-sortIcon field="score"></p-sortIcon>
+      </th>
+
+      <th style="width:20%">Status</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-exam>
+    <tr>
+      <td>{{ exam.name }}</td>
+
+      <td>
+        {{ exam.dateAttempted ? (exam.dateAttempted | date:'dd-MM-yyyy') : '-' }}
+      </td>
+
+      <td>{{ exam.score ?? '-' }}</td>
+
+      <td>
+        <p-tag
+          [value]="exam.status"
+          [severity]="getSeverity(exam.status)">
+        </p-tag>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="4" class="text-left p-4 text-surface-500">
+        No exams found.
+      </td>
+    </tr>
+  </ng-template>
+
+</p-table>
+
+
+    <!-- PAGINATOR -->
     <p-paginator
       [first]="first()"
       [rows]="rows()"
       [totalRecords]="totalCount()"
       [rowsPerPageOptions]="pageSizeOptions"
-      (onPageChange)="onPageChange($event)"
-    ></p-paginator>
+      (onPageChange)="onPageChange($event)">
+    </p-paginator>
+
   </div>
 </div>

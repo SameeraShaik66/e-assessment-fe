@@ -1,93 +1,134 @@
 <div class="page-content">
-  <!-- src/app/private/components/all-exams/all-exams.html -->
   <div class="p-4 flex flex-column gap-4">
+
     <!-- Header -->
-    <div class="flex align-items-center justify-content-between">
-      <div>
-        <h1 class="font-bold attempt-title">All Exams</h1>
-        <p class="text-surface-700">
-          Browse and attempt exams available for you.
-        </p>
-      </div>
+    <div>
+      <h1 class="font-bold attempt-title">All Exams</h1>
+      <p class="text-surface-700">
+        Browse and attempt exams available for you.
+      </p>
     </div>
 
+    <!-- FILTERS TABLE (placed here) -->
+    <!-- FILTERS CARD -->
+<p-card class="filters-card">
+  <div class="flex justify-between items-center gap-8">
+    <!-- Exam Search -->
+    <div>
+      <label class="block text-sm font-medium mb-2"><strong>Exam</strong></label>
+      <p-iconfield class="w-full">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="text"
+          placeholder="Search exam"
+          (input)="setSearch($event.target.value)"
+          class="w-full"
+        />
+      </p-iconfield>
+    </div>
+
+    <!-- Company Search -->
+    <div class>
+      <label class="block text-sm font-medium mb-2"><strong>Company</strong></label>
+      <p-iconfield class="w-full">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="text"
+          placeholder="Search company"
+          (input)="setCompanySearch($event.target.value)"
+          class="w-full"
+        />
+      </p-iconfield>
+    </div>
+
+    <!-- Status Dropdown -->
+    <div style="margin-left: 220px;">
+      <label class="block text-sm font-medium mb-2"><strong>Status</strong></label>
+      <p-select
+        [options]="statusOptions"
+        [(ngModel)]="statusFilter"
+        optionLabel="label"
+        optionValue="key"
+        placeholder="Select Status"
+        (onChange)="setStatusFilter($event.value)"
+        style="width: 200px;"
+      >
+      </p-select>
+    </div>
+  </div>
+</p-card>
+
+
+
+    <!-- DATA TABLE (placed below filters table) -->
     <p-table
-      #dt1
       [value]="pagedExams()"
       [loading]="loading()"
       [paginator]="false"
       [tableStyle]="{ 'min-width': '75rem' }"
     >
-      <ng-template #header>
+      <ng-template pTemplate="header">
         <tr>
           <th style="width:25%">Name</th>
-          <th style="width:18%">Company</th>
+          <th style="width:18%">Category</th>
           <th style="width:10%">Duration</th>
           <th style="width:10%">Questions</th>
           <th style="width:15%">Status</th>
           <th style="width:15%">Action</th>
         </tr>
-        <tr>
-          <th>
-            <p-iconfield>
-              <p-inputicon class="pi pi-search" />
-              <input pInputText type="text" (input)="setSearch($event.target.value)" placeholder="Search exam" />
-            </p-iconfield>
-          </th>
-          <th></th>
-          <th></th>
-          <th></th>
-          <th>
-            <p-select
-              [options]="statusOptions"
-              [(ngModel)]="statusFilter"
-              optionLabel="label"
-              optionValue="key"
-              placeholder="Filter by Status"
-              (onChange)="setStatusFilter($event.value)"
-              class="w-full"
-              styleClass="p-select-sm"
-            />
-          </th>
-          <th></th>
-        </tr>
       </ng-template>
-      <ng-template #body let-exam>
+
+      <ng-template pTemplate="body" let-exam>
         <tr>
+          <td>{{ exam.title }}</td>
+          <td>{{ exam.company }}</td>
+          <td>{{ exam.durationMins }} Mins</td>
+          <td>{{ exam.questions }}</td>
           <td>
-            {{ exam.title }}
-          </td>
-          <td>
-            {{ exam.company }}
-          </td>
-          <td>
-            {{ exam.durationMins }} Mins
-          </td>
-          <td>
-            {{ exam.questions }}
-          </td>
-          <td>
-            <p-tag [value]="statusLabel(exam.status)" [severity]="getSeverity(exam.status)" />
+            <p-tag
+              [value]="statusLabel(exam.status)"
+              [severity]="getSeverity(exam.status)"
+            />
           </td>
           <td>
             <button
+              *ngIf="exam.status === 'live'"
               class="p-button"
-              [class.p-button-text]="exam.status !== 'live'"
               [disabled]="exam.ctaDisabled"
-              [routerLink]="exam.status === 'live' ? ['/private/start-assessment', exam.id] : null"
+              [routerLink]="
+                exam.status === 'live'
+                  ? ['/private/start-assessment', exam.id]
+                  : null
+              "
             >
               {{ exam.ctaLabel }}
+            </button>
+            <span *ngIf="exam.status === 'upcoming'" class="upcoming-attempt-text">
+              {{ exam.ctaLabel }}
+            </span>
+            <button
+              *ngIf="exam.status === 'closed' && !exam.ctaDisabled"
+              class="p-button"
+              [routerLink]="['/private/my-results']"
+            >
+              View Results
             </button>
           </td>
         </tr>
       </ng-template>
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="6">No exams found.</td>
-        </tr>
-      </ng-template>
+      <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6" class="text-left p-5 text-surface-500">
+        No exams found.
+      </td>
+    </tr>
+  </ng-template>
+
     </p-table>
 
+    <!-- PAGINATOR -->
     <p-paginator
       [first]="first()"
       [rows]="rows()"
@@ -95,5 +136,6 @@
       [rowsPerPageOptions]="pageSizeOptions"
       (onPageChange)="onPageChange($event)"
     ></p-paginator>
+
   </div>
 </div>

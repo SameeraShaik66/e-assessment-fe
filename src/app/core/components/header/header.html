@@ -1,46 +1,57 @@
-<header *ngIf="showHeader">
-  <div class="header-card">
-    <p-menubar [model]="items">
-      
-      <ng-template #start>
-        <img
-          src="images/e-logo.png"
-          alt="AVK Logo"
-          class="header-logo"
-        />
-      </ng-template>
+<div
+  class="card"
+  style="position: relative; z-index: 1000;"
+  *ngIf="!hideHeader"
+>
+  <p-menubar [model]="items">
+    
+    <!-- LEFT LOGO -->
+    <ng-template #start>
+      <img
+        src="images/e-logo.png"
+        alt="AVK Logo"
+        style="height: 60px; width: 150px;"
+      />
+    </ng-template>
 
-      <ng-template #end>
-        <div class="header-actions">
+    <!-- CUSTOM ITEM TEMPLATE -->
+    <ng-template #item let-item let-root="root">
+      <a pRipple class="flex align-items-center p-menubar-item-link">
+        <span class="font-medium">{{ item.label }}</span>
+
+        <!-- Dropdown arrow -->
+        <i
+          *ngIf="item.items"
+          [class]="root ? 'pi pi-angle-down ml-2' : 'pi pi-angle-right ml-auto'">
+        </i>
+      </a>
+    </ng-template>
+
+    <!-- RIGHT SIDE ACTIONS -->
+    <ng-template #end>
+      <div class="header-actions">
+
+        <!-- LOGGED OUT -->
+        <p-button
+          *ngIf="!isLoggedIn"
+          label="Login"
+          variant="outlined"
+          routerLink="/login">
+        </p-button>
+
+        <!-- LOGGED IN -->
+        <ng-container *ngIf="isLoggedIn">
           <p-button
-            *ngIf="!isLoggedIn"
-            pRipple
-            label="Login"
+            label="Profile"
+            icon="pi pi-user"
             variant="outlined"
-            routerLink="/login">
+            routerLink="/private/profile">
           </p-button>
 
-          <ng-container *ngIf="isLoggedIn">
-            <p-button
-              pRipple
-              label="Profile"
-              icon="pi pi-user"
-              variant="outlined"
-              routerLink="/profile">
-            </p-button>
+        </ng-container>
 
-            <p-button
-              pRipple
-              label="Logout"
-              icon="pi pi-sign-out"
-              severity="danger"
-              variant="outlined"
-              (click)="logout()">
-            </p-button>
-          </ng-container>
-        </div>
-      </ng-template>
+      </div>
+    </ng-template>
 
-    </p-menubar>
-  </div>
-</header>
+  </p-menubar>
+</div>

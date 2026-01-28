@@ -21,7 +21,8 @@ export class StartAssessment implements OnInit {
   totalQuestions = 0;
   isAgreed = false;
   quizId: number = 1;
-  isLoading = false;
+
+  isLoading = true; // 👈 START WITH LOADER ON
 
   constructor(
     private quizService: QuizService,
@@ -29,7 +30,7 @@ export class StartAssessment implements OnInit {
     private attemptState: AttemptStateService,
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
@@ -39,18 +40,23 @@ export class StartAssessment implements OnInit {
   }
 
   loadMetadata(): void {
+    this.isLoading = true; // 👈 ENSURE LOADER ON
+
     this.quizService.getQuizMetadata(this.quizId).subscribe({
       next: data => {
         this.quizTitle = data.title;
         this.totalDurationMinutes = data.totalDurationMinutes;
         this.totalQuestions = data.totalQuestions;
+        this.isLoading = false; // 👈 METADATA READY
       },
       error: err => {
         console.error('Failed to load quiz metadata', err);
+        this.isLoading = false;
         this.router.navigate(['/private/dashboard']);
       }
     });
   }
+
 
   onToggleAgreement(): void {
     this.isAgreed = !this.isAgreed;
