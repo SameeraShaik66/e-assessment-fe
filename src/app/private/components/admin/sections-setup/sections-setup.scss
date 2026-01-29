@@ -1,15 +1,49 @@
 .page-bg {
   background: #f3f4f6;
   min-height: 100vh;
-  //padding: 24px 0;
+  padding: 28px;
 }
+
 .page-wrapper {
   max-width: 1180px;
-  margin: 0 auto;
-  padding-left: 10px;
-  padding-right: 10px;
+  margin: 36px auto 0;
 }
- 
+
+/* STEPPER STYLES */
+.stepper {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0 28px;
+}
+
+.step {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.step.active {
+  background: #e8f0ff;
+  color: #2563eb;
+}
+
+.step.clickable {
+  cursor: pointer;
+}
+
+.step.clickable:hover {
+  background: #f1f5f9;
+  color: #1d4ed8;
+}
+
+.step.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* Header */
 .header-row {
   display: flex;
@@ -19,27 +53,36 @@
 }
 
 .header-row h2 {
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
 .subtitle {
   color: #6b7280;
   margin-top: 4px;
+  font-size: 14px;
 }
 
 /* Section Card */
 .section-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 0px 2px;
-  margin-bottom: 20px;
   background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+  border: none;
 }
 
-/* Row layout */
-/* Top row */
+.section-card ::ng-deep .p-card-body {
+  padding: 0;
+}
+
+.section-card ::ng-deep .p-card-content {
+  padding: 0;
+}
+
+/* Layout */
 .top-row {
   display: flex;
   align-items: flex-end;
@@ -51,7 +94,6 @@
   flex: 1;
 }
 
-/* Bottom row */
 .bottom-row {
   display: grid;
   grid-template-columns: 1.5fr 1.5fr auto;
@@ -59,60 +101,43 @@
   align-items: flex-end;
 }
 
-/* Delete icon alignment */
-.delete-btn {
-  margin-bottom: 6px;
-}
-
 /* Labels */
 label {
   font-size: 14px;
-  color: #4f5358;
-  margin-bottom: 4px;
+  color: #4b5563;
+  margin-bottom: 6px;
   display: block;
+  font-weight: 600;
 }
 
 /* Inputs */
 input[pInputText] {
   font-size: 14px;
-  color: #000;
   width: 100%;
   height: 40px;
-  background: #f3f4f6;
-   
+  background: #f1f5f9 !important;
+  border: 1px solid #d6dae3 !important;
+  border-radius: 10px !important;
+  padding: 0 12px;
+  box-shadow: none !important;
 }
 
-/* Remove default button padding */
-.p-button.p-button-text {
-  padding: 6px;
-}
-.icon-btn {
-  padding: 4px;
-  color: #64748b;
+input[pInputText]:hover {
+  border-color: #2563eb !important;
 }
 
-.icon-btn:hover {
-  color: #2563eb;
+input[pInputText]:focus {
+  border-color: #2563eb !important;
+  outline: none;
 }
 
-
-/* Empty state */
-.empty-box {
-  margin-top: 24px;
-  border: 2px dashed #cbd5e1;
-  //border: 2px dashed #d0d7de;
-  border-radius: 12px;
-  padding: 48px;
-  //padding: 40px;
-  text-align: center;
-  color: #64748b;
-  //color: #6b7280;
-}
 /* Footer */
 .footer-bar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-top: 32px;
+  padding-top: 24px;
 }
 
 .footer-actions {
@@ -122,6 +147,74 @@ input[pInputText] {
 
 .draft {
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 14px;
   color: #525252;
+  padding: 8px 0;
+
+  &:hover {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+}
+
+/* =====================================================
+   PRIME NG BUTTON OVERRIDES
+   ===================================================== */
+
+::ng-deep {
+
+  /* Base */
+  .p-button {
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  /* Primary */
+  .p-button-primary {
+    background: #2563eb;
+    border: none;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+  }
+
+  /* Secondary (used by page-1 Previous) */
+  .p-button-secondary {
+    background: #f1f5f9;
+    border: 1px solid #d6dae3;
+    color: #4b5563;
+
+    &:hover {
+      background: #e2e8f0;
+    }
+  }
+
+  /* DEFAULT text button (leave untouched globally) */
+  .p-button-text {
+    background: transparent;
+    border: none;
+  }
+
+  /* =================================================
+     ✅ FIX: PAGE-2 PREVIOUS BUTTON
+     ================================================= */
+
+  button.p-button.p-button-text.prev-btn {
+    background: #f1f5f9 !important;
+    border: 1px solid #d6dae3 !important;
+    color: #4b5563 !important;
+
+    border-radius: 10px;
+    padding: 10px 20px;
+    box-shadow: none;
+
+    &:hover {
+      background: #e2e8f0 !important;
+      color: #2563eb !important;
+    }
+  }
 }

@@ -9,28 +9,27 @@
   <!-- STEPPER -->
   <div class="stepper">
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/quiz-create')">
+    <div class="step clickable" (click)="navigateTo('/admin/create-quiz')">
       Basic Info
     </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/add-sections')">
+    <div class="step clickable" (click)="navigateTo('/admin/sections-setup')">
       Add Sections
     </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/add-questions')">
+    <div class="step clickable" (click)="navigateTo('/admin/add-question')">
       Add Questions
     </div>
 
     <div class="step active">
       Extra Config Settings
     </div>
+    <div class="step clickable" (click)="navigateTo('/admin/exam-preview')">
+      Full Exam Preview
+    </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/review-publish')">
-      Review & Publish
+    <div class="step clickable" (click)="navigateTo('/admin/publish')">
+      Publish
     </div>
 
   </div>
@@ -42,26 +41,36 @@
       <h3>Shuffling & Randomization</h3>
     </div>
 
+    <!-- Shuffle Questions -->
     <div class="row">
       <div>
         <strong>Shuffle Questions</strong>
-        <p>Randomize question order for each candidate.</p>
+        <p>Randomize question order for each candidate within each section.</p>
       </div>
 
       <label class="switch">
-        <input type="checkbox" [(ngModel)]="config().shuffleQuestions">
+        <input
+          type="checkbox"
+          [(ngModel)]="config().shuffleQuestions"
+          (change)="onShuffleQuestionsChange()"
+        />
         <span class="slider"></span>
       </label>
     </div>
 
+    <!-- Shuffle Options -->
     <div class="row">
       <div>
         <strong>Shuffle Options</strong>
-        <p>Randomize order of answer choices.</p>
+        <p>Randomize order of answer choices for all questions.</p>
       </div>
 
       <label class="switch">
-        <input type="checkbox" [(ngModel)]="config().shuffleOptions">
+        <input
+          type="checkbox"
+          [(ngModel)]="config().shuffleOptions"
+          (change)="onShuffleOptionsChange()"
+        />
         <span class="slider"></span>
       </label>
     </div>
@@ -78,7 +87,13 @@
 
     <div class="input-with-icon">
       <span class="clock">🕒</span>
-      <input type="number" [(ngModel)]="config().examDuration">
+      <input
+        type="number"
+        [(ngModel)]="config().examDuration"
+        (change)="onExamDurationChange()"
+        min="1"
+        step="1"
+      />
     </div>
 
     <p class="note">
@@ -88,12 +103,12 @@
 
   <!-- FOOTER -->
   <div class="footer">
-    <button class="btn-secondary" (click)="goPrevious()">
-      ← Previous: Add Questions
+    <button class="btn-secondary" (click)="navigateTo('/admin/add-question')">
+      ← Previous
     </button>
 
-    <button class="btn-primary" (click)="goNext()">
-      Next: Review & Publish →
+    <button class="btn-primary" (click)="navigateTo('/admin/exam-preview')">
+      Next: Full Exam Preview →
     </button>
   </div>
 

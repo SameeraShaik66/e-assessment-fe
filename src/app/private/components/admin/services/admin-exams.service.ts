@@ -8,8 +8,14 @@ export class AdminExamsService {
 
   constructor(private api: ApiService) {}
 
-  getExams() {
-    return this.api.get<any[]>('/admin/exams');
+  
+  getExams(status = 'All'){
+    return this.api.get<any>(
+      '/v1/admin/examManagement',
+      {
+        status
+      }
+    );
   }
 
   getExamById(id: number) {
@@ -25,6 +31,24 @@ export class AdminExamsService {
   }
 
   deleteExam(id: number) {
-    return this.api.delete(`/admin/exams/${id}`);
+    return this.api.delete(`/v1/admin/deleteQuiz?id=${id}`);
+  }
+
+  editExam(id: number) {
+    return this.api.get<any>(`/v1/admin/editQuiz?id=${id}`);
+  }
+
+  publishExam(id: number) {
+    return this.api.put('/v1/admin/changeQuizStatus', {
+      id: id,
+      publish: true
+    });
+  }
+
+  draftExam(id: number) {
+    return this.api.put('/v1/admin/changeQuizStatus', {
+      id: id,
+      publish: false
+    });
   }
 }

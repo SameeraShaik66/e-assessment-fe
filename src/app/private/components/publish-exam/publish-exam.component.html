@@ -1,100 +1,100 @@
 <div class="review-page">
-
+ 
   <h1>Publish</h1>
   <p class="subtitle">
     Please double-check all exam configurations. Once published, the exam will be live for candidates.
   </p>
-
+ 
   <div class="stepper">
-    <div class="step clickable" (click)="navigateTo('/private/quiz-create')">
-      Basic Info
+    <div class="step clickable" (click)="navigateTo('/admin/create-quiz')">Basic Info</div>
+    <div class="step clickable" (click)="navigateTo('/admin/sections-setup')">Add Sections</div>
+    <div class="step clickable" (click)="navigateTo('/admin/add-question')">Add Questions</div>
+    <div class="step clickable" (click)="navigateTo('/admin/exam-config')">Extra Config Settings</div>
+    <div class="step clickable" (click)="navigateTo('/admin/exam-preview')">
+      Full Exam Preview
     </div>
-
-    <div class="step clickable" (click)="navigateTo('/private/add-sections')">
-      Add Sections
-    </div>
-
-    <div class="step clickable" (click)="navigateTo('/private/add-questions')">
-      Add Questions
-    </div>
-
-    <div class="step clickable" (click)="navigateTo('/private/exam-configuration')">
-      Extra Config Settings
-    </div>
-
-    <div class="step active">
-      Publish
-    </div>
+    <div class="step active">Publish</div>
   </div>
-
+ 
   <div class="card">
-
     <div class="card-header">
       <h3>Exam Summary</h3>
-      <button class="edit-link" (click)="onEditDetails()">✏️ Edit Details</button>
+      <button class="edit-link" (click)="onEditDetails()"> Edit Details</button>
     </div>
-
+ 
     <div class="card-body">
-
-      <!-- LEFT -->
+ 
       <div class="left">
         <div class="row">
           <span class="label">EXAM TITLE</span>
-          <span class="value">Frontend Developer Assessment</span>
+          <span class="value">{{ examData.title || '—' }}</span>
         </div>
-
+ 
         <div class="row">
-          <span class="label">ROLE / POSITION</span>
-          <span class="value">👤 Frontend Developer</span>
+          <span class="label">Category</span>
+          <span class="value"> {{ roleLabel }}</span>
         </div>
-
+ 
         <div class="row">
           <span class="label">DURATION</span>
-          <span class="value">⏱ 90 Minutes</span>
+          <span class="value">{{ examData.timeLimitSeconds / 60 }} Minutes</span>
         </div>
       </div>
-
-      <!-- RIGHT -->
+ 
       <div class="right">
-
+ 
         <div class="composition-block">
-          <span class="label">TOTAL COMPOSITION</span>
-
-          <div class="composition">
-            <div class="metric">
-              <span class="number">25</span>
-              <span class="text">Questions</span>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="metric">
-              <span class="number">100</span>
-              <span class="text">Marks</span>
-            </div>
-          </div>
-        </div>
-
+  <span class="label">TOTAL COMPOSITION</span>
+ 
+  <div class="composition">
+    <div class="metric">
+      <span class="number">{{ totalQuestions }}</span>
+      <span class="text">Questions</span>
+    </div>
+ 
+    <div class="divider"></div>
+ 
+    <div class="metric">
+      <span class="number">{{ totalMarks }}</span>
+      <span class="text">Marks</span>
+    </div>
+  </div>
+</div>
+ 
         <div class="schedule">
           <span class="label">SCHEDULE</span>
-          <p><strong>Starts:</strong> Oct 26, 2024, 10:00 AM</p>
-          <p><strong>Ends:</strong> Oct 26, 2024, 11:30 AM</p>
+          <p><strong>Starts:</strong> {{ formatDate(examData.effectiveFrom) }}</p>
+          <p><strong>Ends:</strong> {{ formatDate(examData.expiresAt) }}</p>
         </div>
-
+ 
       </div>
     </div>
   </div>
-
-  <!-- FOOTER -->
+ 
   <div class="footer">
-    <button class="link-btn" (click)="goPrevious()">
-      ← Previous: Extra Config Settings
-    </button>
-
+    <button type="button" class="link-btn" (click)="goPrevious()">← Previous</button>
+ 
     <div class="actions">
-      <button class="draft-btn">Save Draft</button>
-      <button class="publish-btn" (click)="onPublish()">🚀 Publish Exam</button>
+      <button type="button" class="draft-btn"
+              (click)="onSaveDraft($event)"
+              [disabled]="isSavingDraft || isPublishing">
+        {{ isSavingDraft ? 'Saving…' : 'Save Draft' }}
+      </button>
+ 
+      <button type="button" class="publish-btn"
+              (click)="onPublish($event)"
+              [disabled]="isPublishing || isSavingDraft">
+        {{ isPublishing ? 'Publishing…' : ' Publish Exam' }}
+      </button>
     </div>
   </div>
-
+ 
+  <div class="toast-container" *ngIf="toast.visible">
+    <div class="toast"
+         [class.success]="toast.type === 'success'"
+         [class.error]="toast.type === 'error'">
+      {{ toast.message }}
+    </div>
+  </div>
+ 
 </div>

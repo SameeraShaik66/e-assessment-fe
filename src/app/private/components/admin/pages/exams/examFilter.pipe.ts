@@ -6,18 +6,29 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class ExamFilterPipe implements PipeTransform {
 
-  transform(exams: any[], searchText: string, status: string | null): any[] {
+  transform(
+    exams: any[],
+    searchText: string,
+    status: string | null
+  ): any[] {
+
     if (!exams) return [];
 
-    return exams.filter(exam => {
-      const matchesText =
-        !searchText ||
-        exam.title.toLowerCase().includes(searchText.toLowerCase());
+    let filtered = exams;
 
-      const matchesStatus =
-        !status || exam.status === status;
+    // 🔹 STATUS FILTER
+    if (status && status !== 'All') {
+      filtered = filtered.filter(exam => exam.status === status);
+    }
 
-      return matchesText && matchesStatus;
-    });
+    // 🔹 SEARCH FILTER
+    if (searchText) {
+      const text = searchText.toLowerCase();
+      filtered = filtered.filter(exam =>
+        exam.title.toLowerCase().includes(text)
+      );
+    }
+
+    return filtered;
   }
 }

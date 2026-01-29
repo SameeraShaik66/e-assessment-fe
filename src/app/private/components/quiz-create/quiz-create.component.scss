@@ -170,3 +170,52 @@
   justify-content: flex-end;
   gap: 12px;
 }
+/* Override PrimeNG DatePicker internal styles */
+:host ::ng-deep .p-datepicker {
+  width: 100%;
+}
+
+:host ::ng-deep .p-datepicker-trigger {
+  display: none; /* removes the reserved right-side space */
+}
+
+:host ::ng-deep .p-datepicker input.p-inputtext {
+  width: 100%;
+  height: 36px;
+  padding: 5px 8px;
+  font-size: 14px;
+}
+/* Make Cancel button visually lighter but consistent */
+:host ::ng-deep .action-bar p-button:first-child .p-button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+
+  /* SUBTLE SIZE ADJUSTMENT */
+  min-width: 136px !important;   /* smaller than Next */
+  height: 44px !important;
+  padding: 0 16px !important;    /* slightly tighter */
+
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  /* LIGHTER SHADOW = lighter visual weight */
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22) !important;
+}
+
+/* Hover */
+:host ::ng-deep .action-bar p-button:first-child .p-button:hover {
+  background: #1d4ed8 !important;
+}
+
+/* Disabled */
+:host ::ng-deep .action-bar p-button:first-child .p-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+

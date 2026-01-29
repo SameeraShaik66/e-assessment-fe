@@ -1,27 +1,33 @@
-import { ChangeDetectionStrategy, Component, signal, effect } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  signal,
+  effect
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
-import { InputNumber } from 'primeng/inputnumber';
 import { Select } from 'primeng/select';
 import { DatePicker } from 'primeng/datepicker';
 import { Button } from 'primeng/button';
 
-import { QuizService } from '../../services/quiz.service';
-import { QuizCreateRequest } from '../../models/quiz.model';
-
-const STORAGE_KEY = 'create-exam';
+import { QuizStateService } from '../../services/quiz-state.service';
+import { QuizService } from '@private/services/quiz.service';
+import { QuizEditResponse } from '@private/models/quiz-edit.model';
 
 @Component({
   selector: 'app-quiz-create',
   standalone: true,
   imports: [
+    CommonModule,
     FormsModule,
+    RouterModule,
     InputText,
     Textarea,
-    InputNumber,
     Select,
     DatePicker,
     Button
@@ -30,120 +36,209 @@ const STORAGE_KEY = 'create-exam';
   styleUrl: './quiz-create.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class QuizCreateComponent {
+export class QuizCreateComponent implements OnInit {
 
-  constructor(
-    private quizService: QuizService,
-    private router: Router
-  ) {
-    this.restoreFromLocalStorage();
-    this.syncToLocalStorage();
-  }
-
-
-  currentRoute = signal(this.router.url);
-
-  navigateTo(path: string): void {
-    this.router.navigateByUrl(path);
-  }
-
-  isActive(path: string): boolean {
-    return this.currentRoute().includes(path);
-  }
-
-
-  examTitle = signal<string>('');
-  examDescription = signal<string>('');
+  /* =======================
+     FORM STATE
+     ======================= */
+  quizId?: number;
+  isEditMode = false;
+  examTitle = signal('');
+  examDescription = signal('');
 
   category = signal<string | null>(null);
-  difficulty = signal<string>('intermediate');
-  gradingMode = signal<string>('auto');
+  customCategory = signal('');
 
-  duration = signal<number | null>(null);
+  difficulty = signal('MEDIUM');
+  gradingMode = signal('AUTO');
+
+  /** ✅ UI FIELD (MINUTES) */
+  durationMinutes = signal<number | null>(null);
+
   totalMarks = signal<number | null>(null);
 
   effectiveFrom = signal<Date | null>(null);
   expiresAt = signal<Date | null>(null);
 
+  /* =======================
+     DROPDOWNS
+     ======================= */
+
   categories = [
-    { label: 'Frontend Development', value: 'frontend' },
-    { label: 'Backend Development', value: 'backend' },
-    { label: 'Full Stack', value: 'fullstack' },
-    { label: 'Data Engineering', value: 'data' }
+    { label: 'Frontend', value: 'FRONTEND' },
+    { label: 'Backend', value: 'BACKEND' },
+    { label: 'Full Stack', value: 'FULLSTACK' },
+    { label: 'Technical', value: 'TECHNICAL' },
+    { label: 'Aptitude', value: 'APTITUDE' },
+    { label: 'Verbal', value: 'VERBAL' },
+    { label: 'Other', value: 'OTHER' }
   ];
 
   difficultyLevels = [
-    { label: 'Beginner', value: 'beginner' },
-    { label: 'Intermediate', value: 'intermediate' },
-    { label: 'Advanced', value: 'advanced' }
+    { label: 'Beginner', value: 'BEGINNER' },
+    { label: 'Intermediate', value: 'MEDIUM' },
+    { label: 'Advanced', value: 'ADVANCED' }
   ];
 
   gradingModes = [
-    { label: 'Automatic (MCQ / Code)', value: 'auto' },
-    { label: 'Manual Evaluation', value: 'manual' }
+    { label: 'Automatic', value: 'AUTO' },
+    { label: 'Manual', value: 'MANUAL' }
   ];
 
-
-  private saveToLocalStorage(data: QuizCreateRequest): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }
-
-  private restoreFromLocalStorage(): void {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return;
-
-    const data: Partial<QuizCreateRequest> = JSON.parse(stored);
-
-    this.examTitle.set(data.title ?? '');
-    this.examDescription.set(data.description ?? '');
-
-    this.category.set(data.category ?? null);
-    this.difficulty.set(data.difficulty ?? 'intermediate');
-    this.gradingMode.set(data.gradingMode ?? 'auto');
-
-    this.duration.set(data.duration ?? null);
-    this.totalMarks.set(data.totalMarks ?? null);
-
-    this.effectiveFrom.set(
-      data.effectiveFrom ? new Date(data.effectiveFrom) : null
-    );
-    this.expiresAt.set(
-      data.expiresAt ? new Date(data.expiresAt) : null
-    );
-  }
-
-
-  private syncToLocalStorage(): void {
+  constructor(
+    private quizStateService: QuizStateService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private quizService: QuizService
+  ) {
+    /* =======================
+       AUTO SAVE STEP 1
+       ======================= */
     effect(() => {
-      const payload = this.buildRequest();
-      this.saveToLocalStorage(payload);
+      if (!this.isFormCompleted()) return;
+      if (this.isEditMode && !this.quizId) return;
+
+      this.quizStateService.updateStep1({
+        title: this.examTitle(),
+        description: this.examDescription(),
+        category:
+          this.category() === 'OTHER'
+            ? this.customCategory()
+            : this.category()!,
+        difficulty: this.difficulty(),
+        gradingMode: this.gradingMode(),
+        totalMarks: this.totalMarks() || 0,
+
+        /** 🔥 CONVERT MINUTES → SECONDS */
+        timeLimitSeconds: this.durationMinutes()! * 60,
+
+        effectiveFrom: this.effectiveFrom()!,
+        expiresAt: this.expiresAt()!
+      });
     });
   }
 
+  /* =======================
+     RESTORE FROM STATE
+     ======================= */
 
-  private buildRequest(): QuizCreateRequest {
-    return {
-      title: this.examTitle(),
-      description: this.examDescription(),
-      category: this.category(),
-      difficulty: this.difficulty(),
-      gradingMode: this.gradingMode(),
-      duration: this.duration(),
-      totalMarks: this.totalMarks(),
-      effectiveFrom: this.effectiveFrom(),
-      expiresAt: this.expiresAt(),
-      status: 'Draft'
-    };
+  ngOnInit(): void {
+    const state = this.quizStateService.getFinalPayload();
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (id) {
+      this.quizId = +id;
+      this.isEditMode = true;
+      this.loadQuizForEdit(this.quizId);
+      return;
+    }
+    if (!state || !state.timeLimitSeconds) return;
+
+    this.restoreFromState(state);
+  }
+
+  restoreFromState(state: any): void {
+    this.examTitle.set(state.title);
+    this.examDescription.set(state.description);
+    this.category.set(state.category);
+    this.difficulty.set(state.difficulty);
+    this.gradingMode.set(state.gradingMode);
+    this.durationMinutes.set(state.timeLimitSeconds / 60);
+    this.effectiveFrom.set(new Date(state.effectiveFrom));
+    this.expiresAt.set(new Date(state.expiresAt));
   }
 
 
-  saveDraft(): void {
-    const payload = this.buildRequest();
-    this.saveToLocalStorage(payload);
-    this.quizService.saveDraft(payload);
+  /* =======================
+     VALIDATION
+     ======================= */
+
+  isFormCompleted(): boolean {
+    return !!(
+      this.examTitle().trim() &&
+      this.category() &&
+      (this.category() !== 'OTHER' || this.customCategory().trim()) &&
+      this.durationMinutes() &&
+      this.durationMinutes()! > 0 &&
+      this.effectiveFrom() &&
+      this.expiresAt()
+    );
+  }
+
+  /* =======================
+     NAVIGATION
+     ======================= */
+
+  isActive(path: string): boolean {
+    return this.router.url.startsWith(path);
+  }
+
+  navigateTo(path: string): void {
+    if (this.isFormCompleted()) {
+      this.router.navigateByUrl(path);
+    }
   }
 
   goToSections(): void {
-    this.router.navigate(['/private/add-sections']);
+    if (!this.isFormCompleted()) return;
+    this.router.navigate(['/admin/sections-setup']);
+  }
+
+  /* =======================
+     CLEAR
+     ======================= */
+
+  clearAll(): void {
+    this.quizStateService.clear();
+    this.examTitle.set('');
+    this.examDescription.set('');
+    this.category.set(null);
+    this.customCategory.set('');
+    this.durationMinutes.set(null);
+    this.totalMarks.set(null);
+    this.effectiveFrom.set(null);
+    this.expiresAt.set(null);
+  }
+
+  loadQuizForEdit(id: number): void {
+    this.quizService.getQuizById(id).subscribe({
+      next: (quiz: QuizEditResponse) => {
+
+        const effectiveFromDate = new Date(quiz.effectiveFrom);
+        const expiresAtDate = new Date(quiz.expiresAt);
+
+        this.examTitle.set(quiz.title);
+        this.examDescription.set(quiz.description);
+
+        if (this.categories.some(c => c.value === quiz.category)) {
+          this.category.set(quiz.category);
+        } else {
+          this.category.set('OTHER');
+          this.customCategory.set(quiz.category);
+        }
+
+        this.difficulty.set(quiz.difficulty);
+        this.gradingMode.set(quiz.gradingMode);
+
+        // seconds → minutes
+        this.durationMinutes.set(quiz.timeLimitSeconds / 60);
+
+        this.effectiveFrom.set(effectiveFromDate);
+        this.expiresAt.set(expiresAtDate);
+
+        // ✅ FIX: pass correct Date types
+        this.quizStateService.updateStep1({
+          title: quiz.title,
+          description: quiz.description,
+          category: quiz.category,
+          difficulty: quiz.difficulty,
+          gradingMode: quiz.gradingMode,
+          timeLimitSeconds: quiz.timeLimitSeconds,
+          effectiveFrom: effectiveFromDate,
+          expiresAt: expiresAtDate,
+          totalMarks: quiz.totalMarks
+        });
+      }
+    });
   }
 }

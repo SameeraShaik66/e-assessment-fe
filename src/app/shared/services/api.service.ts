@@ -10,8 +10,11 @@ export class ApiService {
   private http = inject(HttpClient);
   public baseUrl = "http://localhost:8080/api"
 
-  get<T>(url: string) {
-    return this.http.get<T>(`${this.baseUrl}${url}`);
+  get<T>(url: string, params?: any) {
+    return this.http.get<T>(
+      `${this.baseUrl}${url}`,
+      { params }
+    );
   }
 
   post<T>(url: string, body: any) {

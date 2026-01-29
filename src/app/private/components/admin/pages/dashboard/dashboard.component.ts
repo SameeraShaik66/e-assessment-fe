@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { ChartModule } from 'primeng/chart';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
+import { AdminDashboard, DailyRegistration } from '../../models/admin-dashboard.model';
+import { AdminDashboardService } from '../../services/admin-dashboard.service';
 
 @Component({
   standalone: true,
@@ -19,21 +21,17 @@ import { Router } from '@angular/router';
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class AdminDashboardComponent {
+export class AdminDashboardComponent implements OnInit {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private dashboardService: AdminDashboardService) {}
 
   /* =======================
      STATS
   ======================= */
-  stats = [
-    { title: 'Total Students Registered', value: 1250 },
-    { title: 'Active Exams', value: 8 },
-    { title: 'Total Submissions', value: 4320 },
-    { title: 'Pending Reviews', value: 150 }
-  ];
-
+  stats: any[] = [];
+  dashboard!: AdminDashboard;
   registrationsGrowth = 15.3;
+  chartData!: any;
 
   /* =======================
      QUICK ACCESS (EXACT 4)
@@ -69,34 +67,6 @@ export class AdminDashboardComponent {
   /* =======================
      CHART (MATCH IMAGE)
   ======================= */
-  chartData = {
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    datasets: [
-      {
-        data: [30, 55, 40, 75, 45, 90, 65],
-        fill: true,
-        tension: 0.55,
-        borderWidth: 3,
-        borderColor: '#2563eb',
-        backgroundColor: (ctx: any) => {
-          const chart = ctx.chart;
-          const { ctx: c, chartArea } = chart;
-          if (!chartArea) return null;
-
-          const gradient = c.createLinearGradient(
-            0,
-            chartArea.top,
-            0,
-            chartArea.bottom
-          );
-          gradient.addColorStop(0, 'rgba(37,99,235,0.25)');
-          gradient.addColorStop(1, 'rgba(37,99,235,0)');
-          return gradient;
-        },
-        pointRadius: 0
-      }
-    ]
-  };
 
   chartOptions = {
     responsive: true,
@@ -111,6 +81,10 @@ export class AdminDashboardComponent {
     }
   };
 
+   ngOnInit(): void {
+      this.loadDashboard();
+    }
+
   /* =======================
      ACTIONS
   ======================= */
@@ -118,5 +92,49 @@ export class AdminDashboardComponent {
     this.router.navigate(['/admin/exams'], {
       queryParams: { examId: exam.id }
     });
+  }
+
+  loadDashboard(): void {
+    this.dashboardService.getStats().subscribe({
+      next: (data) => {
+        this.dashboard = data;
+        this.mapStats(data);
+        this.mapChartData(data.dailyRegistrations);
+        this.registrationsGrowth = data.registrationsGrowth || 0;
+      },
+      error: (err) => {
+        console.error('Dashboard load failed', err);
+      }
+    });
+  }
+
+  mapStats(data: AdminDashboard): void {
+    this.stats = [
+      { title: 'Total Students Registered', value: data.totalRegistration },
+      { title: 'Active Exams', value: data.activeExams },
+      { title: 'Total Submissions', value: data.totalSubmissions },
+      { title: 'Pending Reviews', value: data.pendingReviews }
+    ];
+  }
+  
+  mapChartData(registrations: DailyRegistration[]): void {
+    this.chartData = {
+      labels: registrations.map(r => {
+        const d = new Date(r.date);
+        return `${d.getDate()}/${d.getMonth() + 1}`;
+      }),
+      datasets: [
+        {
+          data: registrations.map(r => r.count),
+          fill: true,
+          tension: 0.55,
+          borderWidth: 3,
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37,99,235,0.2)',
+          pointRadius: registrations.length === 1 ? 4 : 0,
+          pointHoverRadius: 6
+        }
+      ]
+    };
   }
 }

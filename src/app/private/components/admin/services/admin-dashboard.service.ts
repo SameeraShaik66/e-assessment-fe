@@ -9,10 +9,10 @@ export class AdminDashboardService {
   constructor(private api: ApiService) {}
 
   getStats() {
-    return this.api.get<any>('/admin/dashboard/stats');
+    return this.api.get<any>('/v1/admin/dashboard');
   }
 
   getRecentActivity() {
-    return this.api.get<any[]>('/admin/dashboard/activity');
+   return this.api.get<any>('/admin/dashboard/activity');
   }
 }

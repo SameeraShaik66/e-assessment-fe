@@ -7,6 +7,16 @@ export interface QuizMetadataUI {
   totalDurationMinutes: number;
   totalQuestions: number;
 }
+
+export interface QuizSearchResponse {
+  id: number;
+  title: string;
+  category: string;
+  effectiveFrom: string;
+  expiresAt: string;
+  timeLimitSeconds: number;
+  questionCount: number;
+}
  
 @Injectable({
   providedIn: 'root'
@@ -20,7 +30,7 @@ export class QuizService {
  
   getQuizMetadata(quizId: number): Observable<QuizMetadataUI> {
     return this.http
-      .get<any>(`${this.base_Url}/v1/quizzes/${quizId}/metadata`)
+      .get<any>(`${this.BASE_URL}/v1/quizzes/${quizId}/metadata`)
       .pipe(
         map((res: any) => ({
           title: res.title,
@@ -28,5 +38,9 @@ export class QuizService {
           totalQuestions: res.totalQuestions
         }))
       );
+  }
+
+  searchQuizzes(): Observable<QuizSearchResponse[]> {
+    return this.http.get<QuizSearchResponse[]>(`${this.BASE_URL}/v1/quizzes`);
   }
 }

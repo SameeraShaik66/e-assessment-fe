@@ -1,5 +1,4 @@
 <div class="create-exam-container">
-
   <div class="exam-content">
 
     <div class="page-header">
@@ -13,37 +12,55 @@
     <div class="stepper">
 
       <div
-        class="step clickable"
-        [class.active]="isActive('/private/quiz-create')"
-        (click)="navigateTo('/private/quiz-create')">
+        class="step"
+        [class.active]="isActive('/admin/create-quiz')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/create-quiz')">
         Basic Info
       </div>
 
       <div
-        class="step clickable"
-        [class.active]="isActive('/private/add-sections')"
-        (click)="navigateTo('/private/add-sections')">
+        class="step"
+        [class.active]="isActive('/admin/sections-setup')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/sections-setup')">
         Add Sections
       </div>
 
       <div
-        class="step clickable"
-        [class.active]="isActive('/private/add-questions')"
-        (click)="navigateTo('/private/add-questions')">
+        class="step"
+        [class.active]="isActive('/admin/add-question')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/add-question')">
         Add Questions
       </div>
 
       <div
-        class="step clickable"
-        [class.active]="isActive('/private/exam-configuration')"
-        (click)="navigateTo('/private/exam-configuration')">
+        class="step"
+        [class.active]="isActive('/admin/exam-config')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/exam-config')">
         Extra Config Settings
+      </div>
+      <div
+        class="step"
+        [class.active]="isActive('/admin/exam-preview')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/exam-preview')">
+        Full Exam Preview
       </div>
 
       <div
-        class="step clickable"
-        [class.active]="isActive('/private/publish')"
-        (click)="navigateTo('/private/publish')">
+        class="step"
+        [class.active]="isActive('/admin/publish')"
+        [class.clickable]="isFormCompleted()"
+        [class.disabled]="!isFormCompleted()"
+        (click)="navigateTo('/admin/publish')">
         Publish
       </div>
 
@@ -57,11 +74,10 @@
       <!-- Exam Title -->
       <div class="form-group">
         <label>Exam Title <span class="req">*</span></label>
-
         <input
           pInputText
           class="filled-field"
-          placeholder="e.g., Frontend Developer Internship Assessment"
+          placeholder="Frontend Developer Assessment"
           [ngModel]="examTitle()"
           (ngModelChange)="examTitle.set($event)" />
       </div>
@@ -69,12 +85,10 @@
       <!-- Exam Description -->
       <div class="form-group">
         <label>Exam Description</label>
-
         <textarea
           pTextarea
           rows="4"
           class="filled-field"
-          placeholder="Describe the purpose of the exam, topics covered, and instructions for candidates."
           [ngModel]="examDescription()"
           (ngModelChange)="examDescription.set($event)">
         </textarea>
@@ -84,24 +98,19 @@
       <div class="grid-3">
 
         <div class="form-group">
-          <label>Category</label>
-
+          <label>Category <span class="req">*</span></label>
           <p-select
-            class="filled-field"
             [options]="categories"
             optionLabel="label"
             optionValue="value"
-            placeholder="Select category"
             [ngModel]="category()"
             (ngModelChange)="category.set($event)">
           </p-select>
         </div>
 
         <div class="form-group">
-          <label>Difficulty Level</label>
-
+          <label>Difficulty</label>
           <p-select
-            class="filled-field"
             [options]="difficultyLevels"
             optionLabel="label"
             optionValue="value"
@@ -112,9 +121,7 @@
 
         <div class="form-group">
           <label>Grading Mode</label>
-
           <p-select
-            class="filled-field"
             [options]="gradingModes"
             optionLabel="label"
             optionValue="value"
@@ -125,101 +132,89 @@
 
       </div>
 
+      <!-- Custom Category -->
+      <div *ngIf="category() === 'OTHER'" class="form-group">
+        <label>Custom Category <span class="req">*</span></label>
+        <input
+          pInputText
+          [ngModel]="customCategory()"
+          (ngModelChange)="customCategory.set($event)" />
+      </div>
+
       <h2 class="section-header">Exam Configuration</h2>
       <div class="divider"></div>
 
+      <!-- DURATION + MARKS -->
       <div class="grid-2">
 
         <div class="form-group">
-          <label>Duration <span class="req">*</span></label>
-
-          <div class="inline-box">
-            <input
-              pInputText
-              class="config-input"
-              placeholder="e.g., 90"
-              [ngModel]="duration()"
-              (ngModelChange)="duration.set($event)" />
-
-            <span class="suffix-text">Minutes</span>
-          </div>
-
-          <small class="hint">Example: 90 Minutes</small>
+          <label>Duration (Minutes) <span class="req">*</span></label>
+          <input
+            pInputText
+            type="number"
+            placeholder="e.g. 90"
+            [ngModel]="durationMinutes()"
+            (ngModelChange)="durationMinutes.set($event)" />
+          <small class="hint">Will be converted to seconds automatically</small>
         </div>
 
         <div class="form-group">
           <label>Total Marks <span class="req">*</span></label>
-
-          <div class="inline-box">
-            <input
-              pInputText
-              class="config-input"
-              placeholder="e.g., 100"
-              [ngModel]="totalMarks()"
-              (ngModelChange)="totalMarks.set($event)" />
-
-            <span class="suffix-text">Points</span>
-          </div>
-
-          <small class="hint">Example: 100 Points</small>
+          <input
+            pInputText
+            type="number"
+            placeholder="e.g. 100"
+            [ngModel]="totalMarks()"
+            (ngModelChange)="totalMarks.set($event)" />
         </div>
 
       </div>
 
+      <!-- DATE PICKERS -->
       <div class="grid-2">
 
         <div class="form-group">
-          <label>Effective From</label>
-
-          <div class="inline-box">
-            <p-datePicker
-              class="config-input"
-              [showTime]="true"
-              showIcon="true"
-              placeholder="mm/dd/yyyy, --:-- --"
-              [ngModel]="effectiveFrom()"
-              (ngModelChange)="effectiveFrom.set($event)">
-            </p-datePicker>
-          </div>
-
-          <small class="hint">
-            When candidates can start taking this exam.
-          </small>
+          <label>Effective From <span class="req">*</span></label>
+          <p-datePicker
+            
+            [ngModel]="effectiveFrom()"
+            (ngModelChange)="effectiveFrom.set($event)">
+          </p-datePicker>
         </div>
 
         <div class="form-group">
-          <label>Expires At</label>
-
-          <div class="inline-box">
-            <p-datePicker
-              class="config-input"
-              [showTime]="true"
-              showIcon="true"
-              placeholder="mm/dd/yyyy, --:-- --"
-              [ngModel]="expiresAt()"
-              (ngModelChange)="expiresAt.set($event)">
-            </p-datePicker>
-          </div>
-
-          <small class="hint">
-            Deadline for starting the exam.
-          </small>
+          <label>Expires At <span class="req">*</span></label>
+          <p-datePicker
+            
+            [ngModel]="expiresAt()"
+            (ngModelChange)="expiresAt.set($event)">
+          </p-datePicker>
         </div>
 
       </div>
 
-      <div class="divider"></div>
+      <!-- VALIDATION -->
+      <div *ngIf="!isFormCompleted()" class="validation-message">
+        Please fill all required fields.
+      </div>
 
+      <!-- ACTION BAR -->
       <div class="action-bar">
-        <p-button label="Cancel" severity="secondary"></p-button>
+
+        <p-button
+          label="Cancel"
+          severity="secondary"
+          (onClick)="clearAll()">
+        </p-button>
 
         <p-button
           label="Next: Add Sections"
+          [disabled]="!isFormCompleted()"
           (onClick)="goToSections()">
         </p-button>
+
       </div>
 
     </div>
-
   </div>
 </div>

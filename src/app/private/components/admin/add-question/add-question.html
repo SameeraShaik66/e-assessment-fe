@@ -1,14 +1,11 @@
 <div class="add-question-container">
- <!-- STEPPER -->
+  <!-- STEPPER -->
   <div class="stepper">
-
-    <div class="step clickable"
-         (click)="navigateTo('/private/quiz-create')">
+    <div class="step clickable" (click)="navigateTo('/admin/create-quiz')">
       Basic Info
     </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/admin/sections-setup')">
+    <div class="step clickable" (click)="navigateTo('/admin/sections-setup')">
       Add Sections
     </div>
 
@@ -16,16 +13,18 @@
       Add Questions
     </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/extra-config')">
+    <div class="step clickable" (click)="navigateTo('/admin/exam-config')">
       Extra Config Settings
     </div>
+    <div class="step clickable" (click)="navigateTo('/admin/exam-preview')">
+      Full Exam Preview
+    </div>
 
-    <div class="step clickable"
-         (click)="navigateTo('/private/review-publish')">
-      Review & Publish
+    <div class="step clickable" (click)="navigateTo('/admin/publish')">
+       Publish
     </div>
   </div>
+
   <!-- HEADER -->
   <div class="header">
     <h2>Add Questions</h2>
@@ -39,38 +38,33 @@
     <label class="block-label">SELECT SECTION TO ADD QUESTIONS</label>
 
     <div class="section-row">
-
       <!-- Select Section -->
       <div class="select-wrapper">
         <p-select 
-        [options]="sections" 
-        [(ngModel)]="selectedSection" 
-        optionLabel="label"
-        placeholder="Select a Section"
-        class="full-width-select">
-        <!-- Selected value -->
-       <ng-template pTemplate="selectedItem">
-        {{ selectedSection.label }} ({{ selectedSection.questions.length }} questions added)
-       </ng-template>
-        <!-- Dropdown items -->
-        <ng-template let-item pTemplate="item">
-        {{ item.label }} ({{ item.questions.length }} questions added)
-       </ng-template>
-      </p-select>
-     </div>
+          [options]="sections" 
+          [(ngModel)]="selectedSection" 
+          optionLabel="title"
+          placeholder="Select a Section"
+          (onChange)="onSectionChange()"
+          class="full-width-select">
+          
+          <!-- Selected value -->
+          <ng-template pTemplate="selectedItem">
+            <span *ngIf="selectedSection">
+              {{ selectedSection.title }} ({{ selectedSection.questions.length }}/{{ selectedSection.noOfQuestions || 0 }} questions)
+            </span>
+          </ng-template>
+          
+          <!-- Dropdown items -->
+          <ng-template let-item pTemplate="item">
+            {{ item.title }} ({{ item.questions.length }}/{{ item.noOfQuestions || 0 }} questions)
+          </ng-template>
+        </p-select>
+      </div>
 
-      <!-- Bulk Upload -->
-      <button
-        pButton
-        icon="pi pi-upload"
-        label="Bulk Upload"
-        class="bulk-btn"
-        [outlined]="true">
-      </button>
+      
     </div>
   </p-card>
-
-
 
   <!-- ===============================
        CARD 2: QUESTION DETAILS
@@ -78,17 +72,29 @@
   <p-card>
     <div class="details-header">
       <div>
-        <strong>Question Details </strong>
-        <span class="mcq-pill">MCQ</span>
+        <strong>Question Details</strong>
       </div>
 
       <span class="clear-link" (click)="clearForm()">
         <i class="pi pi-trash"></i>
-        Clear</span>
+        Clear
+      </span>
     </div>
 
-    <label class="block-label">Question Text</label>
+    <!-- Question Type Dropdown -->
+    <label class="block-label">QUESTION TYPE</label>
+    <p-select 
+      [options]="questionTypes" 
+      [(ngModel)]="questionType"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select Question Type"
+      (onChange)="onQuestionTypeChange()"
+      class="full-width-select question-type-select">
+    </p-select>
 
+    <!-- Question Text -->
+    <label class="block-label" style="margin-top: 20px;">QUESTION TEXT</label>
     <textarea
       [(ngModel)]="questionText"
       rows="4"
@@ -96,36 +102,102 @@
       placeholder="Type your question here...">
     </textarea>
 
-    <!-- OPTIONS -->
-    <div class="options-grid">
-      @for (opt of options; track $index; let i=$index) {
-      <div class="option">
-        <!-- Label-->
-        <label class="option-label">
-          Option {{ 'ABCD'[i] }}
-        </label>
-        <!--Radio+Input-->
-        <div class="option-input-row">
-        <p-radioButton
-          name="correct"
-          [value]="i"
-          [(ngModel)]="correctIndex">
-        </p-radioButton>
+    <!-- MCQ OPTIONS (Single/Multi/True-False) -->
+    <div *ngIf="isMultipleChoice()" class="options-section">
+      <label class="block-label">OPTIONS</label>
+      
+      <div class="options-grid">
+        <div *ngFor="let opt of options; let i = index; trackBy: trackByIndex" class="option">
+          <!-- Label -->
+          <label class="option-label">
+            Option {{ questionType === 'TRUE_FALSE' ? (i === 0 ? 'True' : 'False') : 'ABCD'[i] }}
+          </label>
+          
+          <!-- Radio/Checkbox + Input -->
+          <div class="option-input-row">
+            <!-- Single Answer (Radio) -->
+            <p-radioButton
+              *ngIf="questionType === 'MCQ_SINGLE' || questionType === 'TRUE_FALSE'"
+              name="correct"
+              [value]="i"
+              [(ngModel)]="correctIndex">
+            </p-radioButton>
 
-        <input
-          pInputText
-          [(ngModel)]="options[i]"
-          placeholder=" Enter Option {{ 'ABCD'[i] }}">
+            <!-- Multiple Answers (Checkbox) -->
+            <p-checkbox
+              *ngIf="questionType === 'MCQ_MULTI'"
+              [binary]="true"
+              [(ngModel)]="correctIndices[i]"
+              (onChange)="toggleMultipleCorrect(i)">
+            </p-checkbox>
+
+            <input
+              pInputText
+              [(ngModel)]="options[i]"
+              [placeholder]="'Enter Option ' + (questionType === 'TRUE_FALSE' ? (i === 0 ? 'True' : 'False') : 'ABCD'[i])"
+              [disabled]="questionType === 'TRUE_FALSE'"
+              (ngModelChange)="onOptionChange(i, $event)">
+          </div>
+        </div>
       </div>
-      </div>
-    }
+
+      <small class="helper-text" *ngIf="questionType === 'MCQ_SINGLE' || questionType === 'TRUE_FALSE'">
+        Select one correct answer
+      </small>
+      <small class="helper-text" *ngIf="questionType === 'MCQ_MULTI'">
+        Select at least 2 correct answers
+      </small>
     </div>
+
+    <!-- TEXT ANSWER (Short/Long) -->
+    <div *ngIf="isTextAnswer()" class="text-answer-section">
+      <label class="block-label">EXPECTED ANSWER (FOR REFERENCE)</label>
+      
+      <textarea
+        *ngIf="questionType === 'LONG_TEXT'"
+        [(ngModel)]="textAnswer"
+        rows="6"
+        class="question-textarea"
+        placeholder="Enter the expected answer or key points for reference...">
+      </textarea>
+
+      <input
+        *ngIf="questionType === 'SHORT_TEXT'"
+        pInputText
+        [(ngModel)]="textAnswer"
+        placeholder="Enter the expected short answer..."
+        style="width: 100%; padding: 10px;">
+
+      <small class="helper-text">
+        This answer is for reference only. Text questions are typically manually graded.
+      </small>
+    </div>
+
+    <!-- NUMERIC ANSWER -->
+    <div *ngIf="isNumericAnswer()" class="numeric-answer-section">
+      <label class="block-label">CORRECT NUMERIC ANSWER</label>
+      
+      <input
+        pInputText
+        [(ngModel)]="numericAnswer"
+        placeholder="Enter the numeric answer (e.g., 42, 3.14, -10)"
+        style="width: 100%; padding: 10px;">
+
+      <small class="helper-text">
+        Enter the exact numeric value that will be considered correct. Supports integers and decimals.
+      </small>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
     <!-- ERROR MESSAGE -->
-    @if (optionError) {
-      <div  class="error-text">
-        {{ optionError }}  
-      </div>
-    }
+    <div *ngIf="optionError" class="error-text">
+      {{ optionError }}  
+    </div>
+
     <!-- SAVE BUTTON -->
     <button
       pButton
@@ -145,7 +217,7 @@
       icon="pi pi-arrow-left"
       label="Previous"
       class="p-button-outlined"
-      (click)="goToSectionsSetup()">
+      (click)="navigateTo('/admin/sections-setup')">
     </button>
 
     <button
@@ -154,8 +226,7 @@
       icon="pi pi-arrow-right"
       iconPos="right"
       class="next-btn"
-      (click)="goToExamConfiguration()">
+      (click)="navigateTo('/admin/exam-config')">
     </button>
   </div>
-
 </div>

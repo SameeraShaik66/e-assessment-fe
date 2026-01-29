@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuizService } from '../../../core/services/quiz.service';
-import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-start-assessment',
@@ -10,7 +9,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 })
 export class StartAssessment implements OnInit {
 
-  quizTitle = '';
+  examTitle = '';
   totalDurationMinutes = 0;
   totalQuestions = 0;
   isAgreed = false;
@@ -28,7 +27,7 @@ export class StartAssessment implements OnInit {
   loadMetadata(): void {
     this.quizService.getQuizMetadata(this.quizId).subscribe({
       next: (data) => {
-        this.quizTitle = data.title;
+        this.examTitle = data.title; // ✅ Changed from quizTitle to examTitle
         this.totalDurationMinutes = data.totalDurationMinutes;
         this.totalQuestions = data.totalQuestions;
       },
@@ -44,6 +43,6 @@ export class StartAssessment implements OnInit {
 
   onStartExam(): void {
     console.log('Start Exam clicked');
-     this.router.navigate(['/private/attempt-assessment', this.quizId]);
+    this.router.navigate(['/private/attempt-assessment', this.quizId]);
   }
 }

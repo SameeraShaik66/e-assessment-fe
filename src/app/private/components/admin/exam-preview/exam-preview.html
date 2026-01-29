@@ -1,0 +1,130 @@
+<div class="preview-container">
+ <!-- STEPPER -->
+  <div class="stepper">
+ 
+    <div class="step clickable"
+         (click)="navigateTo('/admin/create-quiz')">
+      Basic Info
+    </div>
+ 
+    <div class="step clickable"
+         (click)="navigateTo('/admin/sections-setup')">
+      Add Sections
+    </div>
+ 
+    <div class="step clickable"
+         (click)="navigateTo('/admin/add-question')">
+      Add Questions
+    </div>
+ 
+    <div class="step clickable"
+         (click)="navigateTo('/admin/exam-config')">
+      Extra Config Settings
+    </div>
+   
+    <div class="step active">
+      Full Exam Preview
+    </div>
+ 
+    <div class="step clickable"
+         (click)="navigateTo('/admin/publish')">
+      Publish
+    </div>
+  </div>
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Full Exam Preview</h2>
+    <p>Review the complete structure of the exam, including sections and condensed questions.</p>
+  </div>
+ 
+   
+  <!-- CURRENT SECTION -->
+ <div class="section-header">
+  <div class="section-header-top">
+  <label>CURRENT SECTION</label>
+ 
+  <div class="section-row">
+    <select
+      [value]="currentSection.title"
+      (change)="onSectionChange($any($event.target).value)">
+      @for (section of quiz.sections; track section.title) {
+        <option [value]="section.title">
+          {{ section.title }} ({{ section.questions.length }} Qs)
+        </option>
+      }
+    </select>
+ 
+    <button
+    pButton
+    label="Edit Section"
+    icon="pi pi-pencil"
+    class="edit-btn"
+    (click)="navigateTo('/admin/sections-setup')">
+    </button>
+  </div>
+  </div>
+ 
+  <!-- TOTAL MARKS -->
+  <div class="total-marks">
+    <span class="total-title">TOTAL MARKS</span>
+    <div class="marks-value">
+    <span>{{ sectionMarks }} Marks</span>
+  </div>
+  </div>
+ 
+   <p-divider></p-divider>
+ 
+  <!-- QUESTIONS -->
+   
+   @for (q of displayedQuestions; track $index){
+   <p-card class="question-card">
+    <div class="question-top">
+      <div class="question-left">
+        <span class="q-no">{{ $index + 1 }}</span>
+        <span class="q-text">{{ q.text }}</span>
+      </div>
+ 
+      <span class="marks-badge">{{ q.points || 0 }} Marks</span>
+    </div>
+ 
+    @if (q.options.length) {
+    <div class="options">
+      @for (opt of q.options;  track $index){
+      <span
+        class="option-pill"
+        [class.correct]="opt.isCorrect">
+        {{ opt.text }}
+      </span>
+    }
+    </div>
+   }
+   </p-card>
+  }
+    <!-- LOAD MORE -->
+    @if (shouldShowLoadMore) {
+  <div class="load-more" (click)="loadRemainingQuestions()">
+  Load remaining {{ remainingQuestionCount }} questions in this section...
+  </div>
+  }
+  <!-- FOOTER -->
+  <div class="footer">
+    <button
+      pButton
+      label="Previous"
+      icon="pi pi-arrow-left"
+      class="p-button-text"
+      (click)="navigateTo('/admin/exam-config')">
+    </button>
+ 
+    <button
+      pButton
+      label="Next: Publish"
+      icon="pi pi-arrow-right"
+      iconPos="right"
+      class="next-btn"
+     
+      (click)="navigateTo('/admin/publish')">
+    </button>
+  </div>
+ </div>
+</div>

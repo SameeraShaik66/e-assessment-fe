@@ -28,12 +28,13 @@
     </div>
   </div>
 
-  <button
-    pButton
-    label="Add Exam"
-    icon="pi pi-plus"
-    class="p-button-sm">
-  </button>
+<button
+  pButton
+  label="Add Exam"
+  icon="pi pi-plus"
+  class="p-button-sm"
+  (click)="createNewExam()">
+</button>
 
 </div>
 
@@ -44,7 +45,17 @@
     [value]="exams | examFilter:searchText:selectedStatus"
     [paginator]="true"
     [rows]="5"
+    [(first)]="first"
     responsiveLayout="scroll">
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center">
+          <i class="pi pi-inbox" style="font-size: 1.5rem; opacity: 0.6"></i>
+          <div>No quiz present in this category</div>
+        </td>
+      </tr>
+    </ng-template>
 
     <ng-template pTemplate="header">
       <tr>
@@ -63,7 +74,7 @@
 
         <td>
           <p-tag
-            [value]="exam.statusLabel"
+            [value]="exam.status"
             [severity]="exam.statusSeverity">
           </p-tag>
         </td>

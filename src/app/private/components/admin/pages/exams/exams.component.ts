@@ -10,12 +10,19 @@ import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
 
 import { ExamFilterPipe } from './examFilter.pipe';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { AdminExamsService } from '../../services/admin-exams.service';
+import { AdminExam } from '../../models/admin-examManagement';
+import { ViewChild } from '@angular/core';
+import { Table } from 'primeng/table';
+import { QuizStateService } from "../../../../services/quiz-state.service";
 
 @Component({
   standalone: true,
   selector: 'app-admin-exams',
   imports: [
     CommonModule,
+    RouterModule,
     FormsModule,
     TableModule,
     TagModule,
@@ -28,25 +35,26 @@ import { ExamFilterPipe } from './examFilter.pipe';
   styleUrls: ['./exams.component.scss']
 })
 export class AdminExamsComponent implements OnInit {
-
+  @ViewChild('dt') table!: Table;
   searchText = '';
-  selectedStatus: string | null = null;
+  selectedStatus: string = 'All';
+  first: number = 0;
 
-  exams: any[] = [];
-  selectedExam: any;
+  exams: AdminExam[] = [];
+  selectedExam?: AdminExam;
 
   statusTabs = [
-    { label: 'All', value: null },
-    { label: 'Published', value: 'ACTIVE' },
-    { label: 'Draft', value: 'DRAFT' },
-    { label: 'Closed', value: 'CLOSED' }
+    { label: 'All', value: 'All' },
+    { label: 'Published', value: 'Published' },
+    { label: 'Draft', value: 'Draft' },
+    { label: 'Closed', value: 'Closed' }
   ];
 
   actionMenuItems: MenuItem[] = [
     {
       label: 'Edit',
       icon: 'pi pi-pencil',
-      command: () => this.editExam(this.selectedExam)
+      command: () => { if (this.selectedExam) this.editExam(this.selectedExam); }
     },
     {
       label: 'Delete',
@@ -63,71 +71,117 @@ export class AdminExamsComponent implements OnInit {
   ngOnInit(): void {
     this.loadExams();
   }
-
-  loadExams(): void {
-    this.exams = [
-      {
-        id: 1,
-        title: 'Frontend Developer Assessment',
-        status: 'ACTIVE',
-        statusLabel: 'Published',
-        statusSeverity: 'success',
-        type: 'Full-Time',
-        startDate: '2024-10-15',
-        candidates: 82
+  
+  loadExams(status: string = 'All'): void {
+    this.examService.getExams(status).subscribe({
+      next: (response) => {
+        this.exams = response.map((exam: any) => ({
+          ...exam,
+          statusSeverity:
+            exam.status === 'Published'
+              ? 'success'
+              : exam.status === 'Draft'
+              ? 'info'
+              : 'danger'
+        }));
       },
-      {
-        id: 2,
-        title: 'Product Design Internship Challenge',
-        status: 'ACTIVE',
-        statusLabel: 'Published',
-        statusSeverity: 'success',
-        type: 'Internship',
-        startDate: '2024-10-12',
-        candidates: 156
-      },
-      {
-        id: 3,
-        title: 'Backend Engineer Coding Test',
-        status: 'DRAFT',
-        statusLabel: 'Draft',
-        statusSeverity: 'info',
-        type: 'Full-Time',
-        startDate: '2024-10-20',
-        candidates: 0
-      },
-      {
-        id: 4,
-        title: 'UX/UI Case Study Submission',
-        status: 'CLOSED',
-        statusLabel: 'Closed',
-        statusSeverity: 'danger',
-        type: 'Internship',
-        startDate: '2024-09-01',
-        candidates: 120
+      error: (err) => {
+        console.error('Failed to load exams', err);
       }
-    ];
+    });
   }
 
-  selectStatus(status: string | null): void {
+  selectStatus(status: string): void {
+    if (this.selectedStatus === status) return;
+
     this.selectedStatus = status;
+    this.first = 0;
+    this.loadExams(status);
   }
 
-  openMenu(menu: any, event: Event, exam: any): void {
-    event.stopPropagation();       // 🔴 REQUIRED
+
+
+  openMenu(menu: any, event: Event, exam: AdminExam): void {
+    event.stopPropagation();
     this.selectedExam = exam;
+    this.actionMenuItems = this.buildMenuItems(exam);
     menu.toggle(event);
   }
 
-  editExam(exam: any): void {
-    console.log('Edit exam', exam);
+
+  editExam(exam: AdminExam): void {
+    this.router.navigate(['edit', exam.id], {
+      relativeTo: this.route
+    });
   }
 
+
   deleteExam(exam: any): void {
-    console.log('Delete exam', exam);
+    this.examService.deleteExam(exam.id).subscribe({
+      next: () => {
+        console.log('Exam deleted successfully');
+        this.loadExams(this.selectedStatus);
+      },
+      error: (err) => {
+        console.error('Failed to delete exam', err);
+      }
+    });
   }
 
   publishExam(exam: any): void {
-    console.log('Publish exam', exam);
+    this.examService.publishExam(exam.id).subscribe({
+      next: () => {
+        this.selectedStatus = 'All';
+        this.loadExams('All');
+      }
+    });
   }
+
+  buildMenuItems(exam: AdminExam): MenuItem[] {
+    const items: MenuItem[] = [
+      {
+        label: 'Edit',
+        icon: 'pi pi-pencil',
+        command: () => this.editExam(exam)
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-trash',
+        command: () => { if (this.selectedExam) this.deleteExam(this.selectedExam); }
+      }
+    ];
+
+    if (exam.status === 'Published') {
+      items.push({
+        label: 'Convert to Draft',
+        icon: 'pi pi-refresh',
+        command: () => this.convertToDraft(exam)
+      });
+    } else if( exam.status === 'Draft') {
+      items.push({
+        label: 'Publish',
+        icon: 'pi pi-upload',
+        command: () => this.publishExam(exam)
+      });
+    }
+
+    return items;
+  }
+
+  convertToDraft(exam: AdminExam): void {
+    this.examService.draftExam(exam.id).subscribe({
+      next: () => {
+        this.selectedStatus = 'All';
+        this.loadExams('All');
+      }
+    });
+  }
+
+  createNewExam(): void {
+    this.quizStateService.clear();
+    this.router.navigate(['/admin/exams/create']);
+  }
+
+
+  constructor(private examService: AdminExamsService, private router: Router, private route: ActivatedRoute, private quizStateService: QuizStateService) {}
 }
