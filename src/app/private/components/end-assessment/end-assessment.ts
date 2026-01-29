@@ -21,7 +21,7 @@ export class EndAssessment implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const state = history.state;

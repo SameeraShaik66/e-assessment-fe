@@ -1,6 +1,16 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}
 :host {
   display: block;
   min-height: 100vh;
+  padding-top: 64px;
 }
 
 /* PAGE */
@@ -61,6 +71,14 @@
   padding: 50px 60px;
 }
 
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-bottom: 6px;
+  margin-top: -6px;
+}
+
+
 .auth-right h1 {
   font-size: 26px;
   font-weight: 700;
@@ -93,12 +111,13 @@
   color: #94a3b8;
 }
 
-.auth-right input:focus,
-.auth-right select:focus {
+.auth-right input:focus:not(.invalid),
+.auth-right select:focus:not(.invalid) {
+  outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-  outline: none;
 }
+
 
 /* ROWS */
 .form-row {
@@ -250,4 +269,93 @@
   .upload-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* 🔴 INVALID FIELD (HIGHEST PRIORITY) */
+.auth-right input.invalid,
+.auth-right select.invalid {
+  border: 1.5px solid #dc3545 !important;
+  box-shadow: none;
+}
+
+/* REQUIRED FIELD INDICATOR */
+.required {
+  color: #dc3545;
+}
+
+/* INVALID FIELD – ALWAYS RED */
+.auth-right input.invalid,
+.auth-right select.invalid {
+  border: 1.5px solid #dc3545 !important;
+  box-shadow: none;
+}
+
+/* FOCUS ONLY WHEN VALID */
+.auth-right input:focus:not(.invalid),
+.auth-right select:focus:not(.invalid) {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef4ff, #f8fbff);
+  padding: 40px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+}
+
+.auth-left {
+  background: #eaf2fb;
+  padding: 60px;
+  text-align: center;
+}
+
+.auth-right {
+  padding: 60px 70px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+input, select {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 0 12px;
+}
+
+.invalid {
+  border: 1.5px solid #dc3545;
+}
+
+.primary-btn {
+  margin-top: 20px;
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.primary-btn:disabled {
+  background: #9ca3af;
 }

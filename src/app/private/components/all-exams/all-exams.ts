@@ -1,7 +1,17 @@
-import {ChangeDetectionStrategy,Component,OnInit,computed,inject,signal,DestroyRef} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+  DestroyRef
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 import { TableModule } from 'primeng/table';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -9,11 +19,15 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
 import { SelectModule } from 'primeng/select';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
-import { QuizService, QuizSearchResponse } from '../../../core/services/quiz.service';
+import { CardModule } from 'primeng/card';
+
+import {
+  QuizService,
+  QuizSearchResponse
+} from '../../../core/services/quiz.service';
 
 type ExamStatus = 'live' | 'upcoming' | 'closed';
 type StatusFilter = ExamStatus | 'all';
-type SortOption = 'newest' | 'duration' | 'questions';
 
 interface ExamCard {
   id: string;
@@ -32,10 +46,23 @@ interface ExamCard {
 
 @Component({
   selector: 'app-all-exams',
-  imports: [RouterModule, FormsModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, TagModule, SelectModule, PaginatorModule],
+  standalone: true,
+  imports: [
+    RouterModule,
+    FormsModule,
+    CommonModule,
+    TableModule,
+    IconFieldModule,
+    InputIconModule,
+    InputTextModule,
+    TagModule,
+    SelectModule,
+    PaginatorModule,
+    CardModule
+  ],
   templateUrl: './all-exams.html',
   styleUrl: './all-exams.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AllExams implements OnInit {
   private readonly quizService = inject(QuizService);
@@ -44,16 +71,23 @@ export class AllExams implements OnInit {
   private readonly exams = signal<ExamCard[]>([]);
   protected readonly loading = signal(false);
 
-  // filters
+  // ===========================
+  // FILTERS
+  // ===========================
   protected readonly statusFilter = signal<StatusFilter>('all');
-  protected readonly sort = signal<SortOption>('newest');
   protected readonly search = signal('');
+  protected readonly companySearch = signal('');
 
-  // pagination
+  // ===========================
+  // PAGINATION
+  // ===========================
   protected readonly first = signal(0);
   protected readonly rows = signal(10);
   protected readonly pageSizeOptions = [10, 20, 30];
 
+  // ===========================
+  // STATUS BUTTON OPTIONS
+  // ===========================
   protected readonly statusOptions = [
     { key: 'all', label: 'All' },
     { key: 'live', label: 'Live' },
@@ -61,51 +95,63 @@ export class AllExams implements OnInit {
     { key: 'closed', label: 'Closed' }
   ];
 
-  protected readonly sortOptions = [
-    { key: 'newest', label: 'Newest' },
-    { key: 'duration', label: 'Shortest Duration' },
-    { key: 'questions', label: 'Most Questions' }
-  ];
-
-  // filtered + sorted
+  // ===========================
+  // FILTERED DATA
+  // ===========================
   protected readonly filteredExams = computed(() => {
     const status = this.statusFilter();
-    const sortOption = this.sort();
     const searchTerm = this.search().toLowerCase();
+    const companyTerm = this.companySearch().toLowerCase();
 
-    const filtered = this.exams().filter(exam => {
-      const matchesStatus = status === 'all' || exam.status === status;
-      const matchesSearch = !searchTerm || exam.title.toLowerCase().includes(searchTerm);
-      return matchesStatus && matchesSearch;
-    });
+    return this.exams().filter(exam => {
+      const matchesStatus =
+        status === 'all' || exam.status === status;
 
-    return [...filtered].sort((a, b) => {
-      if (sortOption === 'duration') return a.durationMins - b.durationMins;
-      if (sortOption === 'questions') return b.questions - a.questions;
-      return b.postedAt.getTime() - a.postedAt.getTime(); // ✅ newest
+      const matchesExamSearch =
+        !searchTerm || exam.title.toLowerCase().includes(searchTerm);
+
+      const matchesCompanySearch =
+        !companyTerm || exam.company.toLowerCase().includes(companyTerm);
+
+      return matchesStatus && matchesExamSearch && matchesCompanySearch;
     });
   });
 
-  // pagination
+  // ===========================
+  // PAGED DATA
+  // ===========================
   protected readonly pagedExams = computed(() => {
     const start = this.first();
     return this.filteredExams().slice(start, start + this.rows());
   });
 
-  protected readonly totalCount = computed(() => this.filteredExams().length);
+  protected readonly totalCount = computed(
+    () => this.filteredExams().length
+  );
 
+  // ===========================
+  // LIFECYCLE
+  // ===========================
   ngOnInit(): void {
     this.loadExams();
   }
 
   private loadExams(): void {
     this.loading.set(true);
+
     this.quizService
       .searchQuizzes()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data: QuizSearchResponse[]) => {
-          this.exams.set(data.map((q: QuizSearchResponse) => this.mapQuizToExamCard(q)));
+          const mapped = data.map(q => this.mapQuizToExamCard(q));
+
+          // ✅ Newest exams first
+          mapped.sort(
+            (a, b) => b.postedAt.getTime() - a.postedAt.getTime()
+          );
+
+          this.exams.set(mapped);
           this.loading.set(false);
         },
         error: () => {
@@ -115,6 +161,9 @@ export class AllExams implements OnInit {
       });
   }
 
+  // ===========================
+  // MAP API → UI MODEL
+  // ===========================
   private mapQuizToExamCard(quiz: QuizSearchResponse): ExamCard {
     const now = new Date();
     const effectiveFrom = new Date(quiz.effectiveFrom);
@@ -123,16 +172,17 @@ export class AllExams implements OnInit {
     let status: ExamStatus;
     let startsAt: string | undefined;
     let ctaLabel: string;
-    let ctaDisabled: boolean | undefined;
+    let ctaDisabled = false;
 
-    if (now < effectiveFrom) {
+    if (quiz.isAttempted) {
+      status = 'closed';
+      ctaLabel = 'View Results';
+      ctaDisabled = false;
+    } else if (now < effectiveFrom) {
       status = 'upcoming';
-      startsAt = `Starts ${effectiveFrom.toLocaleDateString()}`;
-      const day = effectiveFrom.getDate().toString().padStart(2, '0');
-      const month = (effectiveFrom.getMonth() + 1).toString().padStart(2, '0');
-      const year = effectiveFrom.getFullYear();
-      const formattedDate = `${day}/${month}/${year}`;
-      ctaLabel = `Attempt (Starts:${formattedDate})`;
+      const date = effectiveFrom.toLocaleDateString('en-GB');
+      startsAt = `Starts ${date}`;
+      ctaLabel = `Attempt Starts: ${date}`;
       ctaDisabled = true;
     } else if (now <= expiresAt) {
       status = 'live';
@@ -159,13 +209,11 @@ export class AllExams implements OnInit {
     };
   }
 
+  // ===========================
+  // UI HANDLERS
+  // ===========================
   protected setStatusFilter(value: StatusFilter): void {
     this.statusFilter.set(value);
-    this.first.set(0);
-  }
-
-  protected setSort(value: SortOption): void {
-    this.sort.set(value);
     this.first.set(0);
   }
 
@@ -174,8 +222,8 @@ export class AllExams implements OnInit {
     this.first.set(0);
   }
 
-  protected onPageSizeChange(value: number): void {
-    this.rows.set(Number(value));
+  protected setCompanySearch(value: string): void {
+    this.companySearch.set(value);
     this.first.set(0);
   }
 
@@ -184,11 +232,28 @@ export class AllExams implements OnInit {
     this.rows.set(event.rows ?? 10);
   }
 
+  // ===========================
+  // STATUS UI HELPERS
+  // ===========================
   protected statusLabel(status: ExamStatus): string {
-    return status === 'live' ? 'Live' : status === 'upcoming' ? 'Upcoming' : 'Closed';
+    return status === 'live'
+      ? 'Live'
+      : status === 'upcoming'
+      ? 'Upcoming'
+      : 'Closed';
   }
 
-  protected getSeverity(status: string): "success" | "info" | "warn" | "danger" | "secondary" | "contrast" | null | undefined {
+  protected getSeverity(
+    status: ExamStatus
+  ):
+    | 'success'
+    | 'info'
+    | 'warn'
+    | 'danger'
+    | 'secondary'
+    | 'contrast'
+    | null
+    | undefined {
     switch (status) {
       case 'live':
         return 'success';

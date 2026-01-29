@@ -1,18 +1,24 @@
 *{
   font-size:17px;
 }
+
 :host {
-  display: flex;
-  width: 100%;
-  height: auto;
+  position: relative;
+  height: 100vh;          /* Acts like viewport */
+  overflow-y: auto;       /* scrollbar here */
+  overflow-x: hidden;
 }
 
 .app-sidebar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 64px);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 100%;
   padding: 20px;
-  // margin-top: 64px;
   box-sizing: border-box;
   background: #fbfdff;
   border-right: 1px solid #eef2f7;
@@ -34,7 +40,7 @@
   fill: none;
 }
 
- .profile {
+.profile {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -103,9 +109,14 @@
 }
 .logout:hover { color: #d04545; }
 .logout:hover .icon { stroke: #d04545; }
+
 .main-content {
-  flex: 1;
+  margin-left: 260px;
+  margin-top: 64px;
   padding: 20px;
-  overflow: visible;
   background: #f8fafc;
+
+  overflow: visible;     /* no inner vertical scroll */
+  max-width: calc(100vw - 260px);
+  box-sizing: border-box;
 }

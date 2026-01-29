@@ -6,7 +6,7 @@
       <div class="email">{{userEmail}}</div>
     </div>
   </div>
-
+ 
 <nav class="menu">
   <a routerLink="dashboard"
      routerLinkActive="active"
@@ -17,19 +17,19 @@
     </svg>
     Dashboard
   </a>
- <a routerLink="exams" 
-   routerLinkActive="active"
-   class="menu-item">
-  <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none"
-       viewBox="0 0 24 24" stroke-width="1.5">
-    <path d="M7 3h8l4 4v14H7V3z"/>
-    <path d="M15 3v4h4"/>
-    <line x1="9" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1"/>
-    <line x1="9" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1"/>
-    <line x1="9" y1="16" x2="17" y2="16" stroke="currentColor" stroke-width="1"/>
-  </svg>
-  All Exams
-</a>
+  <a routerLink="exams"
+     routerLinkActive="active"
+     class="menu-item">
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none"
+         viewBox="0 0 24 24" stroke-width="1.5">
+      <path d="M7 3h8l4 4v14H7V3z"/>
+      <path d="M15 3v4h4"/>
+      <line x1="9" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1"/>
+      <line x1="9" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1"/>
+      <line x1="9" y1="16" x2="17" y2="16" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    All Exams
+  </a>
   <a routerLink="my-results"
      routerLinkActive="active"
      class="menu-item">
@@ -38,7 +38,7 @@
   <rect x="10" y="4" width="4" height="16" fill="#555555" />
   <rect x="16" y="14" width="4" height="6" fill="#555555" />
 </svg>
-
+ 
     My Results
   </a>
   <a routerLink="profile"
@@ -61,7 +61,7 @@
     </svg>
     Help/Support
   </a>
-
+ 
 </nav>
   <div class="bottom">
     <button class="logout" (click)="logout()">
@@ -75,5 +75,7 @@
  </div>
 </aside>
 <main class="main-content">
-  <router-outlet></router-outlet> 
+  <router-outlet></router-outlet>
 </main>
+ 
+ 

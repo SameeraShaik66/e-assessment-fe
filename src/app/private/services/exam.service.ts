@@ -16,7 +16,7 @@ export class ExamService {
     return this._exams;
   }
  loadExamHistory(): Observable<Exam[]> {
-  const url = `/quiz/attempts/history`;
+  const url = `/api/v1/quiz/attempts/history`;
 
   return this.apiService.get<any>(url).pipe(
     map(res => {
@@ -42,8 +42,8 @@ export class ExamService {
  
   startOrResumeAttempt(quizId: number) {
     console.log(`Calling backend to start/resume attempt for quizId=${quizId}`);
-    return this.http.post<any>(
-      `https://e-assessment-be.wonderfulrock-27e44155.eastus2.azurecontainerapps.io/api/v1/quizzes/${quizId}/attempt`,
+    return this.apiService.post<any>(
+      `/api/v1/quizzes/${quizId}/attempt`,
       {} // body is empty
     );
   }

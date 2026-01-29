@@ -1,13 +1,17 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+
+import { ChangeDetectionStrategy, Component, ChangeDetectorRef, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ProfileService, StudentProfile } from '../../../core/services/profile.service';
 import { AuthService } from '../../../core/services/auth.services';
+import { MessageModule } from 'primeng/message';
+
+type MessageSeverity = 'success' | 'error';
 
 @Component({
   selector: 'app-student-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MessageModule],
   templateUrl: './student-profile.html',
   styleUrls: ['./student-profile.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +25,11 @@ export class StudentProfileComponent implements OnInit {
   resumeFileName = signal<string | null>(null);
   resumeLastUpdated = signal<string>('');
   isEditMode = signal<boolean>(false);
+
+  // GLOBAL MESSAGE (BACKEND ONLY)
+  showGlobalMessage = false;
+  messageText = '';
+  messageSeverity: MessageSeverity = 'success';
 
   colleges = signal<string[]>([
     'Massachusetts Institute of Technology',
@@ -46,15 +55,15 @@ export class StudentProfileComponent implements OnInit {
     'Software Engineering'
   ]);
 
-  constructor(private fb: FormBuilder, private profileService: ProfileService, private auth: AuthService) {}
+  constructor(private fb: FormBuilder, private profileService: ProfileService, private auth: AuthService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
-      fullName: ['', [Validators.required]],
-      email: ['', [Validators.required, Validators.email]],
-      mobileNumber: ['', [Validators.required]],
-      college: ['', [Validators.required]],
-      collegeBranch: ['', [Validators.required]]
+      fullName: [{value: '', disabled: true}, [Validators.required]],
+      email: [{value: '', disabled: true}, [Validators.required, Validators.email]],
+      mobileNumber: [{value: '', disabled: true}, [Validators.required, Validators.pattern(/^\d{10}$/)]],
+      college: [{value: '', disabled: true}, [Validators.required]],
+      collegeBranch: [{value: '', disabled: true}, [Validators.required]]
     });
 
     // Fetch profile data on init
@@ -86,7 +95,7 @@ export class StudentProfileComponent implements OnInit {
     });
 
     // Load fullname and email from user object
-    const user = this.auth.getLoggedInUserDetails();
+    const user = this.auth.getLoggedInUserDetails() as any;
     if (user) {
       this.profileForm.patchValue({
         fullName: user.fullname,
@@ -97,6 +106,15 @@ export class StudentProfileComponent implements OnInit {
 
   toggleEditMode(): void {
     this.isEditMode.set(!this.isEditMode());
+    if (this.isEditMode()) {
+      // Enable only editable fields
+      this.profileForm.get('mobileNumber')?.enable();
+      this.profileForm.get('college')?.enable();
+      this.profileForm.get('collegeBranch')?.enable();
+    } else {
+      this.profileForm.disable();
+    }
+    this.cdr.markForCheck();
   }
 
   onProfileImageSelected(event: Event): void {
@@ -172,18 +190,26 @@ export class StudentProfileComponent implements OnInit {
       this.profileService.updateProfile(apiData).subscribe({
         next: (updatedProfile: StudentProfile) => {
           this.isEditMode.set(false);
+          this.profileForm.disable();
           this.resumeLastUpdated.set(`Last updated: ${new Date(updatedProfile.resumeUpdatedAt).toLocaleDateString()}`);
           // Reload profile data to reflect changes
           this.loadProfile();
-          alert('Profile updated successfully!');
+          this.showBackendMessage('Profile Updated Successfully', 'success');
         },
         error: (error: any) => {
           console.error('Error updating profile:', error);
-          alert('Failed to update profile. Please try again.');
+          this.showBackendMessage('Failed to update profile. Please try again.', 'error');
         }
       });
     } else {
       this.profileForm.markAllAsTouched();
     }
+  }
+
+  private showBackendMessage(message: string, severity: MessageSeverity) {
+    this.messageText = message;
+    this.messageSeverity = severity;
+    this.showGlobalMessage = true;
+    this.cdr.markForCheck();
   }
 }

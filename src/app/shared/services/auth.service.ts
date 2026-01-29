@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
+  authState$: any;
 
   logout(): void {
     localStorage.removeItem('role');

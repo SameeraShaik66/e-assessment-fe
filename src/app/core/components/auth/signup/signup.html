@@ -15,103 +15,162 @@
     <div class="auth-right">
       <h1>Create Student Account</h1>
 
-      <label>Full Name</label>
-      <input type="text" [(ngModel)]="fullName" placeholder="Enter your full name" />
+      <form #signupForm="ngForm" (ngSubmit)="createAccount()" novalidate>
 
-      <div class="form-row">
-        <div>
-          <label>Email Address</label>
-          <input type="email" [(ngModel)]="email" placeholder="you@example.com" />
-        </div>
+        <!-- FULL NAME -->
+        <label>Full Name <span class="required">*</span></label>
 
-        <div>
-          <label>Mobile Number</label>
-          <input type="tel" [(ngModel)]="mobileNumber" placeholder="Enter your mobile number" />
-        </div>
-      </div>
+<div class="error-message" *ngIf="fullNameRef.touched && fullNameRef.errors">
+  <span *ngIf="fullNameRef.errors['required']">Full name is required</span>
+  <span *ngIf="fullNameRef.errors['minlength']">Minimum 3 characters required</span>
+</div>
 
-      <label>College Name</label>
-      <input type="text" [(ngModel)]="collegeName" placeholder="Enter your college name" />
+<input
+  type="text"
+  name="fullName"
+  [(ngModel)]="fullName"
+  required
+  minlength="3"
+  #fullNameRef="ngModel"
+  [ngClass]="{ invalid: fullNameRef.touched && fullNameRef.invalid }"
+/>
 
-      <div class="form-row">
+        <!-- EMAIL + MOBILE -->
+        <div class="form-row">
 
-        <!-- BRANCH -->
-        <div>
-          <label>Branch / Department</label>
-          <select [(ngModel)]="collegeBranch">
-            <option value="">Select branch</option>
-            <option value="CSE">Computer Science</option>
-            <option value="ECE">Electronics computer engineering</option>
-            <option value="IT">Information Technology</option>
-            <option value="CE">Civil engineering</option>
-            <option value="EEE">Electrical Electronics engineering</option>
+          <!-- EMAIL -->
+          <div>
+            <label>Email Address <span class="required">*</span></label>
 
-            <option value="ME">Mechanical engineering</option>
-          </select>
-        </div>
+<div class="error-message" *ngIf="emailRef.touched && emailRef.errors">
+  <span *ngIf="emailRef.errors['required']">Email is required</span>
+  <span *ngIf="emailRef.errors['email']">Enter a valid email address</span>
+</div>
 
-        <!-- PASSWORD -->
-        <div class="password-wrapper">
-          <label>Password</label>
-          <input
-            [type]="showPassword ? 'text' : 'password'"
-            [(ngModel)]="password"
-            placeholder="Enter a strong password"
-          />
-          <img
-            class="eye-icon"
-            [src]="showPassword ? '/images/eye-open.png' : '/images/eye-closed.png'"
-            (click)="togglePassword()"
-          />
-        </div>
-      </div>
+<input
+  type="email"
+  name="email"
+  [(ngModel)]="email"
+  required
+  email
+  #emailRef="ngModel"
+  [ngClass]="{ invalid: emailRef.touched && emailRef.invalid }"
+/>
 
-      <!-- UPLOADS -->
-      <div class="upload-row">
-
-        <!-- PROFILE -->
-        <div class="profile-upload" (click)="profileInput.click()">
-          <span>Profile Picture <b>(Optional)</b></span>
-          <div class="profile-circle">
-            <img src="/images/add-photo.png" />
           </div>
-          <input
-            #profileInput
-            type="file"
-            hidden
-            accept="image/*"
-            (change)="onProfileSelected($event)"
-          />
-        </div>
 
-        <!-- RESUME -->
-        <div (click)="resumeInput.click()">
-          <span>Upload Resume <b>(Optional)</b></span>
-          <div class="resume-upload">
-            <img src="/images/upload.png" />
-            <p>Drag & drop or <span>browse files</span></p>
-            <small>PDF, DOCX up to 5MB</small>
+          <!-- MOBILE -->
+          <div>
+            <label>Mobile Number <span class="required">*</span></label>
+
+<div class="error-message" *ngIf="mobileRef.touched && mobileRef.errors">
+  <span *ngIf="mobileRef.errors['required']">Mobile number is required</span>
+  <span *ngIf="mobileRef.errors['pattern']">Please Enter a 10 digit number</span>
+</div>
+
+<input
+  type="tel"
+  name="mobileNumber"
+  [(ngModel)]="mobileNumber"
+  required
+  pattern="^[6-9]\d{9}$"
+  #mobileRef="ngModel"
+  [ngClass]="{ invalid: mobileRef.touched && mobileRef.invalid }"
+/>
+
           </div>
-          <input
-            #resumeInput
-            type="file"
-            hidden
-            accept=".pdf,.doc,.docx"
-            (change)="onResumeSelected($event)"
-          />
+
         </div>
-      </div>
 
-      <!-- ACTIONS -->
-      <div class="login-btn-container">
-        <button class="primary-btn" (click)="createAccount()">Create Account</button>
+        <!-- COLLEGE -->
+        <label>College Name <span class="required">*</span></label>
 
-        <p class="bottom-text">
-          Already registered?
-          <span (click)="goToLogin()">Log in</span>
-        </p>
-      </div>
+<div class="error-message" *ngIf="collegeRef.touched && collegeRef.errors">
+  <span *ngIf="collegeRef.errors['required']">College name is required</span>
+</div>
 
+<input
+  type="text"
+  name="collegeName"
+  [(ngModel)]="collegeName"
+  required
+  #collegeRef="ngModel"
+  [ngClass]="{ invalid: collegeRef.touched && collegeRef.invalid }"
+/>
+
+
+        <!-- BRANCH + PASSWORD -->
+        <div class="form-row">
+
+          <!-- BRANCH -->
+          <div>
+            <label>Branch / Department <span class="required">*</span></label>
+
+<div class="error-message" *ngIf="branchRef.touched && branchRef.errors">
+  <span *ngIf="branchRef.errors['required']">Please select a branch</span>
+</div>
+
+<select
+  name="collegeBranch"
+  [(ngModel)]="collegeBranch"
+  required
+  #branchRef="ngModel"
+  [ngClass]="{ invalid: branchRef.touched && branchRef.invalid }"
+>
+
+              <option value="">Select branch</option>
+              <option value="CSE">Computer Science</option>
+              <option value="ECE">Electronics & Communication</option>
+              <option value="IT">Information Technology</option>
+              <option value="CE">Civil Engineering</option>
+              <option value="EEE">Electrical & Electronics</option>
+              <option value="ME">Mechanical Engineering</option>
+            </select>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="password-wrapper">
+            <label>Password <span class="required">*</span></label>
+
+<div class="error-message" *ngIf="passwordRef.touched && passwordRef.errors">
+  <span *ngIf="passwordRef.errors['required']">Password is required</span>
+  <span *ngIf="passwordRef.errors['minlength']">Minimum 6 characters required</span>
+</div>
+
+<input
+  [type]="showPassword ? 'text' : 'password'"
+  name="password"
+  [(ngModel)]="password"
+  required
+  minlength="6"
+  #passwordRef="ngModel"
+  [ngClass]="{ invalid: passwordRef.touched && passwordRef.invalid }"
+/>
+
+            <img
+              class="eye-icon"
+              [src]="showPassword ? '/images/eye-open.png' : '/images/eye-closed.png'"
+              (click)="togglePassword()"
+            />
+          </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="login-btn-container">
+          <button type="submit" [disabled]="signupForm.invalid" class="primary-btn">
+  Create Account
+</button>
+
+
+          <p class="bottom-text">
+            Already registered?
+            <span (click)="goToLogin()">Log in</span>
+          </p>
+        </div>
+
+      </form>
     </div>
+
   </div>
 </div>

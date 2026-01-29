@@ -1,3 +1,8 @@
+<!-- FULL PAGE LOADER -->
+<div class="exam-loader-overlay" *ngIf="isLoading">
+  <div class="exam-loader"></div>
+  <p>Loading exam details…</p>
+</div>
 <div class="page-background">
   <div class="assessment-card">
 
@@ -80,31 +85,21 @@
 
     <footer class="footer-row">
       <div class="agreement">
-        <input
-          id="agree"
-          type="checkbox"
-          [checked]="isAgreed"
-          (change)="onToggleAgreement()"
-        />
+        <input id="agree" type="checkbox" [checked]="isAgreed" (change)="onToggleAgreement()" />
         <label for="agree">
           I have read and understood all the instructions.
         </label>
       </div>
 
-      <button
-  class="start-btn"
-  [class.enabled]="isAgreed"
-  [disabled]="!isAgreed || isLoading"
-  (click)="onStartExam()"
->
-  <ng-container *ngIf="!isLoading; else loadingTpl">
-    Start Exam
-  </ng-container>
-  <ng-template #loadingTpl>
-    <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem"></i>
-    Starting...
-  </ng-template>
-</button>
+      <button class="start-btn" [class.enabled]="isAgreed" [disabled]="!isAgreed || isLoading" (click)="onStartExam()">
+        <ng-container *ngIf="!isLoading; else loadingTpl">
+          Start Exam
+        </ng-container>
+        <ng-template #loadingTpl>
+          <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem"></i>
+          Starting...
+        </ng-template>
+      </button>
 
     </footer>
 
