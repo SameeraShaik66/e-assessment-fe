@@ -1,0 +1,225 @@
+.preview-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+  background: #f3f4f6;
+}
+/* ===============================
+   STEPPER
+================================ */
+.stepper {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.step {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.step.clickable {
+  cursor: pointer;
+}
+
+.step.clickable:hover {
+  background: #f1f5f9;
+  color: #1d4ed8;
+}
+
+.step.active {
+  background: #e0ecff;
+  color: #2563eb;
+}
+/* HEADER */
+.header {
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 14px;
+    color: #6b7280;
+  }
+}
+ 
+/* SECTION HEADER */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+  //color: #6b7280;
+}
+.section-header-top {
+  text-align: left;
+  margin-bottom: 6px;
+
+}
+.section-header-top label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  select {
+    min-width: 520px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    font-size: 14px;
+  }
+}
+
+.edit-btn.p-button {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #eff6ff;
+}
+ 
+.p-divider {
+  margin: 4px 0;
+}
+/* TOTAL MARKS */
+.total-marks {
+  margin: 8px 0 4px; 
+  .total-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .marks-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+
+    i {
+      color: #2563eb;
+    }
+  }
+}
+
+
+/* QUESTION CARD */
+.question-card {
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+
+.question-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.question-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.q-no {
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.q-text {
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.6;
+}
+
+.marks-badge {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* OPTIONS */
+.options {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.option-pill {
+  background: #f1f5f9;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.option-pill.correct {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+}
+
+/* LOAD MORE */
+.load-more {
+  text-align: center;
+  margin: 20px 0;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.next-btn {
+  background: #2563eb;
+}
+/* Make the LEFT (Previous) button look like the RIGHT (Publish/Next) button */
+::ng-deep .footer button:first-child,
+::ng-deep .footer .p-button:first-child .p-button,
+::ng-deep .footer .p-button:first-child {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Hover */
+::ng-deep .footer button:first-child:hover,
+::ng-deep .footer .p-button:first-child .p-button:hover,
+::ng-deep .footer .p-button:first-child:hover {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+}
